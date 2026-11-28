@@ -1,8 +1,9 @@
 {
- "checkedAt": "2026-11-28T00:16:02.620Z",
- "checkedAtHKT": "2026-11-28 08:16:02",
+ "checkedAt": "2026-11-28T22:44:18.656Z",
+ "checkedAtHKT": "2026-11-29 06:44:18",
  "ok": false,
  "problems": [
+  "WorkBuddy 站 数据时间已 32 小时未更新",
   "未解决 · 连续 2 天状态异常（na 未恢复）：365"
  ],
  "detail": {
@@ -22,19 +23,20 @@
   "B": {
    "navLatest": "2026-11-26",
    "count": 451,
-   "updatedAt": 1795772502017,
-   "build": "2026-11-27-an",
+   "updatedAt": 1795824962687,
+   "build": "2026-11-28-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "17:41",
-    "day": "2026-11-27",
+    "step": "全量更新完成",
+    "finishedAt": "08:16",
+    "day": "2026-11-28",
     "host": "github"
    }
   },
   "referenceLatest": "2026-11-26",
-  "today": "2026-11-28",
+  "today": "2026-11-29",
   "WorkBuddy 站_planLag": 3,
+  "GitHub 站_planLag": 27,
   "issues": [
    {
     "level": "warn",
