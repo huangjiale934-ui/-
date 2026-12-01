@@ -89,16 +89,19 @@ def parse_allocs(words, tys, page_h):
             ws = sorted(rows[k], key=lambda w: w["x0"])
             for pw in ws:
                 # 2026-10-19：中文与百分比可能合并成词（如「股票21.18%」）→ 词尾匹配
-                m = re.match(r"^(.*?)(\d+\.\d+)%$", pw["text"])
+                # 2026-12-01（9.0）：支持负数——保守基金官方披露「現金及其他 -2.02%」，
+                # 丢负号会把合计做成假 104.04（官方三项净和恰为 100.00）
+                m = re.match(r"^(.*?)(-\d+\.\d+|\d+\.\d+)%$", pw["text"])
                 if not m:
                     continue
-                inline_zh = m.group(1).strip() if re.search(r"[\u4e00-\u9fff]", m.group(1) or "") else ""
+                inline_raw = m.group(1) or ""
+                inline_zh = inline_raw.strip().rstrip("-").strip() if re.search(r"[\u4e00-\u9fff]", inline_raw) else ""
                 pctv = float(m.group(2))
                 zh = []
                 for k2 in (k - 2, k - 1, k, k + 1, k + 2):
                     for w in rows.get(k2, []):
                         if pw["x0"] - 140 <= w["x0"] < pw["x0"] and re.search(r"[\u4e00-\u9fff]", w["text"]):
-                            tx = re.sub(r"\d+\.\d+%$", "", w["text"])
+                            tx = re.sub(r"-?\d+\.\d+%$", "", w["text"])
                             if tx and tx not in zh:
                                 zh.append(tx)
                 if inline_zh:

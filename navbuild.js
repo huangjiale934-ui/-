@@ -221,6 +221,12 @@ const CHROME = CHROME_CANDIDATES.find((p) => {
 }) || CHROME_CANDIDATES[0];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
+/* 2026-12-01（9.0）：AMTD JSON 主接口（价格页 price.js 实际加载的活数据源）。
+ * 本机网络封锁 workers.dev（curl/node 直连均超时）→ 自动落回无头 Chrome；
+ * GitHub runner 可达 → 云端 AMTD 不再依赖 Chrome。
+ * 注意：同域兜底 /static/json/price.json 是旧快照（2026-12-01 实测 date=26-7-31，滞后数月），不得使用。 */
+const AMTD_JSON_URL = 'https://oogroup-mpf-price-updater.ooogroupltd.workers.dev/api/price';
+
 /* BCT 等接口要求真实估值日；DATE 占位符若原样请求会返回 data:null。
  * 这里由今天起向前回溯若干天，直到拿到有效数据。 */
 function urlCandidates(url) {
@@ -277,6 +283,13 @@ function probeNode(s, raw) {
       return j ? { ok: true } : { ok: false, node: 'JSON 數據', detail: '無法解析為 JSON' };
     }
     if (P === 'amtdTable') {
+      /* 2026-12-01（9.0）：文件可能是 workers.dev JSON（直连优先成功）或渲染后的 HTML，按内容嗅探 */
+      if (/^\s*\{/.test(String(raw || ''))) {
+        const j = jsonFrom(raw);
+        return j && Array.isArray(j.list) && j.list.length
+          ? { ok: true }
+          : { ok: false, node: 'AMTD JSON', detail: 'list 缺失或为空' };
+      }
       const t = String(raw).match(/<table[\s\S]*?<\/table>/g) || [];
       return t.length ? { ok: true } : { ok: false, node: '淨值表格', detail: '頁面無 <table>' };
     }
@@ -394,7 +407,13 @@ async function renderAll(concurrency) {
           console.log('       ' + s.file + '  首次失败，等待 30 秒重试…');
           await new Promise((r) => setTimeout(r, 30000));
         }
-        for (const u of urlCandidates(s.url)) {
+        /* 2026-12-01（9.0）：AMTD 先试 workers.dev JSON（价格页 price.js 的活数据源），
+           可达则免 Chrome；本机封锁该域时 fetchTextAsync 返回 null，自然落回下面的 Chrome 渲染。 */
+        if (s.p === 'amtdTable') {
+          const j = await fetchTextAsync(AMTD_JSON_URL);
+          if (j && isValid(j, s)) { fs.writeFileSync(out, j); ok = true; }
+        }
+        for (const u of ok ? [] : urlCandidates(s.url)) {
           /* 2026-11-22（提速 + 稳定）：BCT 等 JSON 接口不需要浏览器，
              直连 fetch 更快也能拿到原始 JSON（Chrome 会把它包成 <pre>，容易误判）。
              失败再回退到无头 Chrome。 */
@@ -866,6 +885,23 @@ const PARSERS = {
    * 必须跳过隐藏表，只读可见表，并把表头里的日期当作估值日。
    */
   amtdTable(s, raw) {
+    /* 2026-12-01（9.0）：renderAll 可能已把 workers.dev JSON 写进缓存文件（免 Chrome），
+       这里按内容嗅探：JSON 走 list[]，HTML 走原表格逻辑。进程无关，重跑/另进程都安全。 */
+    const j0 = jsonFrom(raw);
+    if (j0 && Array.isArray(j0.list)) {
+      const dj = /(\d{2,4})-(\d{1,2})-(\d{1,2})/.exec(String(j0.date || ''));
+      let asOfJ = '';
+      if (dj) {
+        const yyj = dj[1].length === 2 ? 2000 + +dj[1] : +dj[1];
+        asOfJ = yyj + '-' + String(+dj[2]).padStart(2, '0') + '-' + String(+dj[3]).padStart(2, '0');
+      }
+      return j0.list.map((x) => ({
+        fund: String(x.cnname || x.enname || '').trim(),
+        unit: '',
+        nav: num(x.price),
+        asOf: asOfJ,
+      })).filter((r) => r.fund && r.nav != null);
+    }
     const tables = raw.match(/<table[\s\S]*?<\/table>/g) || [];
     let best = null;
     for (const tb of tables) {

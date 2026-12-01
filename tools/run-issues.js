@@ -108,21 +108,25 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
 (function () {
   const h = readJson(D('holdings.json'), null);
   if (!h || !h.funds) return;
-  const over = [];
+  const over = [];   /* >101%：舍入解释不了，必须回源 */
+  const round = [];  /* 100–101%：官方披露值四舍五入的正常范围 */
   const short = [];
   Object.keys(h.funds).forEach((id) => {
     const x = h.funds[id] || {};
     const a = x.alloc || [];
     if (a.length) {
       const s = a.reduce((q, b) => q + (Number(b.weight) || 0), 0);
-      /* 2026-12-01（核验报告 A3/C10）：阈值从 100.5 收紧到 100.01，
-         并把全部超限条目计入（原来只列前 10 个，掩盖了 48 条的实际规模）。 */
-      if (s > 100.01) over.push(id + ':' + s.toFixed(2));
+      /* 2026-12-01（核验报告 A3/C10）：阈值从 100.5 收紧到 100.01，并把全部超限条目计入。
+         2026-12-01（9.0，交接 P1-4）：分两级 —— 100–101% 标「舍入」（官网各分项四舍五入后的
+         合计漂移，实测 39 条最大 100.60，属正常）；>101% 单独列出，必须回源核对原始披露值。 */
+      if (s > 101.01) over.push(id + ':' + s.toFixed(2));
+      else if (s > 100.01) round.push(id + ':' + s.toFixed(2));
     }
     const t = (x.top10 || []).length;
     if (t > 0 && t < 10) short.push(id + ':' + t);
   });
-  if (over.length) add('warn', '持仓配置合计 >100%：' + over.length + ' 条（' + over.slice(0, 12).join(' ') + (over.length > 12 ? ' …' : '') + '）');
+  if (over.length) add('warn', '持仓配置合计 >101%：' + over.length + ' 条需回源（' + over.slice(0, 12).join(' ') + (over.length > 12 ? ' …' : '') + '）');
+  if (round.length) add('warn', '持仓配置合计 100–101%（官方舍入，无需处理）：' + round.length + ' 条（' + round.slice(0, 12).join(' ') + (round.length > 12 ? ' …' : '') + '）');
   if (short.length) add('warn', '前十大不足 10 条：' + short.slice(0, 10).join(' ') + (short.length > 10 ? ' …' : ''));
 })();
 
