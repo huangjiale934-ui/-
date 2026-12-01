@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796140903369,
+ "updatedAt": 1796143266322,
  "day": "2026-12-02",
  "summary": {
   "total": 24,
@@ -22,7 +22,7 @@
    "detail": "",
    "count": 16,
    "asOf": "2026-11-26",
-   "rawBytes": 17598
+   "rawBytes": 1504
   },
   {
    "key": "HSBC",
@@ -93,7 +93,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-11-27",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-11-27",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-11-27",
-   "rawBytes": 474566
+   "rawBytes": 462351
   },
   {
    "key": "YF",
@@ -225,7 +225,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-11-27",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
