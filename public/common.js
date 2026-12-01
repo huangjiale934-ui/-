@@ -2784,7 +2784,7 @@ window.addEventListener('popstate', function () {
     if (DATA && DATA.funds && DATA.funds.length) {
       clearInterval(t);
       openDeepFund(want);
-    } else if (n > 100) clearInterval(t);
+    } else if (n > 300) clearInterval(t);   /* 2026-12-01：慢网/冷启动下 20s 不够，放宽到 60s */
   }, 200);
 })();
 
