@@ -103,19 +103,26 @@ function dropUnclosed(series, code, key) {
    不是纳斯达克 100（2026-11-25 官方 26,046.90，本站 23,585.80 即综合指数值）。
    改为直接取纳斯达克官网历史接口；它支持从 2005-01-01 起全量日线（实测 5,611 行）。 */
 async function fetchNasdaq100(it) {
-  const url = 'https://api.nasdaq.com/api/quote/NDX/historical?assetclass=index' +
-    '&fromdate=2005-01-01&todate=' + new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10) + '&limit=9999';
-  const raw = await get(url);
-  const j = JSON.parse(raw);
-  const rows = (j && j.data && j.data.tradesTable && j.data.tradesTable.rows) || [];
-  const series = [];
-  rows.forEach((r) => {
-    const m = String(r.date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    const close = parseFloat(String(r.close || '').replace(/,/g, ''));
-    if (!m || !isFinite(close) || close <= 0) return;
-    series.push([m[3] + '-' + m[1] + '-' + m[2], close]);
-  });
-  series.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  /* 该接口单次最多约 5,600 行：直接要 2005 起会截掉最新几天（实测缺 11-30）。
+     分两段取再合并，既保留 2005 起的完整历史，也保证含最新收盘。 */
+  const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const ranges = [['2005-01-01', '2014-12-31'], ['2014-12-01', today]];
+  const map = new Map();
+  for (const [from, to] of ranges) {
+    const url = 'https://api.nasdaq.com/api/quote/NDX/historical?assetclass=index' +
+      '&fromdate=' + from + '&todate=' + to + '&limit=9999';
+    const raw = await get(url);
+    const j = JSON.parse(raw);
+    const rows = (j && j.data && j.data.tradesTable && j.data.tradesTable.rows) || [];
+    rows.forEach((r) => {
+      const m = String(r.date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      const close = parseFloat(String(r.close || '').replace(/,/g, ''));
+      if (!m || !isFinite(close) || close <= 0) return;
+      map.set(m[3] + '-' + m[1] + '-' + m[2], close);
+    });
+    await new Promise((x) => setTimeout(x, 400));
+  }
+  const series = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
   if (!series.length) throw new Error('纳斯达克官网返回空序列');
   return { ...it, name: '纳斯达克 100', nameEn: 'Nasdaq 100', series: thinSeries(series) };
 }
