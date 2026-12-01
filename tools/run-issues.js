@@ -156,6 +156,28 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
   const qEnd = new Date(Date.UTC(y, qn * 3, 1));           /* 季度结束日的次月 1 日 */
   const ageDays = Math.floor((Date.now() - qEnd.getTime()) / 86400e3);
   if (ageDays > 130) add('warn', '移民基本面指数源数据已 ' + ageDays + ' 天未更新（' + q + '）：新季度统计摘要应已发布，请更新 data/immigration/mpfa-quarterly.json');
+  /* 2026-12-01：v2 改为固定锚定窗（2022Q1–2025Q4），历史值不随新数据重排。
+     锚窗满 4 年后需滚动一次，否则新数据会长期贴着窗口边缘、区分度下降。 */
+  const anc = (imm.caliber || {}).anchor;
+  if (anc && anc.from) {
+    /* 只在「新一个完整年度」到来后提示：锚窗 2022Q1–2025Q4 在 2026 年内仍有效，
+       到 2027Q1 才提示滚动到 2023–2026（避免刚建窗就天天报） */
+    const curY = +q.slice(0, 4);
+    const endY = +String(anc.to).slice(0, 4);
+    if (curY > endY + 1) {
+      add('warn', '移民指数锚定窗（' + anc.from + '–' + anc.to + '）已过期：请滚动到最近 4 个完整年度，并同步更新 tools/immigration-index.js 的 ANCHOR 常量');
+    }
+  }
+  /* 数据自洽：锚窗 lo/hi 必须与历史极值一致（防止手改数据后索引失配） */
+  if (anc && imm.history) {
+    const inWin = imm.history.filter((h) => h.quarter >= anc.from && h.quarter <= anc.to).map((h) => h.amount);
+    if (inWin.length) {
+      const lo = Math.min.apply(null, inWin), hi = Math.max.apply(null, inWin);
+      if (Math.abs(lo - anc.lo) > 0.005 || Math.abs(hi - anc.hi) > 0.005) {
+        add('critical', '移民指数锚窗参数与历史数据不一致（lo ' + anc.lo + ' vs ' + lo + '，hi ' + anc.hi + ' vs ' + hi + '）：请重跑 node tools/immigration-index.js');
+      }
+    }
+  }
 })();
 
 /* ---- 输出 ---- */

@@ -1118,104 +1118,129 @@
   }).catch(() => {});
 })();
 
-/* ================= 移民基本面冷热指数（2026-12-01，9.0） =================
-   数据源 /api/immigration：tools/immigration-index.js 生成（离港基本面分 = 积金局
-   「永久離港」季度提取金额历史窗归一；入境处预约动量待接口接入后并入）。
-   版式与「市场涨跌温度计」同规格：左侧半环仪表 + 右侧对照卡 + 下方季度历史线。 */
+/* ================= 移民基本面冷热指数（2026-12-01，9.0 / v2 版式） =================
+   数据源 /api/immigration（tools/immigration-index.js；固定锚定窗 2022Q1–2025Q4，v2 口径）。
+   版式与「市场涨跌温度计」同构：左侧竖向刻度柱复用 .thermo-svg（158×290）与 .tick-* 和 .mark-*
+   同一套类，右侧 .thermo-stats 三张统计卡 + 迷你季度序列 + .ts-list 明细——
+   整块高度与温度计一致（用户 2026-12-01 明确要求「模块区间大小和市场涨跌温度计的一致」）。
+   冷热为独立语义配色（冷蓝 → 中性灰 → 热橙红），刻意不复用「涨红跌绿」以免误读为涨跌。 */
 (function initImmIndex() {
   const slot = document.getElementById('mkImm');
   if (!slot) return;
   let last = null;
 
-  const LEVEL_KEY = { cold: '极度冷', cool: '偏冷', neutral: '中性', warm: '偏热', hot: '热' };
-  const COL = { cold: '#3f8fd2', cool: '#6ea8dd', neutral: '#b9b9a8', warm: '#dfa24a', hot: '#d97a1e' };
+  const tt = function (k) {
+    if (typeof window.t === 'function') {
+      const v = window.t(k, k);
+      if (v) return v;
+    }
+    return k;
+  };
+  const esc = function (s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  const num = function (n) {
+    return n == null ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  const fx = function (n) { return Math.round(n * 10) / 10; };
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
+  const LEVEL = { cold: '极度冷', cool: '偏冷', neutral: '中性', warm: '偏热', hot: '热' };
+  /* 冷 → 热：蓝 → 灰 → 橙红（与涨跌色刻意区隔） */
+  const COL = { cold: '#2f7bbf', cool: '#7fa8c9', neutral: '#8f9aa3', warm: '#dd8f3c', hot: '#c9502a' };
+  const C_LO = '#2f7bbf', C_MID = '#a8b0b8', C_HI = '#c9502a';
 
-  function gaugeSVG(v, level) {
-    /* 半环仪表：0（左）→100（右），5 段色带 + 指针 */
-    const W = 300, H = 172, cx = W / 2, cy = 158, R = 118;
-    const a = Math.PI * (1 - v / 100);
-    const nx = cx + Math.cos(a) * (R - 26), ny = cy - Math.sin(a) * (R - 26);
+  /* 竖向刻度柱：几何与温度计完全相同（178×344 viewBox / CSS 158×290） */
+  function columnSVG(v, level) {
+    const W = 178, H = 344;
+    const tubeX = 54, tubeW = 43, tubeTop = 16, tubeH = 262;
+    const tubeBot = tubeTop + tubeH;
+    const bulbCx = tubeX + tubeW / 2, bulbCy = tubeBot + 30, bulbR = 30;
+    const pos = Math.max(0, Math.min(1, (v == null ? 0 : v) / 100));
+    const markY = tubeTop + tubeH * (1 - pos);
     const col = COL[level] || COL.neutral;
-    const arc = (r, from, to) => {
-      const x1 = cx + Math.cos(Math.PI * (1 - from / 100)) * r, y1 = cy - Math.sin(Math.PI * (1 - from / 100)) * r;
-      const x2 = cx + Math.cos(Math.PI * (1 - to / 100)) * r, y2 = cy - Math.sin(Math.PI * (1 - to / 100)) * r;
-      return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+    const tick = function (val) {
+      const y = tubeTop + tubeH * (1 - val / 100);
+      return '<line class="tick-line" x1="' + (tubeX + tubeW + 6) + '" y1="' + fx(y) + '" x2="' + (tubeX + tubeW + 16) + '" y2="' + fx(y) + '"/>'
+        + '<text class="tick-txt" x="' + (tubeX - 6) + '" y="' + fx(y + 3.5) + '" text-anchor="end">' + val + '</text>'
+        + '<line class="tick-grid" x1="' + tubeX + '" y1="' + fx(y) + '" x2="' + (tubeX + tubeW) + '" y2="' + fx(y) + '"/>';
     };
-    const bands = [[0, 20, COL.cold], [20, 40, COL.cool], [40, 60, COL.neutral], [60, 80, COL.warm], [80, 100, COL.hot]];
-    let svg = '<svg class="imm-gauge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(TT('移民基本面冷热指数')) + '">';
-    bands.forEach(function (b) {
-      svg += '<path class="imm-band" d="' + arc(R - 16, b[0], b[1]) + '" stroke="' + b[2] + '"/>';
-    });
-    [0, 20, 40, 60, 80, 100].forEach(function (t) {
-      const ta = Math.PI * (1 - t / 100);
-      const x1 = cx + Math.cos(ta) * (R - 22), y1 = cy - Math.sin(ta) * (R - 22);
-      const x2 = cx + Math.cos(ta) * (R - 12), y2 = cy - Math.sin(ta) * (R - 12);
-      const xl = cx + Math.cos(ta) * (R + 2), yl = cy - Math.sin(ta) * (R + 2);
-      svg += '<line class="imm-tick" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'
-        + '<text class="imm-tick-t" x="' + xl.toFixed(1) + '" y="' + yl.toFixed(1) + '" text-anchor="middle">' + t + '</text>';
-    });
-    svg += '<line class="imm-needle" x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="' + col + '"/>'
-      + '<circle class="imm-hub" cx="' + cx + '" cy="' + cy + '" r="7"/>'
-      + '<text class="imm-val" x="' + cx + '" y="' + (cy - 34) + '" text-anchor="middle">' + (v == null ? '—' : v.toFixed(1)) + '</text>'
-      + '<text class="imm-level" x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" fill="' + col + '">' + esc(TT(LEVEL_KEY[level] || '—')) + '</text>'
+    return '<svg class="thermo-svg imm-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('移民基本面冷热指数')) + '">'
+      + '<defs>'
+      + '<linearGradient id="imgrad" gradientUnits="userSpaceOnUse" x1="0" y1="' + tubeTop + '" x2="0" y2="' + tubeBot + '">'
+      + '<stop offset="0" stop-color="' + C_HI + '"/><stop offset="0.5" stop-color="' + C_MID + '"/><stop offset="1" stop-color="' + C_LO + '"/>'
+      + '</linearGradient>'
+      + '<clipPath id="imclip"><rect x="' + tubeX + '" y="' + tubeTop + '" width="' + tubeW + '" height="' + tubeH + '" rx="' + tubeW / 2 + '"/></clipPath>'
+      + '</defs>'
+      + '<rect class="thermo-track" x="' + tubeX + '" y="' + tubeTop + '" width="' + tubeW + '" height="' + tubeH + '" rx="' + tubeW / 2 + '"/>'
+      + '<g clip-path="url(#imclip)"><rect x="' + tubeX + '" y="' + fx(markY) + '" width="' + tubeW + '" height="' + fx(tubeBot - markY) + '" fill="url(#imgrad)"/></g>'
+      + '<circle class="thermo-bulb" cx="' + bulbCx + '" cy="' + bulbCy + '" r="' + bulbR + '" fill="' + C_LO + '"/>'
+      + tick(100) + tick(50) + tick(0)
+      + '<line class="mark-line" x1="' + (tubeX - 2) + '" y1="' + fx(markY) + '" x2="' + (tubeX + tubeW + 34) + '" y2="' + fx(markY) + '" stroke="' + col + '"/>'
+      + '<circle class="mark-dot" cx="' + bulbCx + '" cy="' + fx(markY) + '" r="7" fill="' + col + '"/>'
+      + '<g transform="translate(' + (tubeX + tubeW + 12) + ',' + fx(Math.max(tubeTop, Math.min(tubeBot - 12, markY - 11))) + ')">'
+      + '<rect class="mark-pill" width="62" height="22" rx="11" fill="' + col + '"/>'
+      + '<text class="mark-val" x="31" y="15.5" text-anchor="middle">' + (v == null ? '—' : v.toFixed(1)) + '</text>'
+      + '</g>'
       + '</svg>';
-    return svg;
   }
 
-  function histSVG(history) {
-    const W = 640, H = 150, padL = 34, padR = 16, padT = 14, padB = 30;
-    const iw = W - padL - padR, ih = H - padT - padB;
-    const pts = history.map(function (h, i) {
-      return { x: padL + (history.length === 1 ? iw / 2 : (iw * i) / (history.length - 1)), y: padT + ih * (1 - h.index / 100), q: h.quarter, v: h.index };
+  /* 迷你季度序列：占温度计 ts-bar 的位置，19 根柱，末根高亮 */
+  function miniBars(history) {
+    if (!history || !history.length) return '';
+    const W = 560, H = 34, gap = 2;
+    const n = history.length;
+    const bw = Math.max(2, (W - gap * (n - 1)) / n);
+    let bars = '';
+    history.forEach(function (h, i) {
+      const bh = Math.max(2, (h.index / 100) * H);
+      const x = i * (bw + gap);
+      const y = H - bh;
+      const cls = i === n - 1 ? 'imm-bar-cur' : 'imm-bar';
+      bars += '<rect class="' + cls + '" x="' + fx(x) + '" y="' + fx(y) + '" width="' + fx(bw) + '" height="' + fx(bh) + '" rx="1">'
+        + '<title>' + esc(h.quarter + ' · ' + h.index.toFixed(1) + ' · ' + h.amount + ' ' + tt('亿港元')) + '</title></rect>';
     });
-    let path = '';
-    pts.forEach(function (p, i) { path += (i ? ' L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
-    let svg = '<svg class="imm-hist" viewBox="0 0 ' + W + ' ' + H + '" role="img" preserveAspectRatio="xMidYMid meet">';
-    [0, 50, 100].forEach(function (g) {
-      const y = padT + ih * (1 - g / 100);
-      svg += '<line class="imm-grid" x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '"/>'
-        + '<text class="imm-grid-t" x="' + (padL - 6) + '" y="' + (y + 3.5) + '" text-anchor="end">' + g + '</text>';
-    });
-    svg += '<path class="imm-line" d="' + path + '"/>';
-    pts.forEach(function (p, i) {
-      const lastOne = i === pts.length - 1;
-      svg += '<circle class="imm-pt' + (lastOne ? ' imm-pt-cur' : '') + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (lastOne ? 5 : 3.5) + '"><title>' + esc(p.q + ' · ' + p.v.toFixed(1)) + '</title></circle>';
-      if (i % 2 === 0 || lastOne) svg += '<text class="imm-q' + (lastOne ? ' imm-q-cur' : '') + '" x="' + p.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(p.q) + '</text>';
-    });
-    svg += '</svg>';
-    return svg;
+    return '<div class="imm-mini">'
+      + '<svg viewBox="0 0 ' + W + ' ' + (H + 1) + '" preserveAspectRatio="none" aria-hidden="true">'
+      + '<line class="imm-base" x1="0" y1="' + (H + 0.5) + '" x2="' + W + '" y2="' + (H + 0.5) + '"/>'
+      + bars + '</svg>'
+      + '<div class="imm-mini-l"><span>' + esc(history[0].quarter) + '</span><span>' + esc(history[n - 1].quarter) + '</span></div>'
+      + '</div>';
   }
 
   function render(j) {
     if (!slot) return;
-    if (!j || !j.current || j.current.index == null) {
-      slot.innerHTML = '<div class="chart-empty">' + TT('暂无移民指数数据') + '</div>';
+    const c = j && j.current;
+    if (!c || c.index == null) {
+      slot.innerHTML = '<div class="chart-empty">' + tt('暂无移民指数数据') + '</div>';
       return;
     }
-    const c = j.current;
-    const qLabel = c.quarter.slice(0, 4) + ' Q' + c.quarter.slice(-1);
-    let h = '<div class="imm-wrap">'
-      + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level)
-      + '<div class="imm-asof">' + TT('数据截至') + ' ' + esc(qLabel) + ' · ' + TT('按季更新') + '</div></div>'
-      + '<div class="imm-stats">';
-    const rows = [
-      [TT('前一季度') + '（' + esc(c.prevQuarter || '—') + '）', c.prevIndex == null ? '—' : c.prevIndex.toFixed(1)],
-      [TT('去年同季') + '（' + esc(c.yoyQuarter || '—') + '）', c.yoyIndex == null ? '—' : c.yoyIndex.toFixed(1)],
-      [TT('最新季度离港提取'), (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + TT('亿港元')],
-      [TT('申索宗数'), (c.claims == null ? '—' : String(c.claims)) + ' ' + TT('宗')],
-    ];
-    rows.forEach(function (r) {
-      h += '<div class="imm-row"><span class="imm-k">' + r[0] + '</span><b class="imm-v">' + esc(r[1]) + '</b></div>';
-    });
-    h += '<div class="imm-note">' + TT('日度预约动量待接入；当前口径为离港基本面分（权重 100%）') + '</div>'
+    const col = COL[c.level] || COL.neutral;
+    const trendTxt = c.trend === 'falling' ? tt('降温') : (c.trend === 'rising' ? tt('升温') : tt('持平'));
+    const arrow = c.trend === 'falling' ? '↓' : (c.trend === 'rising' ? '↑' : '→');
+
+    const stats = '<div class="thermo-stats">'
+      + '<div class="ts-row">'
+      + '<div class="ts-box"><span class="ts-k">' + tt('冷热指数') + '</span>'
+      + '<b class="ts-v" style="color:' + col + '">' + c.index.toFixed(1) + '</b>'
+      + '<span class="ts-s">' + esc(tt(LEVEL[c.level] || '中性')) + '</span></div>'
+      + '<div class="ts-box"><span class="ts-k">' + tt('同比变化') + '</span>'
+      + '<b class="ts-v">' + (c.yoyAmountPct == null ? '—' : arrow + ' ' + Math.abs(c.yoyAmountPct).toFixed(1) + '%') + '</b>'
+      + '<span class="ts-s">' + esc(c.yoyQuarter || '—') + ' · ' + trendTxt + '</span></div>'
+      + '<div class="ts-box"><span class="ts-k">' + tt('环比变化') + '</span>'
+      + '<b class="ts-v">' + (c.qoqAmountPct == null ? '—' : (c.qoqAmountPct >= 0 ? '+' : '') + c.qoqAmountPct.toFixed(1) + '%') + '</b>'
+      + '<span class="ts-s">' + esc(c.prevQuarter || '—') + '</span></div>'
       + '</div>'
-      + '<div class="imm-hist-col">' + histSVG(j.history || []) + '</div>'
+      + miniBars(j.history)
+      + '<ul class="ts-list">'
+      + '<li><i class="mk-dot imm-dot"></i>' + tt('最新季度离港提取') + ' <b>' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元') + '</b><span>' + esc(c.quarter) + '</span></li>'
+      + '<li><i class="mk-dot imm-dot"></i>' + tt('申索宗数') + ' <b>' + num(c.claims) + ' ' + tt('宗') + '</b><span>' + esc(c.quarter) + '</span></li>'
+      + '<li><i class="mk-dot imm-dot"></i>' + tt('历史覆盖') + ' <b>' + (j.history ? j.history.length : 0) + ' ' + tt('个季度') + '</b><span>' + esc((j.history && j.history.length ? j.history[0].quarter : '') + '–' + c.quarter) + '</span></li>'
+      + '</ul>'
       + '</div>';
-    slot.innerHTML = h;
+
+    slot.innerHTML = '<div class="thermo-wrap">' + columnSVG(c.index, c.level) + stats + '</div>';
   }
 
   function load() {

@@ -1239,37 +1239,24 @@ body { overflow-x: visible; }
 .mk-tag-m { color: #8a6f3c; background: #fbf4e6; }
 @media (max-width: 560px) { .mk-tag { font-size: 9.5px; padding: 1px 5px; margin-left: 4px; } }
 
-/* ================= 移民基本面冷热指数（2026-12-01，9.0） =================
-   与温度计同规格：.mk-thermo-panel 面板 + thermo-wrap 式左右布局。
-   冷热配色为独立语义（蓝=冷 → 琥珀=热），不与「蓝涨绿跌」的市场涨跌语义混用。 */
-.imm-wrap { display: flex; align-items: flex-start; gap: 34px; flex-wrap: wrap; }
-.imm-gauge-col { flex: 0 0 auto; text-align: center; }
-.imm-gauge { width: 300px; height: 172px; display: block; margin: 0 auto; }
-.imm-band { fill: none; stroke-width: 14; stroke-linecap: butt; }
-.imm-tick { stroke: var(--text-3, #9aa4ad); stroke-width: 1.5; }
-.imm-tick-t { font-size: 11px; fill: var(--text-3, #9aa4ad); }
-.imm-needle { stroke-width: 3; stroke-linecap: round; }
-.imm-hub { fill: var(--text, #333); }
-.imm-val { font-size: 30px; font-weight: 700; fill: var(--text, #333); }
-.imm-level { font-size: 15px; font-weight: 700; }
-.imm-asof { margin-top: 6px; font-size: 12.5px; color: var(--text-3, #8a949d); }
-.imm-stats { flex: 1; min-width: 220px; margin-top: 10px; }
-.imm-stats .imm-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.08); }
-.imm-stats .imm-k { font-size: 14px; color: var(--text-2, #555); }
-.imm-stats .imm-v { font-size: 17px; font-weight: 700; color: var(--text, #333); font-variant-numeric: tabular-nums; }
-.imm-stats .imm-note { margin-top: 10px; font-size: 12.5px; color: var(--text-3, #8a949d); }
-.imm-hist-col { flex: 1 1 100%; min-width: 0; margin-top: 4px; }
-.imm-hist { width: 100%; max-width: 860px; height: auto; display: block; }
-.imm-grid { stroke: rgba(0, 0, 0, 0.08); stroke-width: 1; }
-.imm-grid-t { font-size: 11px; fill: var(--text-3, #9aa4ad); }
-.imm-line { fill: none; stroke: #0866bb; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.imm-pt { fill: #0866bb; }
-.imm-pt-cur { fill: #d97a1e; }
-.imm-q { font-size: 11px; fill: var(--text-3, #9aa4ad); }
-.imm-q-cur { fill: var(--text, #333); font-weight: 600; }
+/* ================= 移民基本面冷热指数（2026-12-01，9.0 / v2 版式） =================
+   版式与「市场涨跌温度计」逐项同构：直接复用 .thermo-wrap / .thermo-svg / .thermo-stats /
+   .ts-row / .ts-box / .ts-list 以及 .tick-* 与 .mark-* 刻度类，
+   整块高度与温度计一致（用户 2026-12-01 明确要求「模块区间大小一致」）。
+   仅新增：迷你季度序列、冷热点色。冷热语义独立（蓝=冷 → 橙红=热），不复用涨跌色以免误读。 */
+.imm-svg { flex: 0 0 auto; }
+.imm-mini { margin-top: 12px; }
+.imm-mini svg { width: 100%; height: 34px; display: block; }
+.imm-base { stroke: var(--border-strong, #c9d2dc); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.imm-bar { fill: #c3ccd6; }
+.imm-bar-cur { fill: #c9502a; }
+.imm-mini-l {
+  display: flex; justify-content: space-between; margin-top: 3px;
+  font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+.imm-dot { background: #c9502a; opacity: 0.85; }
 
 @media (max-width: 760px) {
-  .imm-wrap { flex-direction: column; align-items: stretch; gap: 16px; }
-  .imm-gauge { width: 260px; height: 149px; }
-  .imm-hist-col { margin-top: 0; }
+  .imm-mini { margin-top: 10px; }
+  .imm-mini svg { height: 28px; }
 }
