@@ -386,6 +386,8 @@
 '市场涨跌温度计': 'Market Gauge',
 '移民基本面冷热指数': 'Immigration Fundamentals Heat Index',
 '冷热指数': 'Heat index',
+'比去年同期': 'vs. last year',
+'本季离港提取': 'Withdrawal this quarter',
 '离港提取（季度·70%）': 'Departure withdrawal (quarterly · 70%)',
 '出境动量（日度·30%）': 'Outbound momentum (daily · 30%)',
 '离港提取同比': 'Withdrawal YoY',

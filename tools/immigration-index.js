@@ -96,7 +96,10 @@ function levelOf(v) {
   } catch (e) {
     mom = null;   /* A 缺位 → 纯 B 口径，历史连续 */
   }
-  const W_B = 0.7, W_A = 0.3;
+  /* 2026-12-01 修订：A（机场出境）含旅游/留学/商务，用户明确质疑其代表性；
+     且日度与季度混用会导致「仪表用最新日度、折线用季度末」两套口径对不上。
+     指数回归单一 B 口径（积金局季度提取金额），A 仅作 reference 字段保留、权重 0。 */
+  const W_B = 1.0, W_A = 0.0;
   const momQ = (mom && mom.quarterEnds) || {};
   const momOf = (q) => {
     const r = momQ[q];
@@ -105,13 +108,11 @@ function levelOf(v) {
 
   const history = qs.map((q) => {
     const b = map(q.amount);
-    const a = momOf(q.quarter);
-    const idx = a == null ? b : Math.round((b * W_B + a * W_A) * 10) / 10;
     return {
       quarter: q.quarter,
-      index: idx,
+      index: b,
       bIndex: b,
-      aIndex: a,
+      aIndex: momOf(q.quarter),   /* 保留供参考，不参与 index */
       amount: q.amount,
       claims: q.claims == null ? null : q.claims,
     };
@@ -120,9 +121,8 @@ function levelOf(v) {
   const prev = history[history.length - 2];
   /* current 的 A 用「最新日度」而非季度末，让指数每天跟得上 */
   const aLatest = mom && mom.latest && mom.latest.index != null ? mom.latest.index : null;
-  const curIndex = aLatest == null
-    ? cur.bIndex
-    : Math.round((cur.bIndex * W_B + aLatest * W_A) * 10) / 10;
+  /* W_A = 0：指数严格等于季度 B，保证「仪表」与「折线末端」永远同值 */
+  const curIndex = cur.bIndex;
   const curLevel = levelOf(curIndex);
   const qn = cur.quarter.slice(-1);
   const yoyRec = history.find(
@@ -136,7 +136,8 @@ function levelOf(v) {
     generatedBy: 'tools/immigration-index.js',
     caliber: {
       v: 2,
-      desc: '离港基本面分（积金局「永久離港」季度提取）70% + 离港活动动量（机场香港居民出境 28 日 MA 同比）30%，合成 0–100',
+      desc: '离港基本面分：积金局「以永久離港為由提早提取強積金」季度金额，按固定锚窗 2022Q1–2025Q4 线性映射到 0–100',
+      meaning: '0 = 锚窗内最低（2025Q4 10.20 亿港元）；100 = 锚窗内最高（2023Q3 22.13 亿港元）；50 = 两者中点（16.17 亿）',
       anchor: {
         from: ANCHOR.from,
         to: ANCHOR.to,
@@ -147,9 +148,8 @@ function levelOf(v) {
         hiQuarter: hiQ,
         note: '锚窗固定不随新数据变动；每满 4 年滚动一次',
       },
-      momentum: mom ? 'active' : 'missing',
-      weights: { departure: W_B, momentum: W_A },
-      momentumNote: '机场出境含旅游/留学/商务，不等于移民人数；仅作高频方向指标',
+      weights: { departure: 1 },
+      referenceNote: '机场香港居民出境动量（28 日 MA 同比）仅作 reference 保留，权重 0：该口径含旅游/留学/商务，不等于移民，且日度与季度混用会造成口径不一致',
       levelBands: { cold: '0–20', cool: '20–40', neutral: '40–60', warm: '60–80', hot: '80–100' },
     },
     current: {
@@ -157,11 +157,12 @@ function levelOf(v) {
       index: curIndex,
       level: curLevel,
       components: {
-        departure: { index: cur.bIndex, weight: W_B, quarter: cur.quarter },
-        momentum: aLatest == null
-          ? null
-          : { index: aLatest, weight: W_A, date: mom.latest.date, yoyPct: mom.latest.yoyPct, ma28: mom.latest.ma28 },
+        departure: { index: cur.bIndex, weight: 1, quarter: cur.quarter },
       },
+      /* reference：机场出境动量，权重 0，不参与指数；保留供「资金/人流外流」类视图复用 */
+      reference: aLatest == null
+        ? null
+        : { kind: 'airportOutbound', index: aLatest, weight: 0, date: mom.latest.date, yoyPct: mom.latest.yoyPct, ma28: mom.latest.ma28 },
       amount: cur.amount,
       claims: cur.claims,
       prevIndex: prev ? prev.index : null,
@@ -181,7 +182,7 @@ function levelOf(v) {
   fs.writeFileSync(OUT, JSON.stringify(doc, null, 1));
   console.log(
     '[immigration] ' + cur.quarter + ' = ' + curIndex + '（' + curLevel + '）' +
-    '｜B ' + cur.bIndex + ' / A ' + (aLatest == null ? 'n.a.' : aLatest) +
+    '｜B ' + cur.bIndex + '（A 参考 ' + (aLatest == null ? 'n.a.' : aLatest) + '，权重 0）' +
     '｜同比 ' + (yoyPct == null ? 'n.a.' : yoyPct + '%') + '｜环比 ' + (qoqPct == null ? 'n.a.' : qoqPct + '%') +
     '｜锚窗 ' + ANCHOR.from + '–' + ANCHOR.to +
     '｜历史 ' + history.length + ' 季（其中 A 有效 ' + history.filter((h) => h.aIndex != null).length + ' 季）'
