@@ -333,7 +333,8 @@ soft_step "9.92/9 状态漂移（na/unmatched）" node tools/status-drift.js
 # 2026-12-01（9.0）：移民基本面冷热指数——重算落盘（幂等；数据源为积金局季度统计摘要
 # 人工核对录入 data/immigration/mpfa-quarterly.json，季度更新；预约动量接入后此处追加抓取步骤）。
 # run-issues 会检查 index.json 龄期（>130 天 = 新季度摘要应已发布，提醒更新源数据）。
-soft_step "9.91/9 移民基本面指数" node tools/immigration-index.js
+soft_step "9.90/9 离港活动动量（入境处日度客流）" sh -c "node tools/immd-momentum.js || node tools/immd-momentum.js --offline"
+soft_step "9.91/9 移民基本面指数（B70 + A30 合成）" node tools/immigration-index.js
 # 2026-11-23（用户要求）：每晚把「没自动解决的事」汇成清单——critical 进邮件，warn 随邮件附上。
 soft_step "9.93/9 遗留问题汇总" node tools/run-issues.js --print
 # 2026-11-19（8.0 交接验收发现）：9.5 的补抓会把 2 位净值写回 funds（AMTD 经 etnet 锚定，

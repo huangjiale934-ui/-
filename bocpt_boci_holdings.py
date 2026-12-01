@@ -124,6 +124,40 @@ def parse_alloc(pg, words, vocab=()):
     if not labels or not pcts:
         return []
 
+    # 2026-12-01：跨行标签拼接。PDF 会把长标签折成两行（实测 231：
+    # 「亞洲(日本，中國內地及」在 y=508、「中國香港除外)」在 y=516、x 相差 16），
+    # 原逻辑只做同行吸收，续行留在外面 → 名称被截断。此处按「括号未闭合」判定，
+    # 向后找 y 差 4–14、x 相近的 CJK 标签并回主标签，直到括号配平。
+    labels.sort(key=lambda b: (b["y"], b["x"]))
+    merged, taken = [], set()
+    for i, lb in enumerate(labels):
+        if i in taken:
+            continue
+        txt = lb["t"]
+        xe = lb["xe"]
+        guard = 0
+        while (txt.count("(") + txt.count("（")) > (txt.count(")") + txt.count("）")) and guard < 3:
+            guard += 1
+            nxt = None
+            for j in range(i + 1, len(labels)):
+                if j in taken:
+                    continue
+                cand = labels[j]
+                dy = cand["y"] - lb["y"]
+                dx = cand["x"] - lb["x"]
+                if 4 <= dy <= 14 and -12 <= dx <= 45 and re.search(r"[一-鿿]", cand["t"]):
+                    nxt = (j, cand)
+                    break
+                if dy > 16:
+                    break
+            if not nxt:
+                break
+            taken.add(nxt[0])
+            txt += nxt[1]["t"]
+            xe = max(xe, nxt[1]["xe"])
+        merged.append({"x": lb["x"], "y": lb["y"], "xe": xe, "t": txt})
+    labels = merged
+
     # 词典切分（配对前）：完整可切且 >=2 词才拆
     vs = sorted({v for v in vocab if len(v) >= 2}, key=len, reverse=True)
 
@@ -234,15 +268,23 @@ def parse_top10(pg, words):
     if not head:
         return []
     hy = min(w["top"] for w in head)
-    cs = [c for c in pg.chars if hy - 2 <= c["top"] <= hy + 195 and c["x0"] >= 280]
+    # 2026-12-01：y 上界收紧到「基金資產分佈 / Asset Allocation」标题之上。
+    # 原 hy+195 会覆盖下方资产分布区，使第 10 行未切分时把「債券」等类别名吞进持仓名（229 实测）。
+    y_end = hy + 195
+    for w in words:
+        if ("基金資產分佈" in w["text"] or "Asset Allocation" in w["text"]) and w["top"] > hy and w["x0"] >= 250:
+            y_end = min(y_end, w["top"] - 2)
+    cs = [c for c in pg.chars if hy - 2 <= c["top"] <= y_end and c["x0"] >= 280]
     chunks = []
     cur = None
     i = 0
     while i < len(cs):
         c = cs[i]
-        if c["text"].isdigit() and 283 <= c["x0"] <= 297:
+        # 2026-12-01：行号放宽到 280–306 并允许两位数（'10' 的 '0' 原落在 <300 之外，
+        # 导致第 10 行不切分、名称被下一行污染）；拼接上限同步放宽到 <315。
+        if c["text"].isdigit() and 280 <= c["x0"] <= 306:
             j, num = i, ""
-            while j < len(cs) and cs[j]["text"].isdigit() and cs[j]["x0"] < 300:
+            while j < len(cs) and cs[j]["text"].isdigit() and cs[j]["x0"] < 315:
                 num += cs[j]["text"]
                 j += 1
             if num and 1 <= int(num) <= 10 and j < len(cs) and not cs[j]["text"].isdigit():

@@ -119,20 +119,20 @@
       </div>
     </div>
 
+    <!-- 移民基本面冷热指数（2026-12-01）：放在温度计上方（用户 2026-12-01 要求调换） -->
+    <div class="mk-panel mk-thermo-panel mk-imm-panel">
+      <div class="mk-thermo-head">
+        <h3><span data-i18n="移民基本面冷热指数">移民基本面冷热指数</span><span class="h3-tip" data-tip="以移民基本面构建的 0–100 冷热指数：离港提取（积金局季刊，权重 70%）＋ 机场香港居民出境动量（日更，权重 30%）。读数越高＝离港压力越大，对本地资产需求越偏负面。不构成投资建议。">ⓘ</span></h3>
+      </div>
+      <div class="mk-slot mk-thermo-slot" id="mkImm"><div class="sk sk-thermo"></div></div>
+    </div>
+
     <!-- 市场涨跌温度计 -->
     <div class="mk-panel mk-thermo-panel">
       <div class="mk-thermo-head">
         <h3><span data-i18n="市场涨跌温度计">市场涨跌温度计</span><span class="h3-tip" data-tip="以全市场成分基金「近 1 年 · 年率化回报」按资产规模加权计算冷热口径；蓝为涨、绿为跌。积金局口径按季更新，此处用本站每日净值实时计算。">ⓘ</span></h3>
       </div>
       <div class="mk-slot mk-thermo-slot" id="mkThermo"><div class="sk sk-thermo"></div></div>
-    </div>
-
-    <!-- 移民基本面冷热指数（2026-12-01，9.0）：规格与温度计一致，放其正下方 -->
-    <div class="mk-panel mk-thermo-panel mk-imm-panel">
-      <div class="mk-thermo-head">
-        <h3><span data-i18n="移民基本面冷热指数">移民基本面冷热指数</span><span class="h3-tip" data-tip="以移民基本面数据构建的 0–100 冷热指数，用于相对反映市场情绪：读数越高，代表离港流出压力越大（移民离港越热），或对市场情绪构成越大的压力。口径 = 积金局「以永久離港為由提早提取強積金」季度金额，按固定锚定窗 2022Q1–2025Q4 归一（窗内最低 10.20 亿 = 0、最高 22.13 亿 = 100，锚窗固定不随新数据变动，每满 4 年滚动一次），并同时给出同比与环比变化以判断方向。入境处身份证预约配额的日度动量待接口接入后并入（届时权重 60/40）。指数按季更新，不构成任何投资建议。">ⓘ</span></h3>
-      </div>
-      <div class="mk-slot mk-thermo-slot" id="mkImm"><div class="sk sk-thermo"></div></div>
     </div>
 
     <!-- 环形图 / 扇形图 / 风险柱状图 -->

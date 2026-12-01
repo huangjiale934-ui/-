@@ -1,9 +1,9 @@
 {
- "updatedAt": 1796122557947,
+ "updatedAt": 1796125511590,
  "generatedBy": "tools/immigration-index.js",
  "caliber": {
   "v": 2,
-  "desc": "离港基本面分（积金局「永久離港」季度提取金额，固定锚定窗归一 0–100）",
+  "desc": "离港基本面分（积金局「永久離港」季度提取）70% + 离港活动动量（机场香港居民出境 28 日 MA 同比）30%，合成 0–100",
   "anchor": {
    "from": "2022Q1",
    "to": "2025Q4",
@@ -14,11 +14,12 @@
    "hiQuarter": "2023Q3",
    "note": "锚窗固定不随新数据变动；每满 4 年滚动一次"
   },
-  "bookingMomentum": "pending",
+  "momentum": "active",
   "weights": {
-   "departure": 1,
-   "booking": 0
+   "departure": 0.7,
+   "momentum": 0.3
   },
+  "momentumNote": "机场出境含旅游/留学/商务，不等于移民人数；仅作高频方向指标",
   "levelBands": {
    "cold": "0–20",
    "cool": "20–40",
@@ -29,15 +30,29 @@
  },
  "current": {
   "quarter": "2026Q3",
-  "index": 43.1,
+  "index": 49.5,
   "level": "neutral",
+  "components": {
+   "departure": {
+    "index": 43.1,
+    "weight": 0.7,
+    "quarter": "2026Q3"
+   },
+   "momentum": {
+    "index": 64.4,
+    "weight": 0.3,
+    "date": "2026-11-30",
+    "yoyPct": 4.3,
+    "ma28": 32010
+   }
+  },
   "amount": 15.34,
   "claims": 6300,
-  "prevIndex": 15.3,
+  "prevIndex": 28,
   "prevQuarter": "2026Q2",
   "prevAmount": 12.03,
   "qoqAmountPct": 27.5,
-  "yoyIndex": 53.6,
+  "yoyIndex": 49.4,
   "yoyQuarter": "2025Q3",
   "yoyAmountPct": -7.6,
   "trend": "falling"
@@ -46,114 +61,152 @@
   {
    "quarter": "2022Q1",
    "index": 83.3,
+   "bIndex": 83.3,
+   "aIndex": null,
    "amount": 20.14,
    "claims": 7500
   },
   {
    "quarter": "2022Q2",
    "index": 91.7,
+   "bIndex": 91.7,
+   "aIndex": null,
    "amount": 21.14,
    "claims": 8600
   },
   {
    "quarter": "2022Q3",
    "index": 97,
+   "bIndex": 97,
+   "aIndex": null,
    "amount": 21.77,
    "claims": 8600
   },
   {
    "quarter": "2022Q4",
    "index": 58.3,
+   "bIndex": 58.3,
+   "aIndex": null,
    "amount": 17.16,
    "claims": 7000
   },
   {
    "quarter": "2023Q1",
    "index": 46.4,
+   "bIndex": 46.4,
+   "aIndex": null,
    "amount": 15.73,
    "claims": 6700
   },
   {
    "quarter": "2023Q2",
    "index": 64.3,
+   "bIndex": 64.3,
+   "aIndex": null,
    "amount": 17.87,
    "claims": 7300
   },
   {
    "quarter": "2023Q3",
    "index": 100,
+   "bIndex": 100,
+   "aIndex": null,
    "amount": 22.13,
    "claims": 8700
   },
   {
    "quarter": "2023Q4",
    "index": 56,
+   "bIndex": 56,
+   "aIndex": null,
    "amount": 16.88,
    "claims": 7200
   },
   {
    "quarter": "2024Q1",
    "index": 40.8,
+   "bIndex": 40.8,
+   "aIndex": null,
    "amount": 15.07,
    "claims": 6500
   },
   {
    "quarter": "2024Q2",
    "index": 57.2,
+   "bIndex": 57.2,
+   "aIndex": null,
    "amount": 17.02,
    "claims": 7300
   },
   {
    "quarter": "2024Q3",
-   "index": 66.6,
+   "index": 74.1,
+   "bIndex": 66.6,
+   "aIndex": 91.5,
    "amount": 18.15,
    "claims": 7600
   },
   {
    "quarter": "2024Q4",
-   "index": 46.3,
+   "index": 60.6,
+   "bIndex": 46.3,
+   "aIndex": 93.9,
    "amount": 15.72,
    "claims": 6600
   },
   {
    "quarter": "2025Q1",
-   "index": 51.1,
+   "index": 35.8,
+   "bIndex": 51.1,
+   "aIndex": 0,
    "amount": 16.3,
    "claims": null
   },
   {
    "quarter": "2025Q2",
-   "index": 46.5,
+   "index": 40.7,
+   "bIndex": 46.5,
+   "aIndex": 27.3,
    "amount": 15.75,
    "claims": null
   },
   {
    "quarter": "2025Q3",
-   "index": 53.6,
+   "index": 49.4,
+   "bIndex": 53.6,
+   "aIndex": 39.6,
    "amount": 16.6,
    "claims": 6900
   },
   {
    "quarter": "2025Q4",
-   "index": 0,
+   "index": 20.4,
+   "bIndex": 0,
+   "aIndex": 68.1,
    "amount": 10.2,
    "claims": null
   },
   {
    "quarter": "2026Q1",
-   "index": 14.1,
+   "index": 39.1,
+   "bIndex": 14.1,
+   "aIndex": 97.3,
    "amount": 11.88,
    "claims": null
   },
   {
    "quarter": "2026Q2",
-   "index": 15.3,
+   "index": 28,
+   "bIndex": 15.3,
+   "aIndex": 57.7,
    "amount": 12.03,
    "claims": 5200
   },
   {
    "quarter": "2026Q3",
-   "index": 43.1,
+   "index": 48.7,
+   "bIndex": 43.1,
+   "aIndex": 61.7,
    "amount": 15.34,
    "claims": 6300
   }

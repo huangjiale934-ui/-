@@ -15,8 +15,13 @@
  *   锚窗内最低 = 0（2025Q4 10.20 亿）、最高 = 100（2023Q3 22.13 亿）。
  *   锚窗每满 4 年滚动一次（由 run-issues 的年度提醒触发），滚动时同步更新 anchor.note。
  *
- *   分量 A（预约动量，入境处 24 天配额余量降幅）= 待接入：入境处接口对本机 WAF 封锁
- *   （Incapsula），报文契约未逆向。接口契约明确后在此挂入，届时权重改 A60/B40。
+ *   分量 A（离港活动动量，2026-12-01 接入）= 入境处开放数据「日度客流」机场・香港居民・
+ *   出境人次的 28 日移动平均同比，由 tools/immd-momentum.js 生成（data/immigration/
+ *   immd-momentum.json）。映射：50 + 50 × clamp(yoy/15%, -1, 1)。
+ *   ⚠ A 含旅游/留学/商务，不等于移民人数，只作高频方向指标；2024Q3 之前因疫情基数
+ *   失真标 valid:false，不参与合成。
+ *   权重：B 70%（真移民提取，季度）/ A 30%（高频方向，日度）。A 缺位（或该季 invalid）时
+ *   退化为纯 B，保证历史连续、不插值。
  *
  * 数据自校验：data 里 annualCheck 给出 2022/2023/2024 年度官方合计，
  *   若季度加总与官方年度值偏差 > 0.05 亿则**拒绝写入**（防止录入错行）。
@@ -27,6 +32,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SRC = path.join(__dirname, '..', 'data', 'immigration', 'mpfa-quarterly.json');
+const SRC_A = path.join(__dirname, '..', 'data', 'immigration', 'immd-momentum.json');
 const OUT = path.join(__dirname, '..', 'data', 'immigration', 'index.json');
 
 /* 固定锚定窗：建窗后不得随新数据变动 */
@@ -83,14 +89,41 @@ function levelOf(v) {
   const hiQ = (anchorRows.find((q) => q.amount === hi) || {}).quarter;
   const map = (v) => Math.max(0, Math.min(100, Math.round(((v - lo) / (hi - lo)) * 1000) / 10));
 
-  const history = qs.map((q) => ({
-    quarter: q.quarter,
-    index: map(q.amount),
-    amount: q.amount,
-    claims: q.claims == null ? null : q.claims,
-  }));
+  /* ---- 分量 A（离港活动动量，日度；按季末对齐）---- */
+  let mom = null;
+  try {
+    mom = JSON.parse(fs.readFileSync(SRC_A, 'utf8'));
+  } catch (e) {
+    mom = null;   /* A 缺位 → 纯 B 口径，历史连续 */
+  }
+  const W_B = 0.7, W_A = 0.3;
+  const momQ = (mom && mom.quarterEnds) || {};
+  const momOf = (q) => {
+    const r = momQ[q];
+    return r && r.valid && r.index != null ? r.index : null;
+  };
+
+  const history = qs.map((q) => {
+    const b = map(q.amount);
+    const a = momOf(q.quarter);
+    const idx = a == null ? b : Math.round((b * W_B + a * W_A) * 10) / 10;
+    return {
+      quarter: q.quarter,
+      index: idx,
+      bIndex: b,
+      aIndex: a,
+      amount: q.amount,
+      claims: q.claims == null ? null : q.claims,
+    };
+  });
   const cur = history[history.length - 1];
   const prev = history[history.length - 2];
+  /* current 的 A 用「最新日度」而非季度末，让指数每天跟得上 */
+  const aLatest = mom && mom.latest && mom.latest.index != null ? mom.latest.index : null;
+  const curIndex = aLatest == null
+    ? cur.bIndex
+    : Math.round((cur.bIndex * W_B + aLatest * W_A) * 10) / 10;
+  const curLevel = levelOf(curIndex);
   const qn = cur.quarter.slice(-1);
   const yoyRec = history.find(
     (h) => h.quarter.slice(0, 4) === String(+cur.quarter.slice(0, 4) - 1) && h.quarter.slice(-1) === qn
@@ -103,7 +136,7 @@ function levelOf(v) {
     generatedBy: 'tools/immigration-index.js',
     caliber: {
       v: 2,
-      desc: '离港基本面分（积金局「永久離港」季度提取金额，固定锚定窗归一 0–100）',
+      desc: '离港基本面分（积金局「永久離港」季度提取）70% + 离港活动动量（机场香港居民出境 28 日 MA 同比）30%，合成 0–100',
       anchor: {
         from: ANCHOR.from,
         to: ANCHOR.to,
@@ -114,14 +147,21 @@ function levelOf(v) {
         hiQuarter: hiQ,
         note: '锚窗固定不随新数据变动；每满 4 年滚动一次',
       },
-      bookingMomentum: 'pending',
-      weights: { departure: 1.0, booking: 0.0 },
+      momentum: mom ? 'active' : 'missing',
+      weights: { departure: W_B, momentum: W_A },
+      momentumNote: '机场出境含旅游/留学/商务，不等于移民人数；仅作高频方向指标',
       levelBands: { cold: '0–20', cool: '20–40', neutral: '40–60', warm: '60–80', hot: '80–100' },
     },
     current: {
       quarter: cur.quarter,
-      index: cur.index,
-      level: levelOf(cur.index),
+      index: curIndex,
+      level: curLevel,
+      components: {
+        departure: { index: cur.bIndex, weight: W_B, quarter: cur.quarter },
+        momentum: aLatest == null
+          ? null
+          : { index: aLatest, weight: W_A, date: mom.latest.date, yoyPct: mom.latest.yoyPct, ma28: mom.latest.ma28 },
+      },
       amount: cur.amount,
       claims: cur.claims,
       prevIndex: prev ? prev.index : null,
@@ -140,9 +180,10 @@ function levelOf(v) {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(doc, null, 1));
   console.log(
-    '[immigration] ' + cur.quarter + ' = ' + cur.index + '（' + levelOf(cur.index) + '）' +
+    '[immigration] ' + cur.quarter + ' = ' + curIndex + '（' + curLevel + '）' +
+    '｜B ' + cur.bIndex + ' / A ' + (aLatest == null ? 'n.a.' : aLatest) +
     '｜同比 ' + (yoyPct == null ? 'n.a.' : yoyPct + '%') + '｜环比 ' + (qoqPct == null ? 'n.a.' : qoqPct + '%') +
-    '｜锚窗 ' + ANCHOR.from + '–' + ANCHOR.to + ' [' + lo + ' / ' + hi + ']' +
-    '｜历史 ' + history.length + ' 季'
+    '｜锚窗 ' + ANCHOR.from + '–' + ANCHOR.to +
+    '｜历史 ' + history.length + ' 季（其中 A 有效 ' + history.filter((h) => h.aIndex != null).length + ' 季）'
   );
 })();

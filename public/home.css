@@ -1239,24 +1239,46 @@ body { overflow-x: visible; }
 .mk-tag-m { color: #8a6f3c; background: #fbf4e6; }
 @media (max-width: 560px) { .mk-tag { font-size: 9.5px; padding: 1px 5px; margin-left: 4px; } }
 
-/* ================= 移民基本面冷热指数（2026-12-01，9.0 / v2 版式） =================
-   版式与「市场涨跌温度计」逐项同构：直接复用 .thermo-wrap / .thermo-svg / .thermo-stats /
-   .ts-row / .ts-box / .ts-list 以及 .tick-* 与 .mark-* 刻度类，
-   整块高度与温度计一致（用户 2026-12-01 明确要求「模块区间大小一致」）。
-   仅新增：迷你季度序列、冷热点色。冷热语义独立（蓝=冷 → 橙红=热），不复用涨跌色以免误读。 */
-.imm-svg { flex: 0 0 auto; }
-.imm-mini { margin-top: 12px; }
-.imm-mini svg { width: 100%; height: 34px; display: block; }
-.imm-base { stroke: var(--border-strong, #c9d2dc); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.imm-bar { fill: #c3ccd6; }
-.imm-bar-cur { fill: #c9502a; }
-.imm-mini-l {
-  display: flex; justify-content: space-between; margin-top: 3px;
-  font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums;
+/* ================= 移民基本面冷热指数（2026-12-01，9.1 版式回归） =================
+   形态：半环仪表 + 右侧对照卡 + 下方季度历史折线（用户确认保留此形态）。
+   宽度与「市场涨跌温度计」同栏一致，高度不强求相同。
+   配色：浅蓝为主（色带、折线、文字），浅绿为辅（当前值端点点缀）。 */
+.imm-wrap { display: flex; flex-wrap: wrap; gap: 26px 34px; align-items: flex-start; }
+.imm-gauge-col { flex: 0 0 320px; max-width: 100%; }
+.imm-gauge { width: 100%; height: auto; display: block; }
+.imm-track { fill: none; stroke: #f0f5fa; stroke-width: 16; }
+.imm-band { fill: none; stroke-width: 16; }
+.imm-tick { stroke: #c7d6e4; stroke-width: 1; }
+.imm-tick-t { font-size: 10.5px; fill: #93a8ba; font-variant-numeric: tabular-nums; }
+.imm-needle { stroke: #1b4a72; stroke-width: 2.5; stroke-linecap: round; }
+.imm-hub { fill: #1b4a72; }
+.imm-cap { fill: #5f9e2f; stroke: #fff; stroke-width: 1.6; }
+.imm-val { font-size: 28px; font-weight: 700; fill: #1b4a72; font-variant-numeric: tabular-nums; }
+.imm-level { font-size: 13px; font-weight: 600; fill: #5b7a93; letter-spacing: 0.5px; }
+.imm-asof { margin-top: 2px; text-align: center; font-size: 12.5px; color: #93a8ba; }
+.imm-stats { flex: 1 1 260px; min-width: 0; }
+.imm-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 10px 0; border-bottom: 1px dashed #e4eef7;
 }
-.imm-dot { background: #c9502a; opacity: 0.85; }
+.imm-row:last-of-type { border-bottom: 0; }
+.imm-k { font-size: 14px; color: #5b7a93; }
+.imm-v { font-size: 18px; font-weight: 700; color: #1b4a72; font-variant-numeric: tabular-nums; }
+.imm-note { margin-top: 8px; font-size: 12.5px; color: #93a8ba; }
+.imm-hist-col { flex: 1 1 100%; min-width: 0; }
+.imm-hist { width: 100%; height: auto; display: block; }
+.imm-grid { stroke: #e8f0f7; stroke-width: 1; }
+.imm-grid-t { font-size: 10.5px; fill: #93a8ba; }
+.imm-area { fill: rgba(116, 169, 214, 0.15); }
+.imm-line { fill: none; stroke: #74a9d6; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.imm-pt { fill: #74a9d6; }
+.imm-pt-cur { fill: #5f9e2f; stroke: #fff; stroke-width: 1.6; }
+.imm-q { font-size: 11px; fill: #93a8ba; }
+.imm-q-cur { font-size: 12.5px; font-weight: 700; fill: #5f9e2f; }
 
 @media (max-width: 760px) {
-  .imm-mini { margin-top: 10px; }
-  .imm-mini svg { height: 28px; }
+  .imm-wrap { gap: 18px; }
+  .imm-gauge-col { flex: 1 1 100%; }
+  .imm-gauge { max-width: 300px; margin: 0 auto; }
+  .imm-row { padding: 8px 0; }
 }

@@ -132,13 +132,15 @@ async function getWs() {
   report.immSvg = await evaluate(`(function(){
     var el = document.getElementById('mkImm');
     if (!el) return 'MISSING';
-    return { svg: el.querySelectorAll('svg.imm-svg').length,
-             pill: (el.querySelector('.mark-pill .mark-val')||{}).textContent,
-             bars: el.querySelectorAll('.imm-bar').length,
-             barCur: el.querySelectorAll('.imm-bar-cur').length,
-             boxes: el.querySelectorAll('.ts-box').length,
-             rows: el.querySelectorAll('.ts-list li').length,
-             fillH: (function(){ var r = el.querySelector('svg.imm-svg g rect'); return r ? r.getAttribute('height') : null; })() };
+    return { gauge: el.querySelectorAll('svg.imm-gauge').length,
+             bands: el.querySelectorAll('.imm-band').length,
+             ticks: el.querySelectorAll('.imm-tick-t').length,
+             hist: el.querySelectorAll('svg.imm-hist').length,
+             pts: el.querySelectorAll('.imm-pt').length,
+             cur: el.querySelectorAll('.imm-pt-cur').length,
+             rows: el.querySelectorAll('.imm-row').length,
+             val: (el.querySelector('.imm-val')||{}).textContent,
+             level: (el.querySelector('.imm-level')||{}).textContent };
   })()`);
   await shot('03-immigration');
 

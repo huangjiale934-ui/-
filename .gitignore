@@ -65,3 +65,6 @@ data/freshness.json
 
 # 回归快照（生成物，不入库）
 tools/reg/
+
+# 入境处日度客流原始 CSV（3.4MB，云端每次自下载；只入库生成的 immd-momentum.json）
+data/immigration/immd-daily.csv
