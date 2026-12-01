@@ -1,0 +1,82 @@
+{
+ "updatedAt": 1796114742084,
+ "generatedBy": "tools/immigration-index.js",
+ "caliber": {
+  "v": 1,
+  "desc": "离港基本面分（积金局「永久離港」季度提取金额，历史窗 min-max 归一 0–100）",
+  "bookingMomentum": "pending",
+  "weights": {
+   "departure": 1,
+   "booking": 0
+  },
+  "levelBands": {
+   "cold": "0–20",
+   "cool": "20–40",
+   "neutral": "40–60",
+   "warm": "60–80",
+   "hot": "80–100"
+  }
+ },
+ "current": {
+  "quarter": "2026Q3",
+  "index": 80.3,
+  "level": "hot",
+  "amount": 15.34,
+  "claims": 6300,
+  "prevIndex": 28.6,
+  "prevQuarter": "2026Q2",
+  "yoyIndex": 100,
+  "yoyQuarter": "2025Q3",
+  "yoyAmountPct": -7.6
+ },
+ "history": [
+  {
+   "quarter": "2025Q1",
+   "index": 95.3,
+   "amount": 16.3,
+   "claims": null
+  },
+  {
+   "quarter": "2025Q2",
+   "index": 86.7,
+   "amount": 15.75,
+   "claims": null
+  },
+  {
+   "quarter": "2025Q3",
+   "index": 100,
+   "amount": 16.6,
+   "claims": 6900
+  },
+  {
+   "quarter": "2025Q4",
+   "index": 0,
+   "amount": 10.2,
+   "claims": null
+  },
+  {
+   "quarter": "2026Q1",
+   "index": 26.3,
+   "amount": 11.88,
+   "claims": null
+  },
+  {
+   "quarter": "2026Q2",
+   "index": 28.6,
+   "amount": 12.03,
+   "claims": 5200
+  },
+  {
+   "quarter": "2026Q3",
+   "index": 80.3,
+   "amount": 15.34,
+   "claims": 6300
+  }
+ ],
+ "sources": [
+  "https://inews.hket.com/article/4229684（2026Q3 统计摘要报道）",
+  "https://www.hkcna.hk/cn/content/s6aa27a0ee4b09800a91ef7b7.html（2025 各季回溯）",
+  "https://inews.hket.com/article/4178311（2026Q2 统计摘要报道）",
+  "https://www.stheadline.com/realtime-finance/3640362（2026Q3 交叉印证）"
+ ]
+}

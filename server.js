@@ -805,6 +805,17 @@ const server = http.createServer(async (req, res) => {
   }
 
 
+  if (p === '/api/immigration') {
+    /* 2026-12-01（9.0）：移民基本面冷热指数。唯一口径生成器 tools/immigration-index.js
+       算好落盘 data/immigration/index.json（积金局季度离港提取 + 待接入的预约动量），
+       本接口只回读，与 /api/breadth 同一「生成器落盘 → 接口回读」模式。 */
+    return fs.readFile(path.join(__dirname, 'data', 'immigration', 'index.json'), (err, buf) => {
+      if (err) return send(res, 404, JSON.stringify({ error: '移民指数数据未生成' }));
+      return send(res, 200, buf);
+    });
+  }
+
+
   if (p === '/api/ticker') {
     return fs.readFile(path.join(__dirname, 'data', 'index.json'), (err, buf) => {
       if (err) return send(res, 404, JSON.stringify({ error: '指数数据未生成' }));

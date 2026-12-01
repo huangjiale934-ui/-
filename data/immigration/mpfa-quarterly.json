@@ -1,0 +1,19 @@
+{
+  "desc": "积金局《强制性公积金计划统计摘要》季刊公布的「以永久離開香港為由提早提取強積金」季度数字。人工核对录入（来源见 sources），季度更新；2026-12-01 由 9.0 录入。",
+  "unit": "亿港元",
+  "quarters": [
+    { "quarter": "2025Q1", "amount": 16.30, "claims": null, "src": "香港新闻网 2026-08-19 引积金局 2026Q2 统计摘要（去年首季约 16.3 亿）" },
+    { "quarter": "2025Q2", "amount": 15.75, "claims": null, "src": "由 2026Q2 金额 12.03 亿、按年 -23.62% 反推（≈15.75）" },
+    { "quarter": "2025Q3", "amount": 16.60, "claims": 6900, "src": "香港新闻网引积金局（去年第三季约 16.6 亿）；宗数由 2026Q3 6300 宗、按年 -8.7% 反推（≈6900）" },
+    { "quarter": "2025Q4", "amount": 10.20, "claims": null, "src": "香港新闻网 2026-08-19 引积金局（去年第四季约 10.2 亿）" },
+    { "quarter": "2026Q1", "amount": 11.88, "claims": null, "src": "香港新闻网 2026-08-19 引积金局 2026Q1 统计" },
+    { "quarter": "2026Q2", "amount": 12.03, "claims": 5200, "src": "积金局 2026Q2 统计摘要（HKET 2026-08-19：5200 宗、12.03 亿、按年 -23.62%/-18.75%）" },
+    { "quarter": "2026Q3", "amount": 15.34, "claims": 6300, "src": "积金局 2026Q3 统计摘要（HKET/星岛头条 2026-11：6300 宗、15.34 亿、按季 +27.5%/+21.2%、按年 -7.6%/-8.7%）" }
+  ],
+  "sources": [
+    "https://inews.hket.com/article/4229684（2026Q3 统计摘要报道）",
+    "https://www.hkcna.hk/cn/content/s6aa27a0ee4b09800a91ef7b7.html（2025 各季回溯）",
+    "https://inews.hket.com/article/4178311（2026Q2 统计摘要报道）",
+    "https://www.stheadline.com/realtime-finance/3640362（2026Q3 交叉印证）"
+  ]
+}

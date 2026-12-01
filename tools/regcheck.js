@@ -995,7 +995,9 @@ chk('深夜·⑦数据：holdings 451（含 mpf.hk 补齐）· trustee-perf 202�
   try {
     const h = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'holdings.json'), 'utf8'));
     const p = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'trustee-perf.json'), 'utf8'));
-    const hAia = Object.values(h.funds).filter((v) => v.src === 'aia').length;
+    /* 2026-12-01（9.0）：友邦 Q3 入库后持仓 src 从短码 'aia' 改为中文来源描述
+       「友邦強積金優選計劃基金表現概覽 PDF（2026-09-30）」，断言同步新口径。 */
+    const hAia = Object.values(h.funds).filter((v) => (v.src || '').indexOf('aia') >= 0 || ((v.src || '').indexOf('友邦') >= 0 && (v.src || '').indexOf('表現概覽') >= 0)).length;
     const pAia = Object.values(p.funds).filter((v) => v.src === 'aia').length;
     return h.count >= 400 && hAia >= 15 && p.count >= 200 && pAia >= 19;   /* 2026-10-20：mpf.hk 补齐后覆盖 451，友邦部分条目来源改标 mpf.hk */
   } catch (e) { return false; }

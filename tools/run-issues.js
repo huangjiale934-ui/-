@@ -146,6 +146,18 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
   if (c.summary.countDiff) add('critical', '两站条数不一致：' + JSON.stringify(c.summary));
 })();
 
+/* ⑧ 移民基本面冷热指数（2026-12-01，9.0）：源数据为积金局季度统计摘要（人工核对录入）。
+   每季约 2 个月后公布新摘要；index.json 的 current.quarter 龄期超过 130 天 → 提醒更新源数据。 */
+(function () {
+  const imm = readJson(D(path.join('immigration', 'index.json')), null);
+  if (!imm || !imm.current || !imm.current.quarter) { add('warn', '移民基本面指数缺数据（data/immigration/index.json）'); return; }
+  const q = String(imm.current.quarter);
+  const y = +q.slice(0, 4), qn = +q.slice(-1);
+  const qEnd = new Date(Date.UTC(y, qn * 3, 1));           /* 季度结束日的次月 1 日 */
+  const ageDays = Math.floor((Date.now() - qEnd.getTime()) / 86400e3);
+  if (ageDays > 130) add('warn', '移民基本面指数源数据已 ' + ageDays + ' 天未更新（' + q + '）：新季度统计摘要应已发布，请更新 data/immigration/mpfa-quarterly.json');
+})();
+
 /* ---- 输出 ---- */
 const critical = items.filter((x) => x.level === 'critical');
 const warn = items.filter((x) => x.level === 'warn');

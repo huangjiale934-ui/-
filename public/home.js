@@ -1117,3 +1117,115 @@
     } catch (e) {}
   }).catch(() => {});
 })();
+
+/* ================= 移民基本面冷热指数（2026-12-01，9.0） =================
+   数据源 /api/immigration：tools/immigration-index.js 生成（离港基本面分 = 积金局
+   「永久離港」季度提取金额历史窗归一；入境处预约动量待接口接入后并入）。
+   版式与「市场涨跌温度计」同规格：左侧半环仪表 + 右侧对照卡 + 下方季度历史线。 */
+(function initImmIndex() {
+  const slot = document.getElementById('mkImm');
+  if (!slot) return;
+  let last = null;
+
+  const LEVEL_KEY = { cold: '极度冷', cool: '偏冷', neutral: '中性', warm: '偏热', hot: '热' };
+  const COL = { cold: '#3f8fd2', cool: '#6ea8dd', neutral: '#b9b9a8', warm: '#dfa24a', hot: '#d97a1e' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function gaugeSVG(v, level) {
+    /* 半环仪表：0（左）→100（右），5 段色带 + 指针 */
+    const W = 300, H = 172, cx = W / 2, cy = 158, R = 118;
+    const a = Math.PI * (1 - v / 100);
+    const nx = cx + Math.cos(a) * (R - 26), ny = cy - Math.sin(a) * (R - 26);
+    const col = COL[level] || COL.neutral;
+    const arc = (r, from, to) => {
+      const x1 = cx + Math.cos(Math.PI * (1 - from / 100)) * r, y1 = cy - Math.sin(Math.PI * (1 - from / 100)) * r;
+      const x2 = cx + Math.cos(Math.PI * (1 - to / 100)) * r, y2 = cy - Math.sin(Math.PI * (1 - to / 100)) * r;
+      return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+    };
+    const bands = [[0, 20, COL.cold], [20, 40, COL.cool], [40, 60, COL.neutral], [60, 80, COL.warm], [80, 100, COL.hot]];
+    let svg = '<svg class="imm-gauge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(TT('移民基本面冷热指数')) + '">';
+    bands.forEach(function (b) {
+      svg += '<path class="imm-band" d="' + arc(R - 16, b[0], b[1]) + '" stroke="' + b[2] + '"/>';
+    });
+    [0, 20, 40, 60, 80, 100].forEach(function (t) {
+      const ta = Math.PI * (1 - t / 100);
+      const x1 = cx + Math.cos(ta) * (R - 22), y1 = cy - Math.sin(ta) * (R - 22);
+      const x2 = cx + Math.cos(ta) * (R - 12), y2 = cy - Math.sin(ta) * (R - 12);
+      const xl = cx + Math.cos(ta) * (R + 2), yl = cy - Math.sin(ta) * (R + 2);
+      svg += '<line class="imm-tick" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'
+        + '<text class="imm-tick-t" x="' + xl.toFixed(1) + '" y="' + yl.toFixed(1) + '" text-anchor="middle">' + t + '</text>';
+    });
+    svg += '<line class="imm-needle" x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="' + col + '"/>'
+      + '<circle class="imm-hub" cx="' + cx + '" cy="' + cy + '" r="7"/>'
+      + '<text class="imm-val" x="' + cx + '" y="' + (cy - 34) + '" text-anchor="middle">' + (v == null ? '—' : v.toFixed(1)) + '</text>'
+      + '<text class="imm-level" x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" fill="' + col + '">' + esc(TT(LEVEL_KEY[level] || '—')) + '</text>'
+      + '</svg>';
+    return svg;
+  }
+
+  function histSVG(history) {
+    const W = 640, H = 150, padL = 34, padR = 16, padT = 14, padB = 30;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const pts = history.map(function (h, i) {
+      return { x: padL + (history.length === 1 ? iw / 2 : (iw * i) / (history.length - 1)), y: padT + ih * (1 - h.index / 100), q: h.quarter, v: h.index };
+    });
+    let path = '';
+    pts.forEach(function (p, i) { path += (i ? ' L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
+    let svg = '<svg class="imm-hist" viewBox="0 0 ' + W + ' ' + H + '" role="img" preserveAspectRatio="xMidYMid meet">';
+    [0, 50, 100].forEach(function (g) {
+      const y = padT + ih * (1 - g / 100);
+      svg += '<line class="imm-grid" x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '"/>'
+        + '<text class="imm-grid-t" x="' + (padL - 6) + '" y="' + (y + 3.5) + '" text-anchor="end">' + g + '</text>';
+    });
+    svg += '<path class="imm-line" d="' + path + '"/>';
+    pts.forEach(function (p, i) {
+      const lastOne = i === pts.length - 1;
+      svg += '<circle class="imm-pt' + (lastOne ? ' imm-pt-cur' : '') + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (lastOne ? 5 : 3.5) + '"><title>' + esc(p.q + ' · ' + p.v.toFixed(1)) + '</title></circle>';
+      if (i % 2 === 0 || lastOne) svg += '<text class="imm-q' + (lastOne ? ' imm-q-cur' : '') + '" x="' + p.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(p.q) + '</text>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  function render(j) {
+    if (!slot) return;
+    if (!j || !j.current || j.current.index == null) {
+      slot.innerHTML = '<div class="chart-empty">' + TT('暂无移民指数数据') + '</div>';
+      return;
+    }
+    const c = j.current;
+    const qLabel = c.quarter.slice(0, 4) + ' Q' + c.quarter.slice(-1);
+    let h = '<div class="imm-wrap">'
+      + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level)
+      + '<div class="imm-asof">' + TT('数据截至') + ' ' + esc(qLabel) + ' · ' + TT('按季更新') + '</div></div>'
+      + '<div class="imm-stats">';
+    const rows = [
+      [TT('前一季度') + '（' + esc(c.prevQuarter || '—') + '）', c.prevIndex == null ? '—' : c.prevIndex.toFixed(1)],
+      [TT('去年同季') + '（' + esc(c.yoyQuarter || '—') + '）', c.yoyIndex == null ? '—' : c.yoyIndex.toFixed(1)],
+      [TT('最新季度离港提取'), (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + TT('亿港元')],
+      [TT('申索宗数'), (c.claims == null ? '—' : String(c.claims)) + ' ' + TT('宗')],
+    ];
+    rows.forEach(function (r) {
+      h += '<div class="imm-row"><span class="imm-k">' + r[0] + '</span><b class="imm-v">' + esc(r[1]) + '</b></div>';
+    });
+    h += '<div class="imm-note">' + TT('日度预约动量待接入；当前口径为离港基本面分（权重 100%）') + '</div>'
+      + '</div>'
+      + '<div class="imm-hist-col">' + histSVG(j.history || []) + '</div>'
+      + '</div>';
+    slot.innerHTML = h;
+  }
+
+  function load() {
+    fetch('/api/immigration').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.current) return;
+      last = j;
+      render(last);
+    }).catch(function () {});
+  }
+
+  document.addEventListener('mpf:lang', function () { if (last) render(last); });
+  load();
+})();

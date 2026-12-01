@@ -277,6 +277,9 @@ jobs:
           # 2026-11-19：与 daily.sh 同因——gap-check 的补抓会把 2 位净值写回 funds（AMTD 经 etnet），
           # 上面 205 行的 nav-round4 已过期；构建前再归一一次，避免 funds/hist 精度不一致。
           node tools/nav-round4.js
+          # 2026-12-01（9.0）：移民基本面冷热指数——重算落盘（积金局季度离港提取，
+          # 数据源 mpfa-quarterly.json 随仓库走；预约动量接入后再追加抓取步骤）。
+          node tools/immigration-index.js || echo "!! 移民指數生成失敗（保留舊數據）"
           node tools/health-check.js --local || echo "!! health-check 有告警（不影响发布）"
           # 2026-11-23（用户要求：解决不了的必须告诉我）：把本班没自动解决的事汇总，
           # critical 进下面的告警邮件，warn 随邮件附上；同时写 Actions 的 Step Summary。
