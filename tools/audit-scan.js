@@ -13,6 +13,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [
   ['home', 'http://127.0.0.1:3999/home.html'],
   ['index', 'http://127.0.0.1:3999/index.html'],
+  ['analysis', 'http://127.0.0.1:3999/analysis.html'],
+  ['ranking', 'http://127.0.0.1:3999/ranking.html'],
 ];
 
 const proc = spawn(CHROME, [

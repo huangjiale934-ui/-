@@ -87,7 +87,31 @@ function levelOf(v) {
   const hi = Math.max.apply(null, anchorRows.map((q) => q.amount));
   const loQ = (anchorRows.find((q) => q.amount === lo) || {}).quarter;
   const hiQ = (anchorRows.find((q) => q.amount === hi) || {}).quarter;
-  const map = (v) => Math.max(0, Math.min(100, Math.round(((v - lo) / (hi - lo)) * 1000) / 10));
+
+  /* ---- 指数构建：历史百分位（2026-12-01 第三次修订）----
+     弃用 min-max 的理由：端点由单个极值决定（2025Q4 恰好最低就变 0），
+     且金额集中在 15-18 亿区间，线性映射会把中间样本压缩、两端拉伸，
+     43 分并不能说明「在历史上算高还是低」。
+     改为百分位：把全部季度金额升序排列，当前值按名次线性插值到 0-100。
+       0   = 历史最低（2025Q4 10.20 亿）
+       100 = 历史最高（2023Q3 22.13 亿）
+       40  = 比历史上 40% 的季度更高（即处于第 40 百分位）
+     这是金融业描述「历史分位」的标准做法（同 CNN Fear & Greed 的分位思路），
+     对极值不敏感、分布更均匀、含义可直接用一句话讲清。 */
+  const allVals = qs.map((q) => q.amount).slice().sort((a, b) => a - b);
+  const meanAll = allVals.reduce((a, b) => a + b, 0) / allVals.length;
+  function pctRank(v) {
+    const n = allVals.length;
+    if (n < 2) return 50;
+    if (v <= allVals[0]) return 0;
+    if (v >= allVals[n - 1]) return 100;
+    let i = 0;
+    while (i < n - 2 && allVals[i + 1] < v) i++;
+    const a = allVals[i], b = allVals[i + 1];
+    const frac = b === a ? 0 : (v - a) / (b - a);
+    return Math.round(((i + frac) / (n - 1)) * 1000) / 10;
+  }
+  const map = (v) => pctRank(v);
 
   /* ---- 分量 A（离港活动动量，日度；按季末对齐）---- */
   let mom = null;
@@ -136,8 +160,10 @@ function levelOf(v) {
     generatedBy: 'tools/immigration-index.js',
     caliber: {
       v: 2,
-      desc: '离港基本面分：积金局「以永久離港為由提早提取強積金」季度金额，按固定锚窗 2022Q1–2025Q4 线性映射到 0–100',
-      meaning: '0 = 锚窗内最低（2025Q4 10.20 亿港元）；100 = 锚窗内最高（2023Q3 22.13 亿港元）；50 = 两者中点（16.17 亿）',
+      desc: '离港基本面分：积金局「以永久離港為由提早提取強積金」季度金额，在 2022Q1 起全部季度中的历史百分位（0-100）',
+      meaning: '读数 = 当前季度金额在历史 19 个季度中的百分位：40 表示比历史上 40% 的季度更高。' + '端点：0 = 历史最低 2025Q4 10.20 亿；100 = 历史最高 2023Q3 22.13 亿。',
+      method: 'percentile',
+      meanAmount: Math.round(meanAll * 100) / 100,
       anchor: {
         from: ANCHOR.from,
         to: ANCHOR.to,
@@ -165,6 +191,9 @@ function levelOf(v) {
         : { kind: 'airportOutbound', index: aLatest, weight: 0, date: mom.latest.date, yoyPct: mom.latest.yoyPct, ma28: mom.latest.ma28 },
       amount: cur.amount,
       claims: cur.claims,
+      percentile: cur.bIndex,
+      vsMeanPct: Math.round(((cur.amount / meanAll) - 1) * 1000) / 10,
+      meanAmount: Math.round(meanAll * 100) / 100,
       prevIndex: prev ? prev.index : null,
       prevQuarter: prev ? prev.quarter : null,
       prevAmount: prev ? prev.amount : null,
@@ -184,7 +213,7 @@ function levelOf(v) {
     '[immigration] ' + cur.quarter + ' = ' + curIndex + '（' + curLevel + '）' +
     '｜B ' + cur.bIndex + '（A 参考 ' + (aLatest == null ? 'n.a.' : aLatest) + '，权重 0）' +
     '｜同比 ' + (yoyPct == null ? 'n.a.' : yoyPct + '%') + '｜环比 ' + (qoqPct == null ? 'n.a.' : qoqPct + '%') +
-    '｜锚窗 ' + ANCHOR.from + '–' + ANCHOR.to +
+    '｜百分位 ' + cur.bIndex + '｜均值 ' + (Math.round(meanAll * 100) / 100) + '｜锚窗 ' + ANCHOR.from + '–' + ANCHOR.to +
     '｜历史 ' + history.length + ' 季（其中 A 有效 ' + history.filter((h) => h.aIndex != null).length + ' 季）'
   );
 })();

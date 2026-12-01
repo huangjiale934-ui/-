@@ -1239,38 +1239,53 @@ body { overflow-x: visible; }
 .mk-tag-m { color: #8a6f3c; background: #fbf4e6; }
 @media (max-width: 560px) { .mk-tag { font-size: 9.5px; padding: 1px 5px; margin-left: 4px; } }
 
-/* ================= 移民基本面冷热指数（2026-12-01，9.2 精简版） =================
-   版式复用温度计的 .ts-row / .ts-box 卡片，去掉虚线行与大留白；
-   配色：浅蓝为主（色带、折线、面积），浅绿只用于当前值端点。 */
-.imm-wrap { display: flex; flex-direction: column; gap: 10px; }
-.imm-top { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-.imm-gauge-col { flex: 0 0 250px; max-width: 100%; }
+/* ================= 移民基本面冷热指数（2026-12-02，9.3 版式重构） =================
+   布局：左侧仪表盘 / 右侧对比走势图（可切换周期）/ 下方解读文字。
+   配色：浅蓝为主（色带、移民线），标普对比线用中性灰蓝虚线，浅绿只标当前值端点。 */
+.imm-wrap { display: flex; flex-direction: column; gap: 14px; }
+.imm-top { display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap; }
+.imm-gauge-col { flex: 0 0 266px; max-width: 100%; }
 .imm-gauge { width: 100%; height: auto; display: block; }
-.imm-track { fill: none; stroke: #f0f5fa; stroke-width: 13; }
-.imm-band { fill: none; stroke-width: 13; }
+.imm-track { fill: none; stroke: #eef4fa; stroke-width: 15; }
+.imm-band { fill: none; stroke-width: 15; stroke-linecap: butt; }
 .imm-tick-t { font-size: 10.5px; fill: #93a8ba; font-variant-numeric: tabular-nums; }
-.imm-needle { stroke: #1b4a72; stroke-width: 2.5; stroke-linecap: round; }
-.imm-cap { fill: #5f9e2f; stroke: #fff; stroke-width: 1.5; }
-.imm-val { font-size: 26px; font-weight: 700; fill: #1b4a72; font-variant-numeric: tabular-nums; }
-.imm-level { font-size: 12.5px; font-weight: 600; fill: #5b7a93; letter-spacing: 0.5px; }
-.imm-main { flex: 1 1 380px; min-width: 0; }
-.imm-cards { margin-bottom: 0; grid-template-columns: repeat(2, 1fr); }
-.imm-unit { font-size: 14px; font-weight: 500; color: var(--text-3); }
-.imm-hist-col { width: 100%; }
+.imm-needle { stroke: #1b4a72; stroke-width: 3; stroke-linecap: round; }
+.imm-hub { fill: #fff; stroke: #d8e4ef; stroke-width: 1; }
+.imm-val { font-size: 30px; font-weight: 700; fill: #1b4a72; font-variant-numeric: tabular-nums; }
+.imm-level { font-size: 13px; font-weight: 600; fill: #5b7a93; letter-spacing: 0.5px; }
+
+.imm-chart-col { flex: 1 1 420px; min-width: 0; }
+.imm-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.imm-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); }
+.imm-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-left: 8px; }
+.imm-legend .lg-imm { background: #3f7cb0; margin-left: 0; }
+.imm-legend .lg-spx { background: #b9c6d4; }
+.imm-tabs { display: inline-flex; gap: 4px; }
+.imm-tab {
+  font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--text-3);
+}
+.imm-tab.on { background: var(--brand-weak, #e8f2fb); border-color: var(--brand-line, #cfe2f3); color: var(--brand, #0866bb); font-weight: 600; }
 .imm-hist { width: 100%; height: auto; display: block; }
-.imm-grid { stroke: #e8f0f7; stroke-width: 1; }
+.imm-grid { stroke: #eef4fa; stroke-width: 1; }
 .imm-grid-t { font-size: 10px; fill: #93a8ba; }
-.imm-area { fill: rgba(116, 169, 214, 0.15); }
-.imm-line { fill: none; stroke: #74a9d6; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.imm-area { fill: rgba(116, 169, 214, 0.14); }
+.imm-line { fill: none; stroke: #3f7cb0; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.imm-spx { fill: none; stroke: #b9c6d4; stroke-width: 1.8; stroke-dasharray: 4 3; }
 .imm-pt { fill: #74a9d6; }
-.imm-pt-cur { fill: #5f9e2f; stroke: #fff; stroke-width: 1.5; }
+.imm-pt-cur { fill: #5f9e2f; stroke: #fff; stroke-width: 1.6; }
 .imm-q { font-size: 10.5px; fill: #93a8ba; }
 .imm-q-cur { font-size: 12px; font-weight: 700; fill: #5f9e2f; }
 
+.imm-desc { font-size: 13px; line-height: 1.7; color: var(--text-2, #4a5b6b); }
+
+@media (max-width: 900px) {
+  .imm-top { gap: 18px; }
+  .imm-gauge-col { flex: 0 0 220px; }
+}
 @media (max-width: 760px) {
-  .imm-top { gap: 14px; }
+  .imm-top { flex-direction: column; }
   .imm-gauge-col { flex: 1 1 100%; }
-  .imm-gauge { max-width: 240px; margin: 0 auto; }
-  .imm-cards { grid-template-columns: 1fr 1fr; }
-  .imm-cards .ts-box:last-child { grid-column: 1 / -1; }
+  .imm-gauge { max-width: 260px; margin: 0 auto; }
+  .imm-chart-col { flex: 1 1 100%; }
 }
