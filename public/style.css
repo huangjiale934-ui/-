@@ -1448,6 +1448,7 @@ table.data th:hover { background: var(--brand-soft); }
 .dca-tbl .r { text-align: right; font-variant-numeric: tabular-nums; }
 .dca-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
 .dca-err { color: var(--up); font-size: 13px; padding: 10px 0; }
+.dca-warn { color: #8a5a00; background: #fff6e0; border: 1px solid #f0d9a8; border-radius: 8px; font-size: 13px; padding: 8px 10px; margin: 0 0 10px; line-height: 1.5; }
 .dca-loading { color: var(--text-3); font-size: 13px; padding: 10px 0; }
 @media (max-width: 720px) {
   .dca-kpis { grid-template-columns: repeat(2, 1fr); }

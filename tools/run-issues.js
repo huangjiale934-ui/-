@@ -31,9 +31,23 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
   const i = log.lastIndexOf('季度持仓刷新开始');
   if (i < 0) return;
   const tail = log.slice(i);
-  const fails = tail.split('\n').filter((l) => l.indexOf('✘') >= 0)
+  const fails0 = tail.split('\n').filter((l) => l.indexOf('✘') >= 0)
     .map((l) => l.replace(/^.*✘\s*/, '').replace(/（http[^）]*）/g, '').trim())
     .filter(Boolean);
+  /* 2026-12-01：AMTD 便览走 Chrome 渲染，偶发失败；只要 AMTD 净值仍跟得上全市场
+     最新净值日，就不该每天提醒「季度链路未完成」。 */
+  const fAll = readJson(D('funds.json'), null);
+  let amtdFresh = false;
+  try {
+    if (fAll && fAll.funds) {
+      const all = fAll.funds.map((x) => x.navAsOf).filter(Boolean).sort();
+      const am = fAll.funds.filter((x) => /AMTD/.test(x.scheme || '')).map((x) => x.navAsOf).filter(Boolean).sort();
+      if (all.length && am.length) {
+        amtdFresh = (new Date(all[all.length - 1]) - new Date(am[am.length - 1])) <= 3 * 864e5;
+      }
+    }
+  } catch (e) {}
+  const fails = fails0.filter((t) => !(amtdFresh && /AMTD/.test(t)));
   fails.forEach((t) => add('warn', '季度链路未完成：' + t));
   /* 2026-11-26（用户要求）：便覽改用积金局回退源 = 某家受托人站已不可用，必须让我知道 */
   tail.split('\n').filter((l) => l.indexOf('MPFA 回退源') >= 0).forEach((l) => {
@@ -78,7 +92,14 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
   }
   const prev = days[days.length - 2];
   if (prev && prev.date && today.date) {
-    const same = (today.naIds || []).filter((id) => (prev.naIds || []).indexOf(id) >= 0);
+    /* 2026-12-01（核验报告 C10）：non-unit.json 里登记的利息基金/非单位化基金，
+       官方本来就不提供单位净值，长期 na 是正确状态，不能每天报 critical。 */
+    let exempt = new Set();
+    try {
+      const nu = readJson(D('non-unit.json'), null);
+      (nu && nu.funds || []).forEach((x) => { if (x && x.id) exempt.add(String(x.id)); });
+    } catch (e) {}
+    const same = (today.naIds || []).filter((id) => (prev.naIds || []).indexOf(id) >= 0 && !exempt.has(String(id)));
     if (same.length) add('critical', '连续 2 天状态异常（na 未恢复）：' + same.join(' '));
   }
 })();
@@ -94,12 +115,14 @@ const add = (level, text, extra) => items.push(Object.assign({ level, text }, ex
     const a = x.alloc || [];
     if (a.length) {
       const s = a.reduce((q, b) => q + (Number(b.weight) || 0), 0);
-      if (s > 100.5) over.push(id + ':' + s.toFixed(1));
+      /* 2026-12-01（核验报告 A3/C10）：阈值从 100.5 收紧到 100.01，
+         并把全部超限条目计入（原来只列前 10 个，掩盖了 48 条的实际规模）。 */
+      if (s > 100.01) over.push(id + ':' + s.toFixed(2));
     }
     const t = (x.top10 || []).length;
     if (t > 0 && t < 10) short.push(id + ':' + t);
   });
-  if (over.length) add('warn', '持仓配置合计 >100%：' + over.slice(0, 10).join(' ') + (over.length > 10 ? ' …' : ''));
+  if (over.length) add('warn', '持仓配置合计 >100%：' + over.length + ' 条（' + over.slice(0, 12).join(' ') + (over.length > 12 ? ' …' : '') + '）');
   if (short.length) add('warn', '前十大不足 10 条：' + short.slice(0, 10).join(' ') + (short.length > 10 ? ' …' : ''));
 })();
 

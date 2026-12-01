@@ -1620,6 +1620,8 @@
 
 '名称/受托人/计划': '名稱／受託人／計劃',
 
+'权重合计为 {w}%，实际每月投入为 {a} 港元（按供款额 × 权重计）。': '權重合計為 {w}%，實際每月投入為 {a} 港元（按供款額 × 權重計）。',
+
 };
   for (var k in H) { if (Object.prototype.hasOwnProperty.call(H, k)) w.HANT[k] = H[k]; }
 })(window);

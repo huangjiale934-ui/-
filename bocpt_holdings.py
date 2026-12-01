@@ -45,7 +45,9 @@ def parse_page(pg, t):
         # 去掉英文后缀（中銀保誠中國股票基金◆ BOC-Prudential China Equity…）与描述尾巴
         name = re.split(r"\s{2,}|◆|\s+BOC|為一股票基金|為一", name)[0].strip()
     asof = None
-    m = re.search(r"截至\s*(?:As at\s*)?(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    # 2026-12-01：三季度版式没有「截至」行，改用「匯報日 Reporting Date: 30/9/2026」
+    m = (re.search(r"截至\s*(?:As at\s*)?(\d{1,2})/(\d{1,2})/(\d{4})", t)
+         or re.search(r"(?:Reporting Date|匯報日|報告日)\s*[:：]?\s*(\d{1,2})/(\d{1,2})/(\d{4})", t))
     if m:
         asof = "%s-%02d-%02d" % (m.group(3), int(m.group(2)), int(m.group(1)))
     if not asof:
@@ -159,11 +161,24 @@ def parse_page(pg, t):
     return name, asof, top10, alloc
 
 
+def cover_asof(pdf):
+    """从封面/前几页取报告期（三季度的写法是「匯報日 Reporting Date: 30/9/2026」）。"""
+    import re as _re
+    for pg in pdf.pages[:3]:
+        t = pg.extract_text() or ""
+        m = (_re.search(r"截至\s*(?:As at\s*)?(\d{1,2})/(\d{1,2})/(\d{4})", t)
+             or _re.search(r"(?:Reporting Date|匯報日|報告日)\s*[:：]?\s*(\d{1,2})/(\d{1,2})/(\d{4})", t))
+        if m:
+            return "%s-%02d-%02d" % (m.group(3), int(m.group(2)), int(m.group(1)))
+    return None
+
+
 def main():
     hld = json.load(open(HOLD, encoding="utf-8"))
     FN = json.load(open(os.path.join(DATA, "funds.json"), encoding="utf-8"))["funds"]
     mine = {x.get("fundBase") or x.get("fund"): x for x in FN if "中銀保誠" in (x.get("trustee") or "")}
     pdf = pdfplumber.open(PDF)
+    cover_date = cover_asof(pdf)   # 2026-12-01：逐只页可能没有日期行，用封面兜底
     ok = 0
     for pi, pg in enumerate(pdf.pages):
         t = pg.extract_text() or ""
@@ -183,9 +198,12 @@ def main():
         if not x:
             print("✘ p%d %s：未匹配清单" % (pi + 1, name))
             continue
+        _asof = asof or cover_date or "2026-06-30"
+        _q = (int(_asof[5:7]) - 1) // 3 + 1
         hld["funds"][str(x["id"])] = {
-            "asOf": asof or "2026-06-30",
-            "src": "中銀保誠「%s」季度基金便覽 PDF（2Q26）" % SRC_MAP.get(os.path.basename(PDF), "基金便覽"),
+            "asOf": _asof,
+            "src": "中銀保誠「%s」季度基金便覽 PDF（%sQ%d）" % (
+                SRC_MAP.get(os.path.basename(PDF), "基金便覽"), _asof[:4], _q),
             "top10": top10,
             "alloc": alloc,
             "allocLabel": "資產分佈（行業）" if alloc else None,

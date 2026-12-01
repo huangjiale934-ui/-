@@ -112,7 +112,9 @@ function loadSelfStat() {
     /* 2026-10-31（用户要求）：补充规模加权平均——权重=基金资产规模（积金局季度值） */
     let sizeById = null;
     try {
-      const fd = JSON.parse(fs.readFileSync(path.join(DATA, 'funds.json'), 'utf8'));
+      /* 2026-12-01（核验报告 A5）：这里原来引用未定义的 DATA，异常被 catch 吞掉，
+         wavg 永远是 null → 首页只能用等权平均却标着「规模加权」。 */
+      const fd = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'funds.json'), 'utf8'));
       sizeById = {};
       (fd.funds || []).forEach((x) => { sizeById[String(x.id)] = Number(x.size) || 0; });
     } catch (e2) { sizeById = null; }
@@ -1077,15 +1079,29 @@ const server = http.createServer(async (req, res) => {
         const byId = {};
         funds.forEach((f) => { byId[String(f.id)] = f; });
         const rows = [];
+        const seenTop = new Set();
         Object.keys(perf).forEach((id) => {
           const p2 = perf[id];
           const f = byId[id];
           if (!f) return;
+          seenTop.add(String(id));
           rows.push({
             id, fund: f.fund, fundBase: f.fundBase, unit: f.unit || '', scheme: f.scheme, trustee: f.trustee,
             y1: p2.y1, y3a: p2.y3a, y5a: p2.y5a, ytd: p2.ytd, m1: p2.m1, w1: p2.w1,
             mdd: p2.mdd1 != null ? p2.mdd1 : p2.mdd, mdd5: p2.mdd5,
             vol1: p2.vol1, sharpe1: p2.sharpe1, asOf: p2.asOf, size: f.size,
+          });
+        });
+        /* 2026-12-01（核验报告 A5）：规模榜原来只从 nav-perf 里取，利息基金（非单位化、
+           无日度净值）被整体排除，即便它有官方规模。规模是积金局字段，与净值无关，
+           这里把有 size 但没有 perf 的基金补进候选；其他指标仍会因值为 null 被过滤掉。 */
+        funds.forEach((f) => {
+          if (f.size == null || seenTop.has(String(f.id))) return;
+          rows.push({
+            id: String(f.id), fund: f.fund, fundBase: f.fundBase, unit: f.unit || '',
+            scheme: f.scheme, trustee: f.trustee,
+            y1: null, y3a: null, y5a: null, ytd: null, m1: null, w1: null,
+            mdd: null, mdd5: null, vol1: null, sharpe1: null, asOf: '', size: f.size,
           });
         });
         global.__topCache = { at: now, rows };

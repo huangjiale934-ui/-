@@ -1763,6 +1763,8 @@
 
 '名称/受托人/计划': 'Name / Trustee / Scheme',
 
+'权重合计为 {w}%，实际每月投入为 {a} 港元（按供款额 × 权重计）。': 'Weight total is {w}%; actual monthly contribution is HK${a} (contribution × weight).',
+
 };
   for (var k in E) { if (Object.prototype.hasOwnProperty.call(E, k)) w.EN[k] = E[k]; }
 })(window);

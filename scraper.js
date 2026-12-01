@@ -617,7 +617,9 @@ const fundUnitLabel = (n) => {
 function parseDate(s) {
   const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec((s || '').trim());
   if (!m) return null;
-  return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
+  /* 2026-12-01（核验报告 C1）：new Date(y,m,d) 取运行机器本地时区——本机 HKT、
+     云端 runner UTC，导致同一只基金两站 launchTs 差 8 小时。统一按 HKT 零点。 */
+  return Date.UTC(+m[3], +m[2] - 1, +m[1]) - 8 * 3600 * 1000;
 }
 
 module.exports = { scrape, scrapeShow, parse, attachNav, SOURCE_URL };

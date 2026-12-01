@@ -495,7 +495,9 @@ function initUpdateBanner() {
         }
         /* 2026-11-19：静态站（B 站）状态文件只在构建时更新，运行期间永远看不到 running →
            按班次时间窗给出「数据更新窗口」提示（可关闭，完成后自动消失）。仅静态站生效。 */
-        if (isStatic && paintWindow(shown)) return;
+        /* 2026-12-01（核验报告 C9）：已完成/失败还显示「更新窗口」会让客户以为 B 站还在跑另一轮。
+           窗口提示只在本班次尚未完成时出现。 */
+        if (isStatic && !(u && (u.phase === 'done' || u.phase === 'error')) && paintWindow(shown)) return;
         /* 2026-11-05（第三十八轮，用户反馈）：今天的更新已经跑完，就不该再显示「更新窗口」。
            只有本页亲历过 running 时才给 12 秒绿色完成提示，其余情况直接收起。 */
         /* 2026-11-18（用户要求）：顶部只显示「正在更新」。完成/失败都不再打扰客户；
@@ -613,9 +615,20 @@ window.__trendWake = function () {
   try {
     var u = new URL(location.href);
     if (!u.searchParams.has('open')) return;
+    var id = u.searchParams.get('open') || '';
     u.searchParams.delete('open');
-    var q = u.searchParams.toString();
-    location.replace('home.html' + (q ? '?' + q : ''));
+    /* 2026-12-01（核验报告 B9/C4）：?open= 是旧版「放大视图」深链，直接丢回首页会让分享链接失效。
+       现在按用途分流：#cmp 仍进对比页，其余按详情深链 ?fund= 处理。 */
+    var page = /^#?cmp$/i.test(u.hash || '') ? 'cmp' : 'db';
+    if (page === 'cmp') {
+      u.searchParams.set('cmp', id);
+      var q1 = u.searchParams.toString();
+      location.replace('index.html?' + q1 + '#cmp');
+    } else {
+      u.searchParams.set('fund', id);
+      var q2 = u.searchParams.toString();
+      location.replace('index.html?' + q2 + '#db');
+    }
   } catch (e) {}
 })();
 
@@ -3039,7 +3052,10 @@ window.openCmp = function () {
   body.innerHTML = h;
   body.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
     CMPX.remove(b.dataset.rm);
-    renderCmpBar();
+    /* 2026-12-01（核验报告 B8）：原来只重画底部对比条，资料库表格的勾选仍是选中状态。
+       统一走 __applyCmp → 表格勾选 / 分析图 / 底部条全部重绘。 */
+    if (window.__applyCmp) window.__applyCmp();
+    else renderCmpBar();
     if (CMPX.ids().length) window.openCmp(); else window.closeCmp();
   }));
   const m = document.getElementById('cmpModal');
@@ -3440,6 +3456,7 @@ function initDCABuild() {
         '</div>' +
         '<p class="dca-tip">' + TT('按月内最后一个交易日的单位净值买入，不计分红再投资与费用；结果仅供示意，实际以受托人结单为准。') + '</p>' +
       '</div>' +
+      '<div id="dcaWarn"></div>' +
       '<div class="dca-result" id="dcaRes"></div>' +
       /* 基金选择面板（搜索 + 类别筛选，参照走势图弹窗） */
       '<div class="dca-picker" id="dcaPicker" hidden>' +
@@ -3682,6 +3699,9 @@ function initDCABuild() {
       div.remove();
       rows = rows.filter((r) => r !== row);
       equalize();
+      /* 2026-12-01（核验报告 B1）：删到 9 行后按钮仍是 disabled，无法补回第 10 行 */
+      const addBtn = wrap.querySelector('#dcaAdd');
+      if (addBtn) addBtn.disabled = rows.length >= MAXF;
     });
     if (rows.length > 1) equalize();
     /* 首只基金也要有删除按钮（用户反馈） */
@@ -3749,6 +3769,18 @@ function initDCABuild() {
     if (!amount) { res.innerHTML = '<div class="dca-err">' + TT('请填写每月供款额') + '</div>'; return; }
     if (!picked.length) { res.innerHTML = '<div class="dca-err">' + TT('请至少选择一只基金') + '</div>'; return; }
     const list = picked.map((r) => r.id + ':' + (parseFloat(r.wi.value) || 0)).join(',');
+    /* 2026-12-01（核验报告 B1）：权重合计不是 100% 时，实际每月投入会变，
+       必须明确告诉用户实际金额，不能只按比例缩水却不说。 */
+    const wsum = picked.reduce((a, r) => a + (parseFloat(r.wi.value) || 0), 0);
+    /* 提示放在结果区上方独立槽位，避免被随后的结果渲染覆盖 */
+    const warnEl = wrap.querySelector('#dcaWarn');
+    if (warnEl) {
+      warnEl.innerHTML = (Math.abs(wsum - 100) > 0.01)
+        ? '<div class="dca-warn">' + TQ('权重合计为 {w}%，实际每月投入为 {a} 港元（按供款额 × 权重计）。', {
+          w: (Math.round(wsum * 100) / 100), a: (Math.round(amount * wsum) / 100).toLocaleString('zh-HK'),
+        }) + '</div>'
+        : '';
+    }
     res.innerHTML = '';
     showSpin(true);
     const url = '/api/dca?amount=' + amount + '&start=' + encodeURIComponent(startYM) + '&end=' + encodeURIComponent(endYM) + '&funds=' + encodeURIComponent(list);

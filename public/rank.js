@@ -988,10 +988,23 @@
     /* 2026-10-30（用户要求）：榜单导出升级 xlsx——Sheet1 榜单数据、Sheet2「持仓与分布」嵌玫瑰图；
        与走势页共用 buildHoldAllocSheet 公共函数（全站同一份代码）。 */
     if (!window.MPFXLSX) { if (window.mpfToast) mpfToast(_t('导出组件未加载，请刷新页面')); return; }
+    /* 2026-12-01（核验报告 B7/A10）：积金局导出原来是 General 格式，净值/百分比看不出精度。
+       列样式：19 整数、6 四位小数、21 百分数（0.00"%"）、7 两位小数。
+       序号 0 / 风险 6 / 净值 7 / 年化与 FER 9-12、15 / 规模 13。 */
+    const COL_STYLE = [19, 4, 4, 4, 4, 4, 19, 6, 4, 21, 21, 21, 21, 7, 4, 21, 4];
+    const cellStyle = (v, i) => {
+      if (v === '' || v == null) return { v: '', s: 4 };
+      const st = COL_STYLE[i] || 4;
+      if (st === 21 && typeof v === 'number') return { v: Math.round(v * 100) / 100, s: 21 };
+      if (st === 6 && typeof v === 'number') return { v: Math.round(v * 1e4) / 1e4, s: 6 };
+      if (st === 7 && typeof v === 'number') return { v: Math.round(v * 100) / 100, s: 7 };
+      if (st === 19 && typeof v === 'number') return { v: Math.round(v), s: 19 };
+      return { v: v, s: st };
+    };
     const r1 = [
       { h: 26, cells: [{ v: TT(b.name) + '（积金局口径，含费含息）· 数据截至 ' + (DATA.dataAsOf || '') + ' · 共 ' + list.length + ' 条', s: 1 }] },
       { h: 30, cells: head.map((v) => ({ v, s: 2 })) },
-    ].concat(body.map((row) => ({ cells: row.map((v) => ({ v: v, s: 4 })) })));
+    ].concat(body.map((row) => ({ cells: row.map((v, i) => cellStyle(v, i)) })));
     const sheet2 = await window.buildHoldAllocSheet(list.map((x) => ({ id: String(x.id), name: x.fundBase || x.fund })), { chartLimit: 10, imgScale: 0.6 });
     const sheetName = (isMpfa ? TT('积金局基金列表') : TT(b.name)).replace(/[\\/:*?[\]]/g, '').slice(0, 28) || '榜单';
 

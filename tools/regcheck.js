@@ -2196,7 +2196,7 @@ chk('更新提示栏·⑥静态站按班次时间窗兜底（动态站仍只认 
   try {
     const c = fs.readFileSync(path.join(__dirname, '..', 'public', 'common.js'), 'utf8');
     return /api\/status\.json/.test(c) && /isStatic = !\(j && j\.mode === 'live'\)/.test(c) &&
-      /if \(isStatic && paintWindow\(shown\)\) return;/.test(c);
+      /if \(isStatic && !\(u && \(u\.phase === 'done' \|\| u\.phase === 'error'\)\) && paintWindow\(shown\)\) return;/.test(c);
   } catch (err) { return false; }
 })());
 

@@ -99,6 +99,27 @@ function dropUnclosed(series, code, key) {
   });
 }
 
+/* 2026-12-01（核验报告 B4/P0）：东财的 100.NDX 实际返回的是「纳斯达克综合指数」，
+   不是纳斯达克 100（2026-11-25 官方 26,046.90，本站 23,585.80 即综合指数值）。
+   改为直接取纳斯达克官网历史接口；它支持从 2005-01-01 起全量日线（实测 5,611 行）。 */
+async function fetchNasdaq100(it) {
+  const url = 'https://api.nasdaq.com/api/quote/NDX/historical?assetclass=index' +
+    '&fromdate=2005-01-01&todate=' + new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10) + '&limit=9999';
+  const raw = await get(url);
+  const j = JSON.parse(raw);
+  const rows = (j && j.data && j.data.tradesTable && j.data.tradesTable.rows) || [];
+  const series = [];
+  rows.forEach((r) => {
+    const m = String(r.date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    const close = parseFloat(String(r.close || '').replace(/,/g, ''));
+    if (!m || !isFinite(close) || close <= 0) return;
+    series.push([m[3] + '-' + m[1] + '-' + m[2], close]);
+  });
+  series.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (!series.length) throw new Error('纳斯达克官网返回空序列');
+  return { ...it, name: '纳斯达克 100', nameEn: 'Nasdaq 100', series: thinSeries(series) };
+}
+
 async function fetchIndex(it) {
   const url = 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + it.code +
     '&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=' + BEG + '&end=20500101';
@@ -138,7 +159,7 @@ function fetchTxTail(code, n) {
   const items = {};
   for (const it of INDICES) {
     try {
-      let r = await fetchIndex(it);
+      let r = it.key === 'NDX' ? await fetchNasdaq100(it) : await fetchIndex(it);
       /* 2026-10-26 修 4-08：空数据/首尾异常时重试一次（东财接口偶发尾部缺当日） */
       if (!r.series.length) r = await fetchIndex(it);
       /* 2026-10-26：东财限流（socket hang up）是随机的——失败后隔 2.5s 再试一次，命中率显著提高 */
@@ -252,7 +273,7 @@ function fetchTxTail(code, n) {
 
   const obj = {
     updatedAt: Date.now(),
-    source: '东方财富行情（push2his.eastmoney.com）',
+    source: '东方财富行情（push2his.eastmoney.com）；NDX 取自纳斯达克官网 api.nasdaq.com',
     count: Object.keys(items).length,
     items,
   };
