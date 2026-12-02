@@ -1204,11 +1204,16 @@
   function histSVG(history) {
     const data = range > 0 ? history.slice(-range) : history.slice();
     if (!data.length) return '';
-    const W = 640, H = 262, padL = 32, padR = 26, padT = 16, padB = 26;
+    const W = 640, H = 274, padL = 34, padR = 28, padT = 14, padB = 38;
     const iw = W - padL - padR, ih = H - padT - padB;
 
-    const t0 = toTs(qStart(data[0].quarter));
-    const t1 = toTs(qEnd(data[data.length - 1].quarter));
+    /* x 轴范围贴住首末数据点，两侧只留 1.5% 呼吸位 —— 原实现从「首季季初」起算，
+       近 1 年只剩 4 个点时左侧会空掉一大块。 */
+    const rawT0 = toTs(qEnd(data[0].quarter));
+    const rawT1 = toTs(qEnd(data[data.length - 1].quarter));
+    const pad2 = Math.max(86400000, (rawT1 - rawT0) * 0.015);
+    const t0 = rawT0 - pad2;
+    const t1 = rawT1 + pad2;
     const span = Math.max(1, t1 - t0);
     const X = function (iso) { return padL + ((toTs(iso) - t0) / span) * iw; };
     const Xt = function (ts) { return padL + ((ts - t0) / span) * iw; };
@@ -1245,13 +1250,27 @@
       + ' L ' + pts[0][0] + ' ' + base + ' Z"/>';
     s += '<path class="imm-line" d="' + line + '"/>';
 
-    /* x 轴：每年 1 月 1 日一个刻度 */
+    /* x 轴：参照「积金表现指数」——年份一行、季度一行。
+       跨度 ≤3 年显示 3/6/9 月；≤6 年只显示 6 月；更长只显示年份。 */
     const y0 = new Date(t0).getUTCFullYear();
     const y1 = new Date(t1).getUTCFullYear();
+    const yearsSpan = y1 - y0 + 1;
+    const showMonth = yearsSpan <= 3 ? 3 : (yearsSpan <= 6 ? 2 : 0);
+    if (showMonth) {
+      data.forEach(function (h) {
+        const q4 = +h.quarter.slice(-1);
+        if (q4 === 4) return;                    /* 12 月让位给年份标签 */
+        if (showMonth === 2 && q4 !== 2) return;  /* 长跨度只留 6 月 */
+        const ts = toTs(qEnd(h.quarter));
+        s += '<text class="imm-q" x="' + fx(Xt(ts)) + '" y="' + (H - 20) + '" text-anchor="middle">'
+          + esc(tt((q4 * 3) + '月')) + '</text>';
+      });
+    }
     for (let y = y0; y <= y1; y++) {
-      const ts = Date.UTC(y, 0, 1);
-      if (ts <= t0 || ts >= t1) continue;
-      s += '<text class="imm-q" x="' + fx(Xt(ts)) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>';
+      let ts = Date.UTC(y, 0, 1);
+      if (ts >= t1) continue;
+      if (ts <= t0) ts = t0 + (t1 - t0) * 0.012;
+      s += '<text class="imm-year" x="' + fx(Xt(ts)) + '" y="' + (H - 5) + '" text-anchor="middle">' + y + '</text>';
     }
 
     /* 季末实测点 + 末端高亮 */
@@ -1268,21 +1287,14 @@
     return s;
   }
 
-  /* 解读文字：金额（含季调）+ 指数构成（移民 50% / 市场趋势 30% / 回撤 20%）+ 同比与季调环比。
-     2026-12-02：加入市场维度后，指数不再是纯移民口径，必须把三项权重讲清楚。 */
+  /* 解读文字：只讲事实（提取多少、指数多少、同比与季调环比）。
+     构成与权重不写在这里 —— 放到标题旁 ⓘ 悬浮说明，避免正文像公式。 */
   function descText(c) {
     const lv = tt(LEVEL[c.level] || '中性');
-    const comp = c.components || {};
-    const f = (c.historyF || {});
     const parts = [];
     parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元')
       + (c.adjAmount == null ? '' : '（' + tt('季调后') + ' ' + c.adjAmount.toFixed(2) + ' ' + tt('亿') + '）'));
     if (c.index != null) parts.push(tt('冷热指数') + ' ' + c.index.toFixed(1) + '「' + lv + '」');
-    const seg = [];
-    if (comp.immCore != null) seg.push(tt('移民') + ' ' + comp.immCore.toFixed(0) + '×50%');
-    if (comp.trend != null) seg.push(tt('市场趋势') + ' ' + comp.trend.toFixed(0) + '×30%');
-    if (comp.drawdown != null) seg.push(tt('回撤') + ' ' + comp.drawdown.toFixed(0) + '×20%');
-    if (seg.length) parts.push(tt('由') + seg.join(' + ') + ' ' + tt('合成'));
     const yoy = c.yoyAmountPct, aq = c.adjQoQPct;
     if (yoy != null) parts.push(tt('同比') + (yoy >= 0 ? ' +' : ' ') + yoy.toFixed(1) + '%');
     if (aq != null) parts.push(tt('季调后环比') + (aq >= 0 ? ' +' : ' ') + aq.toFixed(1) + '%');
@@ -1312,8 +1324,7 @@
       if (v == null || !isFinite(v)) return '';
       const pos = Math.max(1, Math.min(99, v));
       return '<div class="imm-crow">'
-        + '<div class="cr-head"><span class="cr-lb">' + esc(tt(r[0]))
-        + '<em class="cr-q">' + esc(r[1]) + '</em></span>'
+        + '<div class="cr-head"><span class="cr-lb">' + esc(tt(r[0])) + '</span>'
         + '<span class="cr-r"><b>' + v.toFixed(1) + '</b><i>' + esc(tt(LEVEL[levelOf(v)] || '中性')) + '</i></span></div>'
         + '<div class="cr-bar"><span style="left:' + pos.toFixed(1) + '%"></span></div>'
         + '</div>';
