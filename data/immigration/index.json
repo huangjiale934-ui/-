@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796190598337,
+ "updatedAt": 1796191144944,
  "generatedBy": "tools/immigration-index.js",
  "caliber": {
   "v": 2,
@@ -19,16 +19,6 @@
   "weights": {
    "departure": 1
   },
-  "seasonal": {
-   "method": "multiplicative",
-   "note": "Q3 暑期最高、Q1 最低；水平与环比均按季节因子还原后再排名",
-   "factors": {
-    "Q1": 0.912,
-    "Q2": 0.941,
-    "Q3": 1.137,
-    "Q4": 1.012
-   }
-  },
   "referenceNote": "机场香港居民出境动量（28 日 MA 同比）仅作 reference 保留，权重 0：该口径含旅游/留学/商务，不等于移民，且日度与季度混用会造成口径不一致",
   "levelBands": {
    "cold": "0–20",
@@ -40,18 +30,18 @@
  },
  "current": {
   "quarter": "2026Q3",
-  "index": 44,
+  "index": 53,
   "level": "neutral",
-  "percentile": 44,
+  "percentile": 53,
   "yoyPct": -7.6,
   "components": {
-   "level": 36.1,
-   "momentum": 51.8,
+   "level": 42.1,
+   "momentum": 63.9,
    "detail": {
-    "amountRank": 23.3,
+    "amountRank": 33.3,
     "claimsRank": 55.2,
     "yoyRank": 34.6,
-    "qoqRank": 69
+    "qoqRank": 93.1
    },
    "weights": {
     "level": 0.5,
@@ -64,21 +54,21 @@
   },
   "reference": {
    "kind": "airportOutbound",
-   "index": 64.4,
+   "index": 65.2,
    "weight": 0,
-   "date": "2026-11-30",
-   "yoyPct": 4.3,
-   "ma28": 32010
+   "date": "2026-12-01",
+   "yoyPct": 4.6,
+   "ma28": 32110
   },
   "amount": 15.34,
   "claims": 6300,
   "vsMeanPct": -7.6,
   "meanAmount": 16.61,
-  "prevIndex": 26.2,
+  "prevIndex": 27.9,
   "prevQuarter": "2026Q2",
   "prevAmount": 12.03,
   "qoqAmountPct": 27.5,
-  "yoyIndex": 35,
+  "yoyIndex": 52.1,
   "yoyQuarter": "2025Q3",
   "yoyAmountPct": -7.6,
   "trend": "falling"
@@ -86,498 +76,467 @@
  "history": [
   {
    "quarter": "2019Q1",
-   "index": 17.8,
-   "level": 17.8,
+   "index": 13.8,
+   "level": 13.8,
    "momentum": null,
    "f": {
-    "amount": 6.7,
+    "amount": 0,
     "claims": 34.5,
     "yoy": null,
     "qoq": null
    },
    "yoyPct": null,
    "amount": 9.8,
-   "adjAmount": 10.75,
    "claims": 4400
   },
   {
    "quarter": "2019Q2",
-   "index": 30.3,
+   "index": 33.7,
    "level": 8.8,
-   "momentum": 51.7,
+   "momentum": 58.6,
    "f": {
     "amount": 10,
     "claims": 6.9,
     "yoy": null,
-    "qoq": 51.7
+    "qoq": 58.6
    },
    "yoyPct": null,
    "amount": 10.32,
-   "adjAmount": 10.97,
    "claims": 3362
   },
   {
    "quarter": "2019Q3",
-   "index": 55.8,
-   "level": 28.7,
-   "momentum": 82.8,
+   "index": 65.7,
+   "level": 34.7,
+   "momentum": 96.6,
    "f": {
-    "amount": 13.3,
+    "amount": 23.3,
     "claims": 51.7,
     "yoy": null,
-    "qoq": 82.8
+    "qoq": 96.6
    },
    "yoyPct": null,
    "amount": 13.98,
-   "adjAmount": 12.29,
    "claims": 5500
   },
   {
    "quarter": "2019Q4",
-   "index": 52.9,
+   "index": 30.4,
    "level": 16,
-   "momentum": 89.7,
+   "momentum": 44.8,
    "f": {
     "amount": 26.7,
     "claims": 0,
     "yoy": null,
-    "qoq": 89.7
+    "qoq": 44.8
    },
    "yoyPct": null,
    "amount": 14.35,
-   "adjAmount": 14.18,
    "claims": 3239
   },
   {
    "quarter": "2020Q1",
-   "index": 41.2,
-   "level": 19.4,
-   "momentum": 63,
+   "index": 33.9,
+   "level": 13.4,
+   "momentum": 54.4,
    "f": {
-    "amount": 30,
+    "amount": 20,
     "claims": 3.4,
     "yoy": 84.6,
-    "qoq": 41.4
+    "qoq": 24.1
    },
    "yoyPct": 32.1,
    "amount": 12.95,
-   "adjAmount": 14.2,
    "claims": 3361
   },
   {
    "quarter": "2020Q2",
-   "index": 20.8,
+   "index": 21.7,
    "level": 13,
-   "momentum": 28.6,
+   "momentum": 30.4,
    "f": {
     "amount": 3.3,
     "claims": 27.6,
     "yoy": 53.8,
-    "qoq": 3.4
+    "qoq": 6.9
    },
    "yoyPct": -4.1,
    "amount": 9.9,
-   "adjAmount": 10.52,
    "claims": 3781
   },
   {
    "quarter": "2020Q3",
-   "index": 57.3,
-   "level": 26.1,
+   "index": 64.3,
+   "level": 40.1,
    "momentum": 88.5,
    "f": {
-    "amount": 36.7,
+    "amount": 60,
     "claims": 10.3,
     "yoy": 76.9,
     "qoq": 100
    },
    "yoyPct": 21.9,
    "amount": 17.04,
-   "adjAmount": 14.99,
    "claims": 3495
   },
   {
    "quarter": "2020Q4",
-   "index": 71.2,
+   "index": 67.7,
    "level": 51.5,
-   "momentum": 90.8,
+   "momentum": 83.9,
    "f": {
     "amount": 76.7,
     "claims": 13.8,
     "yoy": 88.5,
-    "qoq": 93.1
+    "qoq": 79.3
    },
    "yoyPct": 35.3,
    "amount": 19.41,
-   "adjAmount": 19.19,
    "claims": 3503
   },
   {
    "quarter": "2021Q1",
-   "index": 72.1,
-   "level": 58.3,
-   "momentum": 85.8,
+   "index": 58.7,
+   "level": 52.3,
+   "momentum": 65.1,
    "f": {
-    "amount": 83.3,
+    "amount": 73.3,
     "claims": 20.7,
     "yoy": 92.3,
-    "qoq": 79.3
+    "qoq": 37.9
    },
    "yoyPct": 49.1,
    "amount": 19.31,
-   "adjAmount": 21.18,
    "claims": 3723
   },
   {
    "quarter": "2021Q2",
-   "index": 74.6,
-   "level": 66.4,
-   "momentum": 82.8,
+   "index": 73.5,
+   "level": 62.4,
+   "momentum": 84.5,
    "f": {
-    "amount": 90,
+    "amount": 83.3,
     "claims": 31,
     "yoy": 100,
-    "qoq": 65.5
+    "qoq": 69
    },
    "yoyPct": 111.6,
    "amount": 20.95,
-   "adjAmount": 22.27,
    "claims": 3789
   },
   {
    "quarter": "2021Q3",
-   "index": 71.2,
-   "level": 64.9,
-   "momentum": 77.4,
+   "index": 80,
+   "level": 66.9,
+   "momentum": 93,
    "f": {
-    "amount": 96.7,
+    "amount": 100,
     "claims": 17.2,
     "yoy": 96.2,
-    "qoq": 58.6
+    "qoq": 89.7
    },
    "yoyPct": 52.8,
    "amount": 26.04,
-   "adjAmount": 22.9,
    "claims": 3702
   },
   {
    "quarter": "2021Q4",
-   "index": 70.6,
-   "level": 69.6,
-   "momentum": 71.5,
+   "index": 61,
+   "level": 67.7,
+   "momentum": 54.2,
    "f": {
-    "amount": 100,
+    "amount": 96.7,
     "claims": 24.1,
     "yoy": 80.8,
-    "qoq": 62.1
+    "qoq": 27.6
    },
    "yoyPct": 22.8,
    "amount": 23.84,
-   "adjAmount": 23.56,
    "claims": 3745
   },
   {
    "quarter": "2022Q1",
-   "index": 66.6,
-   "level": 86.5,
-   "momentum": 46.7,
+   "index": 62,
+   "level": 82.5,
+   "momentum": 41.5,
    "f": {
-    "amount": 86.7,
+    "amount": 80,
     "claims": 86.2,
     "yoy": 69.2,
-    "qoq": 24.1
+    "qoq": 13.8
    },
    "yoyPct": 4.3,
    "amount": 20.14,
-   "adjAmount": 22.09,
    "claims": 7500
   },
   {
    "quarter": "2022Q2",
-   "index": 74.1,
-   "level": 93.2,
-   "momentum": 54.9,
+   "index": 73.9,
+   "level": 89.3,
+   "momentum": 58.4,
    "f": {
-    "amount": 93.3,
+    "amount": 86.7,
     "claims": 93.1,
     "yoy": 61.5,
-    "qoq": 48.3
+    "qoq": 55.2
    },
    "yoyPct": 0.9,
    "amount": 21.14,
-   "adjAmount": 22.47,
    "claims": 8600
   },
   {
    "quarter": "2022Q3",
-   "index": 48.1,
-   "level": 81.2,
-   "momentum": 15,
+   "index": 63.5,
+   "level": 91.2,
+   "momentum": 35.7,
    "f": {
-    "amount": 73.3,
+    "amount": 90,
     "claims": 93.1,
     "yoy": 23.1,
-    "qoq": 6.9
+    "qoq": 48.3
    },
    "yoyPct": -16.4,
    "amount": 21.77,
-   "adjAmount": 19.15,
    "claims": 8600
   },
   {
    "quarter": "2022Q4",
-   "index": 37.7,
-   "level": 63,
-   "momentum": 12.3,
+   "index": 37,
+   "level": 66.9,
+   "momentum": 7.1,
    "f": {
-    "amount": 56.7,
+    "amount": 63.3,
     "claims": 72.4,
     "yoy": 3.8,
-    "qoq": 20.7
+    "qoq": 10.3
    },
    "yoyPct": -28,
    "amount": 17.16,
-   "adjAmount": 16.96,
    "claims": 7000
   },
   {
    "quarter": "2023Q1",
-   "index": 46.2,
-   "level": 62.2,
-   "momentum": 30.1,
+   "index": 36.7,
+   "level": 50.2,
+   "momentum": 23.2,
    "f": {
-    "amount": 60,
+    "amount": 40,
     "claims": 65.5,
     "yoy": 15.4,
-    "qoq": 44.8
+    "qoq": 31
    },
    "yoyPct": -21.9,
    "amount": 15.73,
-   "adjAmount": 17.25,
    "claims": 6700
   },
   {
    "quarter": "2023Q2",
-   "index": 62.6,
-   "level": 73.7,
+   "index": 61.6,
+   "level": 71.7,
    "momentum": 51.4,
    "f": {
-    "amount": 70,
+    "amount": 66.7,
     "claims": 79.3,
     "yoy": 26.9,
     "qoq": 75.9
    },
    "yoyPct": -15.5,
    "amount": 17.87,
-   "adjAmount": 18.99,
    "claims": 7300
   },
   {
    "quarter": "2023Q3",
-   "index": 74.2,
-   "level": 88,
-   "momentum": 60.3,
+   "index": 85.9,
+   "level": 96,
+   "momentum": 75.8,
    "f": {
-    "amount": 80,
+    "amount": 93.3,
     "claims": 100,
     "yoy": 65.4,
-    "qoq": 55.2
+    "qoq": 86.2
    },
    "yoyPct": 1.7,
    "amount": 22.13,
-   "adjAmount": 19.46,
    "claims": 8700
   },
   {
    "quarter": "2023Q4",
-   "index": 47.2,
-   "level": 60.4,
-   "momentum": 34,
+   "index": 46.5,
+   "level": 62.3,
+   "momentum": 30.6,
    "f": {
-    "amount": 50,
+    "amount": 53.3,
     "claims": 75.9,
     "yoy": 57.7,
-    "qoq": 10.3
+    "qoq": 3.4
    },
    "yoyPct": -1.6,
    "amount": 16.88,
-   "adjAmount": 16.68,
    "claims": 7200
   },
   {
    "quarter": "2024Q1",
-   "index": 47.8,
-   "level": 51.5,
-   "momentum": 44,
+   "index": 38.4,
+   "level": 41.4,
+   "momentum": 35.4,
    "f": {
-    "amount": 46.7,
+    "amount": 30,
     "claims": 58.6,
     "yoy": 50,
-    "qoq": 37.9
+    "qoq": 20.7
    },
    "yoyPct": -4.2,
    "amount": 15.07,
-   "adjAmount": 16.53,
    "claims": 6500
   },
   {
    "quarter": "2024Q2",
-   "index": 65.5,
-   "level": 71.7,
+   "index": 62.5,
+   "level": 65.7,
    "momentum": 59.3,
    "f": {
-    "amount": 66.7,
+    "amount": 56.7,
     "claims": 79.3,
     "yoy": 46.2,
     "qoq": 72.4
    },
    "yoyPct": -4.8,
    "amount": 17.02,
-   "adjAmount": 18.09,
    "claims": 7300
   },
   {
    "quarter": "2024Q3",
-   "index": 40.1,
-   "level": 61.9,
-   "momentum": 18.2,
+   "index": 60.2,
+   "level": 77.9,
+   "momentum": 42.4,
    "f": {
-    "amount": 43.3,
+    "amount": 70,
     "claims": 89.7,
     "yoy": 19.2,
-    "qoq": 17.2
+    "qoq": 65.5
    },
    "yoyPct": -18,
    "amount": 18.15,
-   "adjAmount": 15.96,
    "claims": 7600
   },
   {
    "quarter": "2024Q4",
-   "index": 42.8,
-   "level": 48.8,
-   "momentum": 36.7,
+   "index": 38.4,
+   "level": 46.9,
+   "momentum": 29.8,
    "f": {
-    "amount": 40,
+    "amount": 36.7,
     "claims": 62.1,
     "yoy": 42.3,
-    "qoq": 31
+    "qoq": 17.2
    },
    "yoyPct": -6.9,
    "amount": 15.72,
-   "adjAmount": 15.54,
    "claims": 6600
   },
   {
    "quarter": "2025Q1",
-   "index": 66.4,
-   "level": 53.1,
-   "momentum": 79.7,
+   "index": 52.8,
+   "level": 43.2,
+   "momentum": 62.4,
    "f": {
-    "amount": 63.3,
+    "amount": 46.7,
     "claims": 37.9,
     "yoy": 73.1,
-    "qoq": 86.2
+    "qoq": 51.7
    },
    "yoyPct": 7.9,
    "amount": 16.26,
-   "adjAmount": 17.83,
    "claims": 5025
   },
   {
    "quarter": "2025Q2",
-   "index": 41.5,
-   "level": 49.9,
-   "momentum": 33.1,
+   "index": 40.2,
+   "level": 43.9,
+   "momentum": 36.5,
    "f": {
-    "amount": 53.3,
+    "amount": 43.3,
     "claims": 44.8,
     "yoy": 38.5,
-    "qoq": 27.6
+    "qoq": 34.5
    },
    "yoyPct": -7.5,
    "amount": 15.75,
-   "adjAmount": 16.74,
    "claims": 5030
   },
   {
    "quarter": "2025Q3",
-   "index": 35,
-   "level": 47.6,
-   "momentum": 22.3,
+   "index": 52.1,
+   "level": 57.6,
+   "momentum": 46.5,
    "f": {
-    "amount": 33.3,
+    "amount": 50,
     "claims": 69,
     "yoy": 30.8,
-    "qoq": 13.8
+    "qoq": 62.1
    },
    "yoyPct": -8.5,
    "amount": 16.61,
-   "adjAmount": 14.61,
    "claims": 6900
   },
   {
    "quarter": "2025Q4",
-   "index": 8.3,
-   "level": 16.6,
+   "index": 10.3,
+   "level": 20.6,
    "momentum": 0,
    "f": {
-    "amount": 0,
+    "amount": 6.7,
     "claims": 41.4,
     "yoy": 0,
     "qoq": 0
    },
    "yoyPct": -34.9,
    "amount": 10.24,
-   "adjAmount": 10.12,
    "claims": 5027
   },
   {
    "quarter": "2026Q1",
-   "index": 36.1,
-   "level": 20,
-   "momentum": 52.2,
+   "index": 29.3,
+   "level": 13.3,
+   "momentum": 45.3,
    "f": {
-    "amount": 20,
+    "amount": 13.3,
     "claims": null,
     "yoy": 7.7,
-    "qoq": 96.6
+    "qoq": 82.8
    },
    "yoyPct": -26.9,
    "amount": 11.88,
-   "adjAmount": 13.03,
    "claims": null
   },
   {
    "quarter": "2026Q2",
-   "index": 26.2,
+   "index": 27.9,
    "level": 29.3,
-   "momentum": 23,
+   "momentum": 26.5,
    "f": {
     "amount": 16.7,
     "claims": 48.3,
     "yoy": 11.5,
-    "qoq": 34.5
+    "qoq": 41.4
    },
    "yoyPct": -23.6,
    "amount": 12.03,
-   "adjAmount": 12.79,
    "claims": 5200
   },
   {
    "quarter": "2026Q3",
-   "index": 44,
-   "level": 36.1,
-   "momentum": 51.8,
+   "index": 53,
+   "level": 42.1,
+   "momentum": 63.9,
    "f": {
-    "amount": 23.3,
+    "amount": 33.3,
     "claims": 55.2,
     "yoy": 34.6,
-    "qoq": 69
+    "qoq": 93.1
    },
    "yoyPct": -7.6,
    "amount": 15.34,
-   "adjAmount": 13.49,
    "claims": 6300
   }
  ],
