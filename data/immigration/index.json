@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796198808415,
+ "updatedAt": 1796200176137,
  "generatedBy": "tools/immigration-index.js",
  "caliber": {
   "v": 2,
@@ -76,11 +76,11 @@
   },
   "reference": {
    "kind": "airportOutbound",
-   "index": 64.4,
+   "index": 65.2,
    "weight": 0,
-   "date": "2026-11-30",
-   "yoyPct": 4.3,
-   "ma28": 32010
+   "date": "2026-12-01",
+   "yoyPct": 4.6,
+   "ma28": 32110
   },
   "amount": 15.34,
   "claims": 6300,
