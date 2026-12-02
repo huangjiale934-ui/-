@@ -1312,9 +1312,7 @@ body { overflow-x: visible; }
 
 /* 2026-12-02：来港人才热度模块 */
 .inb-wrap { display: flex; gap: 26px; align-items: stretch; flex-wrap: wrap; }
-.inb-left { flex: 0 0 232px; display: flex; flex-direction: column; justify-content: center; }
-.inb-big { font-size: 40px; font-weight: 700; color: #1b4a72; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.inb-cap { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.inb-left { flex: 0 0 268px; display: flex; flex-direction: column; justify-content: center; }
 .inb-rows { margin-top: 14px; }
 .inb-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
   padding: 6px 0; border-top: 1px solid var(--border, #eef2f6); font-size: 12.5px; color: var(--text-2); }
@@ -1328,6 +1326,7 @@ body { overflow-x: visible; }
 .inb-svg { width: 100%; height: auto; display: block; }
 .inb-grid { stroke: #eef4fa; stroke-width: 1; }
 .inb-yt { font-size: 10px; fill: #9db0c2; }
-.inb-x { font-size: 10.5px; fill: #93a8ba; }
+.inb-vt { font-size: 9.5px; fill: #5c7186; font-variant-numeric: tabular-nums; }
+.inb-x { font-size: 9.5px; fill: #93a8ba; }
 .inb-desc { margin-top: 10px; font-size: 12px; color: var(--text-3); line-height: 1.6; }
 @media (max-width: 720px) { .inb-left { flex: 1 1 100%; } }

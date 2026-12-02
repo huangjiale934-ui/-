@@ -1399,23 +1399,18 @@
 /* ================= 来港人才热度（2026-12-02）=================
    领导口径：想知道「有多少人移居来港」——这批新香港人会开强积金账户，是潜在客户。
    数据：入境处开放数据年度获批宗数（专才/优才/IANG/高才通 + 受养人）。
-   呈现：左侧指数与三项关键数，右侧逐年堆叠柱。 */
+   0-100 热度：0 = 2020 年疫情低点，100 = 2023 年历史峰值。 */
 (function () {
   const slot = document.getElementById('mkInbound');
   if (!slot) return;
   let D = null;
 
-  /* 三个工具函数在外层 IIFE 作用域内，这里必须自带一份 */
   const tt = function (k) {
-    if (typeof window.t === 'function') {
-      const v = window.t(k, k);
-      if (v) return v;
-    }
+    if (typeof window.t === 'function') { const v = window.t(k, k); if (v) return v; }
     return k;
   };
   const esc = function (v) {
-    return String(v == null ? '' : v)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
   const fx = function (n) { return Math.round(n * 10) / 10; };
@@ -1426,26 +1421,61 @@
     ['iang', '非本地毕业生', '#a3c9e8'],
     ['qmas', '优才', '#cfe3f4'],
   ];
+  const BAND = ['#e8f2fb', '#c9e0f4', '#a3c9e8', '#74a9d6', '#3f7cb0'];
+  const LEVEL = { cold: '极度冷', cool: '偏冷', neutral: '中性', warm: '偏热', hot: '热' };
 
-  function fmt(n) {
-    return Number(n).toLocaleString('en-US');
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function wan(n) { return (n / 10000).toFixed(1) + '万'; }
+  function levelOf(v) {
+    if (v < 20) return 'cold';
+    if (v < 40) return 'cool';
+    if (v < 60) return 'neutral';
+    if (v < 80) return 'warm';
+    return 'hot';
+  }
+  function arcPath(r, from, to, cx, cy) {
+    const a1 = Math.PI * (1 - from / 100), a2 = Math.PI * (1 - to / 100);
+    const x1 = cx + Math.cos(a1) * r, y1 = cy - Math.sin(a1) * r;
+    const x2 = cx + Math.cos(a2) * r, y2 = cy - Math.sin(a2) * r;
+    return 'M ' + fx(x1) + ' ' + fx(y1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + fx(x2) + ' ' + fx(y2);
+  }
+  /* 与移民模块同款仪表：五段色带 + 外圈短指针 + 中心圆底数字 */
+  function gaugeSVG(v) {
+    const W = 268, H = 196, cx = 134, cy = 146, R = 100;
+    const val = v == null ? 0 : Math.max(0, Math.min(100, v));
+    const a = Math.PI * (1 - val / 100);
+    const x0 = cx + Math.cos(a) * 46, y0 = cy - Math.sin(a) * 46;
+    const x1 = cx + Math.cos(a) * (R - 12), y1 = cy - Math.sin(a) * (R - 12);
+    let out = '<svg class="imm-gauge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('来港人才热度')) + '">';
+    out += '<path class="imm-track" d="' + arcPath(R - 12, 0, 100, cx, cy) + '"/>';
+    for (let i = 0; i < 5; i++) {
+      out += '<path class="imm-band" d="' + arcPath(R - 12, i * 20 + 0.6, (i + 1) * 20 - 0.6, cx, cy) + '" stroke="' + BAND[i] + '"/>';
+    }
+    [0, 50, 100].forEach(function (t) {
+      const ta = Math.PI * (1 - t / 100);
+      out += '<text class="imm-tick-t" x="' + fx(cx + Math.cos(ta) * (R + 13)) + '" y="' + fx(cy - Math.sin(ta) * (R + 13) + 3.5) + '" text-anchor="middle">' + t + '</text>';
+    });
+    out += '<line class="imm-needle" x1="' + fx(x0) + '" y1="' + fx(y0) + '" x2="' + fx(x1) + '" y2="' + fx(y1) + '"/>'
+      + '<circle class="imm-hub" cx="' + cx + '" cy="' + cy + '" r="36"/>'
+      + '<text class="imm-val" x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle">' + (v == null ? '—' : v.toFixed(1)) + '</text>'
+      + '<text class="imm-level" x="' + cx + '" y="' + (cy + 23) + '" text-anchor="middle">' + esc(tt(LEVEL[levelOf(val)])) + '</text>'
+      + '</svg>';
+    return out;
   }
 
   function barsSVG(years) {
-    const W = 640, H = 216, padL = 46, padR = 10, padT = 12, padB = 26;
+    const W = 640, H = 246, padL = 40, padR = 10, padT = 26, padB = 30;
     const iw = W - padL - padR, ih = H - padT - padB;
     const max = Math.max.apply(null, years.map(function (y) { return y.talent; })) || 1;
-    const step = Math.pow(10, Math.floor(Math.log10(max))) / 2;
-    const top = Math.ceil(max / step) * step;
+    const top = Math.ceil(max / 50000) * 50000;
     const Y = function (v) { return padT + ih * (1 - v / top); };
-    const bw = (iw / years.length) * 0.58;
+    const bw = (iw / years.length) * 0.56;
 
     let s2 = '<svg class="inb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('来港人才热度')) + '">';
     [0, 0.5, 1].forEach(function (p) {
       const v = top * p;
       s2 += '<line class="inb-grid" x1="' + padL + '" y1="' + fx(Y(v)) + '" x2="' + (W - padR) + '" y2="' + fx(Y(v)) + '"/>';
-      s2 += '<text class="inb-yt" x="' + (padL - 6) + '" y="' + fx(Y(v) + 3.5) + '" text-anchor="end">'
-        + (v >= 10000 ? (v / 10000) + '万' : v) + '</text>';
+      s2 += '<text class="inb-yt" x="' + (padL - 5) + '" y="' + fx(Y(v) + 3.5) + '" text-anchor="end">' + (v / 10000) + '万</text>';
     });
 
     years.forEach(function (y, i) {
@@ -1460,7 +1490,8 @@
           + '<title>' + esc(y.year + ' ' + tt(se[1]) + ' ' + fmt(v) + ' ' + tt('宗')) + '</title></rect>';
         acc += v;
       });
-      s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 8) + '" text-anchor="middle">' + String(y.year).slice(2) + '</text>';
+      s2 += '<text class="inb-vt" x="' + fx(cx) + '" y="' + fx(Y(y.talent) - 5) + '" text-anchor="middle">' + wan(y.talent) + '</text>';
+      s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 9) + '" text-anchor="middle">' + y.year + '</text>';
     });
     s2 += '</svg>';
     return s2;
@@ -1475,8 +1506,7 @@
 
     slot.innerHTML = '<div class="inb-wrap">'
       + '<div class="inb-left">'
-      + '<div class="inb-big">' + c.index.toFixed(1) + '</div>'
-      + '<div class="inb-cap">' + tt('指数') + ' · 2016–19 = 100</div>'
+      + gaugeSVG(c.heat)
       + '<div class="inb-rows">'
       + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('受养人') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
@@ -1485,8 +1515,8 @@
       + '</div></div>'
       + '<div class="inb-right"><div class="inb-legend">' + legend + '</div>' + barsSVG(D.years) + '</div>'
       + '</div>'
-      + '<div class="inb-desc">' + esc(tt('峰值在') + ' ' + c.peakYear + ' ' + tt('年') + '（' + fmt(c.peakTalent) + ' ' + tt('宗') + '），'
-        + tt('当前相当于疫情前的') + ' ' + (c.index / 100).toFixed(1) + ' ' + tt('倍') + '；'
+      + '<div class="inb-desc">' + esc(tt('0 = ') + D.heatAnchor.lowYear + ' ' + tt('年最低') + '（' + wan(D.heatAnchor.low) + ' ' + tt('宗') + '），'
+        + '100 = ' + D.heatAnchor.highYear + ' ' + tt('年最高') + '（' + wan(D.heatAnchor.high) + ' ' + tt('宗') + '）。'
         + tt('这批人是强积金新增账户的主要来源，可作为潜在客户规模的先行参考。')) + '</div>';
   }
 

@@ -41,8 +41,16 @@ if (baseRows.length !== 4) {
 const baseSum = baseRows.reduce((a, r) => a + r.talent, 0);
 const baseAvg = baseSum / baseRows.length;
 
+/* 0-100 热度：固定锚点，0 = 2020 年疫情低点，100 = 2023 年历史峰值。
+   比「基期=100」更好讲：客户一眼知道现在离最冷/最热有多远。 */
+const ANCHOR_LOW = Math.min.apply(null, rows.map((r) => r.talent));
+const ANCHOR_LOW_YEAR = (rows.find((r) => r.talent === ANCHOR_LOW) || {}).year;
+const ANCHOR_HIGH = Math.max.apply(null, rows.map((r) => r.talent));
+const ANCHOR_HIGH_YEAR = (rows.find((r) => r.talent === ANCHOR_HIGH) || {}).year;
+
 rows.forEach((r) => {
-  r.index = Math.round((r.talent / baseAvg) * 1000) / 10;
+  r.index = Math.round((r.talent / baseAvg) * 1000) / 10;   /* 基期倍数，保留供参考 */
+  r.heat = Math.round(((r.talent - ANCHOR_LOW) / (ANCHOR_HIGH - ANCHOR_LOW)) * 1000) / 10;
 });
 
 const cur = rows[rows.length - 1];
@@ -64,9 +72,15 @@ const doc = {
   note: raw.note,
   sources: raw.sources,
   base: { years: BASE_YEARS, talent: Math.round(baseAvg), method: 'index = 当年人才获批合计 / 2016–2019 均值 × 100' },
+  heatAnchor: {
+    low: ANCHOR_LOW, lowYear: ANCHOR_LOW_YEAR,
+    high: ANCHOR_HIGH, highYear: ANCHOR_HIGH_YEAR,
+    method: 'heat = (当年人才获批 − 最低年) / (最高年 − 最低年) × 100',
+  },
   current: {
     year: cur.year,
     index: cur.index,
+    heat: cur.heat,
     talent: cur.talent,
     dependant: cur.dependant,
     totalInbound: cur.totalInbound,
@@ -85,6 +99,7 @@ const doc = {
     dependant: r.dependant,
     totalInbound: r.totalInbound,
     index: r.index,
+    heat: r.heat,
   })),
 };
 

@@ -403,6 +403,8 @@
 '与 2019 年以来均值': 'vs. the 2019-onwards average',
 '相差': 'differs by',
 '移民指数': 'Migration index',
+'年最高': 'high',
+'年最低': 'low',
 '这批人是强积金新增账户的主要来源，可作为潜在客户规模的先行参考。': 'These arrivals are the main source of new MPF accounts, a leading indicator of potential client growth.',
 '倍': 'x of pre-pandemic',
 '当前相当于疫情前的': 'Currently at',
