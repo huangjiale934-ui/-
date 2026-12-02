@@ -1281,11 +1281,14 @@
   function descText(c) {
     const lv = tt(LEVEL[c.level] || '中性');
     const pct = c.percentile == null ? null : c.percentile.toFixed(0);
+    const comp = c.components || {};
     const yoy = c.yoyAmountPct;
     const qoq = c.qoqAmountPct;
     const parts = [];
     parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元'));
-    if (pct != null) parts.push(tt('处于 2019 年以来') + ' ' + pct + '% ' + tt('分位') + '（' + lv + '）');
+    if (c.index != null) parts.push(tt('综合压力') + ' ' + c.index.toFixed(1) + '（' + lv + '）');
+    if (comp.level != null) parts.push(tt('水平') + ' ' + comp.level.toFixed(0));
+    if (comp.momentum != null) parts.push(tt('动量') + ' ' + comp.momentum.toFixed(0));
     if (yoy != null) parts.push(tt('较去年同期') + (yoy >= 0 ? '上升 ' : '下降 ') + Math.abs(yoy).toFixed(1) + '%');
     if (qoq != null) parts.push(tt('较上季') + (qoq >= 0 ? '回升 ' : '回落 ') + Math.abs(qoq).toFixed(1) + '%');
     if (c.vsMeanPct != null) parts.push(tt('与 2019 年以来均值') + '（' + c.meanAmount + ' ' + tt('亿') + '）' + tt('相差') + ' ' + (c.vsMeanPct >= 0 ? '+' : '') + c.vsMeanPct.toFixed(1) + '%');

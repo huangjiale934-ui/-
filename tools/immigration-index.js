@@ -90,26 +90,23 @@ function levelOf(v) {
   const loQ = (anchorRows.find((q) => q.amount === lo) || {}).quarter;
   const hiQ = (anchorRows.find((q) => q.amount === hi) || {}).quarter;
 
-  /* ---- 指数构建：方法 B · 同比增速的历史分位（2026-12-02 第四次修订）----
-     为什么不用绝对金额分位（方法 A）：MPF 总资产从 2019 年约 9,000 亿涨到 2026 年 1.68 万亿，
-     同样的「离港压力」在不同年份对应的金额不同，绝对金额分位会随时间系统性漂移。
-     方法 B：先算「本季金额 / 去年同季金额 - 1」得到同比增速，再取该增速在历史全部
-     同比增速中的百分位。它直接回答「离港提取在加速还是放缓」，不受资产规模增长与通胀干扰。
+  /* ============================================================
+     指数构建（2026-12-02 第五版：四分量双层加权）
+     参考 CFA/CNN Fear & Greed、以及国内恐贪指数的通行做法：
+       ① 每个分量先转成 0-100 的历史分位（而非直接用原始值，消除量纲与规模漂移）；
+       ② 分两层：水平层（当前压力在历史上的位置）+ 动量层（在加速还是放缓）；
+       ③ 各层内按重要性加权，两层各占 50% 后合成。
+     为什么比单指标好：单用金额分位会被 MPF 资产规模增长带偏；单用同比分位又会丢失
+     「绝对水平已经很高/很低」的信息。两层合成互相制衡，且每个分量都可单独追溯。
 
-     实测对比（2026Q3，15.34 亿，同比 -7.6%）：
-       A 金额分位 = 33.3 ；B 同比分位 = 34.6 —— 两者接近，但 B 的口径更稳。
-     2019 年四个季度没有「去年同季」可比，yoy 为 null，此时回退为金额分位（A），
-     并在 history 里用 method 字段标注，保证历史连续、不插值。
-  */
+     分量与权重：
+       水平层 50%：金额分位 60% + 宗数分位 40%（宗数缺失时按可用权重归一）
+       动量层 50%：同比增速分位 50% + 环比增速分位 50%
+     缺失处理：任何分量为 null（如 2019Q1 无同比、2026Q1 无宗数）时，
+     该层只对其余分量按权重归一，不插值、不补零。
+     ============================================================ */
   const amounts = qs.map((q) => q.amount);
-  const yoyList = qs.map((q, i) => {
-    const y = +q.quarter.slice(0, 4), n = +q.quarter.slice(-1);
-    const prevQ = (y - 1) + 'Q' + n;
-    const pi = qs.findIndex((x) => x.quarter === prevQ);
-    if (pi < 0 || !qs[pi].amount) return null;
-    return (q.amount / qs[pi].amount - 1) * 100;
-  });
-  const validYoy = yoyList.filter((v) => v != null);
+  const claimsArr = qs.map((q) => (q.claims == null ? null : q.claims));
 
   function pctRank(v, arr) {
     const n = arr.length;
@@ -127,31 +124,59 @@ function levelOf(v) {
     }
     return 100;
   }
-  const mapB = (i) => (yoyList[i] == null ? null : pctRank(yoyList[i], validYoy));
-  const mapA = (i) => pctRank(amounts[i], amounts);
+
+  /* 分量 1/2：水平（金额、宗数的历史分位） */
+  const f1Amount = amounts.map((v) => pctRank(v, amounts));
+  const claimsValid = claimsArr.filter((v) => v != null);
+  const f2Claims = claimsArr.map((v) => (v == null ? null : pctRank(v, claimsValid)));
+
+  /* 分量 3/4：动量（同比、环比增速的历史分位） */
+  const yoyArr = qs.map((q) => {
+    const y = +q.quarter.slice(0, 4), n = +q.quarter.slice(-1);
+    const pi = qs.findIndex((x) => x.quarter === (y - 1) + 'Q' + n);
+    if (pi < 0 || !qs[pi].amount) return null;
+    return (q.amount / qs[pi].amount - 1) * 100;
+  });
+  const qoqArr = qs.map((q, i) => (i === 0 || !amounts[i - 1] ? null : (amounts[i] / amounts[i - 1] - 1) * 100));
+  const yoyValid = yoyArr.filter((v) => v != null);
+  const qoqValid = qoqArr.filter((v) => v != null);
+  const f3Yoy = yoyArr.map((v) => (v == null ? null : pctRank(v, yoyValid)));
+  const f4Qoq = qoqArr.map((v) => (v == null ? null : pctRank(v, qoqValid)));
+
+  /* 加权合成：只对非 null 分量归一化权重 */
+  function combine(items) {
+    let sum = 0, wsum = 0;
+    items.forEach((it) => {
+      if (it.v != null && isFinite(it.v)) { sum += it.v * it.w; wsum += it.w; }
+    });
+    return wsum ? Math.round((sum / wsum) * 10) / 10 : null;
+  }
+
+  const levelArr = qs.map((q, i) => combine([{ v: f1Amount[i], w: 0.6 }, { v: f2Claims[i], w: 0.4 }]));
+  const momArr = qs.map((q, i) => combine([{ v: f3Yoy[i], w: 0.5 }, { v: f4Qoq[i], w: 0.5 }]));
+  const indexArr = qs.map((q, i) => combine([{ v: levelArr[i], w: 0.5 }, { v: momArr[i], w: 0.5 }]));
 
   const meanAll = amounts.reduce((a, b) => a + b, 0) / amounts.length;
 
-  const history = qs.map((q, i) => {
-    const bv = mapB(i);
-    const idx = bv == null ? mapA(i) : bv;
-    return {
-      quarter: q.quarter,
-      index: idx,
-      method: bv == null ? 'amount-rank' : 'yoy-rank',
-      yoyPct: yoyList[i] == null ? null : Math.round(yoyList[i] * 10) / 10,
-      aIndex: mapA(i),
-      amount: q.amount,
-      claims: q.claims == null ? null : q.claims,
-    };
-  });
-  /* 分量 A（机场出境动量）仅作 reference 保留，权重 0，不参与指数 */
+  const history = qs.map((q, i) => ({
+    quarter: q.quarter,
+    index: indexArr[i],
+    level: levelArr[i],
+    momentum: momArr[i],
+    f: {
+      amount: f1Amount[i],
+      claims: f2Claims[i],
+      yoy: f3Yoy[i],
+      qoq: f4Qoq[i],
+    },
+    yoyPct: yoyArr[i] == null ? null : Math.round(yoyArr[i] * 10) / 10,
+    amount: q.amount,
+    claims: q.claims == null ? null : q.claims,
+  }));
+
+  /* 分量 A（机场出境动量）仅作 reference 保留，权重 0 */
   let mom = null;
-  try {
-    mom = JSON.parse(fs.readFileSync(SRC_A, 'utf8'));
-  } catch (e) {
-    mom = null;
-  }
+  try { mom = JSON.parse(fs.readFileSync(SRC_A, 'utf8')); } catch (e) { mom = null; }
   const cur = history[history.length - 1];
   const prev = history[history.length - 2];
   /* current 的 A 用「最新日度」而非季度末，让指数每天跟得上 */
@@ -171,9 +196,9 @@ function levelOf(v) {
     generatedBy: 'tools/immigration-index.js',
     caliber: {
       v: 2,
-      desc: '离港基本面分（方法 B）：积金局「以永久離港為由提早提取強積金」季度金额的同比增速，在 2020Q1 起全部季度同比中的历史百分位（0-100）',
-      method: 'yoy-rank',
-      meaning: '读数 = 当前季度「提取金额同比增速」在历史全部季度同比中的百分位：80 表示比历史上 80% 的季度增速更高（离港在加速）。' + '端点：0 = 历史最低 2025Q4 10.20 亿；100 = 历史最高 2023Q3 22.13 亿。',
+      desc: '移民离港压力指数：四分量双层加权。水平层（50%）=金额历史分位 60% + 宗数历史分位 40%；'
+           + '动量层（50%）=同比增速分位 50% + 环比增速分位 50%。每个分量先转 0-100 历史分位再加权。',
+            meaning: '读数 = 当前季度「提取金额同比增速」在历史全部季度同比中的百分位：80 表示比历史上 80% 的季度增速更高（离港在加速）。' + '端点：0 = 历史最低 2025Q4 10.20 亿；100 = 历史最高 2023Q3 22.13 亿。',
       meanAmount: Math.round(meanAll * 100) / 100,
       anchor: {
         from: ANCHOR.from,
@@ -196,7 +221,15 @@ function levelOf(v) {
       percentile: curIndex,
       yoyPct: cur.yoyPct == null ? null : cur.yoyPct,
       components: {
-        departure: { index: cur.aIndex, weight: 1, quarter: cur.quarter, method: 'amount-rank' },
+        level: cur.level,          /* 水平层：金额/宗数的历史分位加权 */
+        momentum: cur.momentum,    /* 动量层：同比/环比增速分位加权 */
+        detail: {
+          amountRank: cur.f.amount,      /* 金额分位（水平层 60%） */
+          claimsRank: cur.f.claims,      /* 宗数分位（水平层 40%） */
+          yoyRank: cur.f.yoy,            /* 同比增速分位（动量层 50%） */
+          qoqRank: cur.f.qoq,            /* 环比增速分位（动量层 50%） */
+        },
+        weights: { level: 0.5, momentum: 0.5, amount: 0.6, claims: 0.4, yoy: 0.5, qoq: 0.5 },
       },
       /* reference：机场出境动量，权重 0，不参与指数；保留供「资金/人流外流」类视图复用 */
       reference: aLatest == null
