@@ -1259,7 +1259,6 @@ body { overflow-x: visible; }
 .imm-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); }
 .imm-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-left: 8px; }
 .imm-legend .lg-imm { background: #3f7cb0; margin-left: 0; }
-.imm-legend .lg-mkt { background: #9fb6cb; }
 .imm-tabs { display: inline-flex; gap: 4px; }
 .imm-tab {
   font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
@@ -1272,7 +1271,6 @@ body { overflow-x: visible; }
 .imm-grid-t { font-size: 10px; fill: #93a8ba; }
 .imm-area { fill: rgba(116, 169, 214, 0.14); }
 .imm-line { fill: none; stroke: #3f7cb0; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.imm-mkt { fill: none; stroke: #9fb6cb; stroke-width: 1.6; stroke-dasharray: 5 4; }
 .imm-pt { fill: #3f7cb0; }
 .imm-pt-cur { fill: #5f9e2f; stroke: #fff; stroke-width: 1.6; }
 .imm-q { font-size: 10px; fill: #9db0c2; }
@@ -1311,3 +1309,25 @@ body { overflow-x: visible; }
 @media (max-width: 720px) {
   .imm-gauge-col { flex: 1 1 100%; }
 }
+
+/* 2026-12-02：来港人才热度模块 */
+.inb-wrap { display: flex; gap: 26px; align-items: stretch; flex-wrap: wrap; }
+.inb-left { flex: 0 0 232px; display: flex; flex-direction: column; justify-content: center; }
+.inb-big { font-size: 40px; font-weight: 700; color: #1b4a72; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.inb-cap { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.inb-rows { margin-top: 14px; }
+.inb-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 6px 0; border-top: 1px solid var(--border, #eef2f6); font-size: 12.5px; color: var(--text-2); }
+.inb-row b { font-size: 13.5px; color: #1b4a72; font-variant-numeric: tabular-nums; }
+.inb-row b.up { color: #c0392b; }
+.inb-row b.down { color: #2e8b57; }
+.inb-right { flex: 1 1 420px; min-width: 0; }
+.inb-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 2px; }
+.inb-lg { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-3); }
+.inb-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.inb-svg { width: 100%; height: auto; display: block; }
+.inb-grid { stroke: #eef4fa; stroke-width: 1; }
+.inb-yt { font-size: 10px; fill: #9db0c2; }
+.inb-x { font-size: 10.5px; fill: #93a8ba; }
+.inb-desc { margin-top: 10px; font-size: 12px; color: var(--text-3); line-height: 1.6; }
+@media (max-width: 720px) { .inb-left { flex: 1 1 100%; } }

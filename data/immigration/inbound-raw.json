@@ -1,0 +1,39 @@
+{
+  "updatedAt": "2026-12-02",
+  "unit": "宗",
+  "note": "入境处开放数据「签证统计」年度获批宗数。TTPS 自 2022-12-28 起实施，2022 年仅含 12 月末数日。",
+  "sources": [
+    {
+      "name": "Admission Scheme for Mainland Talents and Professionals (ASMTP)",
+      "url": "https://www.immd.gov.hk/opendata/eng/law-and-security/visas/Statistics_Applications_Received_Approved_ASMTP_EN.csv"
+    },
+    {
+      "name": "Quality Migrant Admission Scheme (QMAS)",
+      "url": "https://www.immd.gov.hk/opendata/eng/law-and-security/visas/Statistics_Received_Quota_Allotted_QMAS_EN.csv"
+    },
+    {
+      "name": "Immigration Arrangements for Non-local Graduates (IANG)",
+      "url": "https://www.immd.gov.hk/opendata/eng/law-and-security/visas/Statistics_Applications_Received_Approved_IANG_EN.csv"
+    },
+    {
+      "name": "Top Talent Pass Scheme (TTPS)",
+      "url": "https://www.immd.gov.hk/opendata/eng/law-and-security/visas/statistics_applications_received_approved_TTPS.csv"
+    },
+    {
+      "name": "Dependant visa / entry permit",
+      "url": "https://www.immd.gov.hk/opendata/eng/law-and-security/visas/statistics_applications_approved_dependant.csv"
+    }
+  ],
+  "rows": [
+    { "year": 2016, "asmtp": 10404, "qmas": 273, "iang": 9289, "ttps": 0, "dependant": 26266 },
+    { "year": 2017, "asmtp": 12381, "qmas": 411, "iang": 9331, "ttps": 0, "dependant": 28805 },
+    { "year": 2018, "asmtp": 13768, "qmas": 555, "iang": 10150, "ttps": 0, "dependant": 26083 },
+    { "year": 2019, "asmtp": 14053, "qmas": 874, "iang": 10799, "ttps": 0, "dependant": 24908 },
+    { "year": 2020, "asmtp": 6995, "qmas": 1709, "iang": 7154, "ttps": 0, "dependant": 17383 },
+    { "year": 2021, "asmtp": 9065, "qmas": 2004, "iang": 7259, "ttps": 0, "dependant": 21219 },
+    { "year": 2022, "asmtp": 11768, "qmas": 2845, "iang": 10391, "ttps": 875, "dependant": 28255 },
+    { "year": 2023, "asmtp": 19757, "qmas": 12969, "iang": 26089, "ttps": 49737, "dependant": 114937 },
+    { "year": 2024, "asmtp": 25344, "qmas": 11848, "iang": 25475, "ttps": 41057, "dependant": 108410 },
+    { "year": 2025, "asmtp": 26714, "qmas": 7101, "iang": 27630, "ttps": 31508, "dependant": 96411 }
+  ]
+}

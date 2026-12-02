@@ -816,6 +816,15 @@ const server = http.createServer(async (req, res) => {
   }
 
 
+  if (p === '/api/inbound') {
+    /* 2026-12-02：来港人才热度。生成器 tools/inbound-index.js 由入境处开放数据
+       年度获批宗数算出，落盘 data/immigration/inbound-index.json，接口只回读。 */
+    return fs.readFile(path.join(__dirname, 'data', 'immigration', 'inbound-index.json'), (err, buf) => {
+      if (err) return send(res, 404, JSON.stringify({ error: '来港指数未生成' }));
+      return send(res, 200, buf);
+    });
+  }
+
   if (p === '/api/ticker') {
     return fs.readFile(path.join(__dirname, 'data', 'index.json'), (err, buf) => {
       if (err) return send(res, 404, JSON.stringify({ error: '指数数据未生成' }));
