@@ -1128,11 +1128,10 @@
   const slot = document.getElementById('mkImm');
   if (!slot) return;
   let IMM = null;      /* /api/immigration */
-  let SPX = null;      /* 标普周线 [[date, value], ...] */
-  let range = 12;      /* 显示最近多少个季度：8 / 12 / 19 */
-  let CMP = null;      /* 当前对比序列 { name, series } */
-  let cmpKey = 'SPX';  /* SPX / HSI */
-  let PI = null;       /* /api/perf-idx 原始数据 */
+  /* 显示窗口（季度数）：8 = 近 2 年 / 16 = 近 4 年 / 0 = 全部
+     2026-12-02 修：原值 8/12/19 是 19 季时代的残留，历史已扩到 31 季，
+     「近 4 年」实际只画 3 年、「全部」只画 5 年。 */
+  let range = 0;
 
   const tt = function (k) {
     if (typeof window.t === 'function') {
@@ -1198,10 +1197,14 @@
   /* 走势图：时间轴 + 移民阶梯线（季度）+ 对比线（周度，归一化后只比形态）
      为什么用阶梯：积金局只有季度数据，阶梯能诚实表达「该季度内取值不变、季末跳变」，
      同时把 x 轴交还给真实时间，避免「19 个点等距摆放」造成的时间错觉。 */
-  function histSVG(history, cmp) {
-    const data = history.slice(-range);
+  /* 走势图：时间轴 + 平滑曲线 + 面积（只画移民指数本身）
+     2026-12-02（用户反馈）：撤掉标普/恒指对比线与阶梯状横线。
+     数据仍是季度（积金局按季公布），相邻季度之间按图表惯例用平滑曲线连接，
+     每个季末实测点在曲线上以圆点标出，不做任何数值插补。 */
+  function histSVG(history) {
+    const data = range > 0 ? history.slice(-range) : history.slice();
     if (!data.length) return '';
-    const W = 640, H = 196, padL = 34, padR = 44, padT = 14, padB = 26;
+    const W = 640, H = 200, padL = 32, padR = 26, padT = 16, padB = 26;
     const iw = W - padL - padR, ih = H - padT - padB;
 
     const t0 = toTs(qStart(data[0].quarter));
@@ -1209,71 +1212,59 @@
     const span = Math.max(1, t1 - t0);
     const X = function (iso) { return padL + ((toTs(iso) - t0) / span) * iw; };
     const Xt = function (ts) { return padL + ((ts - t0) / span) * iw; };
-    const Y = function (v) { return padT + ih * (1 - v / 100); };
+    const Y = function (v) { return padT + ih * (1 - Math.max(0, Math.min(100, v)) / 100); };
+    const clampY = function (y) { return Math.max(padT, Math.min(padT + ih, y)); };
+
+    /* Catmull-Rom → 三次贝塞尔（张力 0.2；控制点夹紧到绘图区，避免过冲出 0/100） */
+    function smooth(pts) {
+      if (!pts.length) return '';
+      let d = 'M ' + fx(pts[0][0]) + ' ' + fx(pts[0][1]);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const T = 0.2;
+        d += ' C ' + fx(p1[0] + (p2[0] - p0[0]) * T) + ' ' + fx(clampY(p1[1] + (p2[1] - p0[1]) * T))
+          + ' ' + fx(p2[0] - (p3[0] - p1[0]) * T) + ' ' + fx(clampY(p2[1] - (p3[1] - p1[1]) * T))
+          + ' ' + fx(p2[0]) + ' ' + fx(p2[1]);
+      }
+      return d;
+    }
 
     let s = '<svg class="imm-hist" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('季度历史')) + '">';
     [0, 25, 50, 75, 100].forEach(function (g) {
-      s += '<line class="imm-grid" x1="' + padL + '" y1="' + fx(Y(g)) + '" x2="' + (W - padR) + '" y2="' + fx(Y(g)) + '"/>';
+      s += '<line class="imm-grid' + (g === 50 ? ' imm-grid-mid' : '') + '" x1="' + padL + '" y1="' + fx(Y(g))
+        + '" x2="' + (W - padR) + '" y2="' + fx(Y(g)) + '"/>';
       if (g === 0 || g === 50 || g === 100) {
-        s += '<text class="imm-grid-t" x="' + (padL - 6) + '" y="' + fx(Y(g) + 3) + '" text-anchor="end">' + g + '</text>';
+        s += '<text class="imm-grid-t" x="' + (padL - 5) + '" y="' + fx(Y(g) + 3) + '" text-anchor="end">' + g + '</text>';
       }
     });
 
-    /* 对比线：取周期内的周度点，按 min-max 归一到 0-100 */
-    let cmpPath = '';
-    if (cmp && cmp.series && cmp.series.length) {
-      const win = cmp.series.filter(function (pit) {
-        const ts = toTs(pit[0]);
-        return ts >= t0 && ts <= t1;
-      });
-      if (win.length > 3) {
-        const vals = win.map(function (p) { return p[1]; });
-        const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-        win.forEach(function (pit, i) {
-          const nv = hi === lo ? 50 : ((pit[1] - lo) / (hi - lo)) * 100;
-          cmpPath += (i ? ' L ' : 'M ') + fx(Xt(toTs(pit[0]))) + ' ' + fx(Y(nv));
-        });
-      }
-    }
-    if (cmpPath) s += '<path class="imm-spx" d="' + cmpPath + '"/>';
-
-    /* 移民阶梯线 + 面积 */
-    let stepLine = '', stepArea = '';
-    const x0 = X(qStart(data[0].quarter));
-    stepLine = 'M ' + fx(x0) + ' ' + fx(Y(data[0].index));
-    stepArea = 'M ' + fx(x0) + ' ' + fx(Y(data[0].index));
-    data.forEach(function (h, i) {
-      const xEnd = fx(X(qEnd(h.quarter)));
-      stepLine += ' L ' + xEnd + ' ' + fx(Y(h.index));
-      stepArea += ' L ' + xEnd + ' ' + fx(Y(h.index));
-      if (i < data.length - 1) {
-        stepLine += ' L ' + xEnd + ' ' + fx(Y(data[i + 1].index));
-        stepArea += ' L ' + xEnd + ' ' + fx(Y(data[i + 1].index));
-      }
-    });
-    stepArea += ' L ' + fx(X(qEnd(data[data.length - 1].quarter))) + ' ' + fx(Y(0)) + ' L ' + fx(x0) + ' ' + fx(Y(0)) + ' Z';
-    s += '<path class="imm-area" d="' + stepArea + '"/><path class="imm-line" d="' + stepLine + '"/>';
+    const pts = data.map(function (h) { return [fx(X(qEnd(h.quarter))), fx(Y(h.index))]; });
+    const line = smooth(pts);
+    const base = fx(Y(0));
+    s += '<path class="imm-area" d="' + line + ' L ' + pts[pts.length - 1][0] + ' ' + base
+      + ' L ' + pts[0][0] + ' ' + base + ' Z"/>';
+    s += '<path class="imm-line" d="' + line + '"/>';
 
     /* x 轴：每年 1 月 1 日一个刻度 */
     const y0 = new Date(t0).getUTCFullYear();
     const y1 = new Date(t1).getUTCFullYear();
     for (let y = y0; y <= y1; y++) {
       const ts = Date.UTC(y, 0, 1);
-      if (ts < t0 || ts > t1) continue;
+      if (ts <= t0 || ts >= t1) continue;
       s += '<text class="imm-q" x="' + fx(Xt(ts)) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>';
     }
 
-    /* 季末点 + 末端高亮 */
+    /* 季末实测点 + 末端高亮 */
     data.forEach(function (h, i) {
-      const cx = fx(X(qEnd(h.quarter))), cy = fx(Y(h.index));
       if (i === data.length - 1) return;
-      s += '<circle class="imm-pt" cx="' + cx + '" cy="' + cy + '" r="2.6">'
+      s += '<circle class="imm-pt" cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="2.3">'
         + '<title>' + esc(h.quarter + ' · ' + h.index.toFixed(1) + ' · ' + h.amount + ' ' + tt('亿港元')) + '</title></circle>';
     });
     const last = data[data.length - 1];
-    s += '<circle class="imm-pt-cur" cx="' + fx(X(qEnd(last.quarter))) + '" cy="' + fx(Y(last.index)) + '" r="4.5"/>'
-      + '<text class="imm-q-cur" x="' + fx(X(qEnd(last.quarter))) + '" y="' + fx(Y(last.index) - 9) + '" text-anchor="middle">' + last.index.toFixed(1) + '</text>'
-      + '</svg>';
+    const lp = pts[pts.length - 1];
+    s += '<circle class="imm-pt-cur" cx="' + lp[0] + '" cy="' + lp[1] + '" r="4.5"/>'
+      + '<text class="imm-q-cur" x="' + lp[0] + '" y="' + fx(Y(last.index) - 10) + '" text-anchor="middle">'
+      + last.index.toFixed(1) + '</text></svg>';
     return s;
   }
 
@@ -1299,7 +1290,7 @@
     if (!slot || !IMM || !IMM.current) return;
     const c = IMM.current;
     const hist = IMM.history || [];
-    const tabs = [[8, '近 2 年'], [12, '近 4 年'], [19, '全部']]
+    const tabs = [[8, '近 2 年'], [16, '近 4 年'], [0, '全部']]
       .map(function (t) {
         return '<button type="button" class="imm-tab' + (range === t[0] ? ' on' : '') + '" data-r="' + t[0] + '">' + tt(t[1]) + '</button>';
       }).join('');
@@ -1308,36 +1299,23 @@
       + '<div class="imm-top">'
       + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level) + '</div>'
       + '<div class="imm-chart-col">'
-      + '<div class="imm-chart-head"><span class="imm-legend"><i class="lg-imm"></i>' + tt('移民指数')
-      + '<i class="lg-spx"></i>' + (cmpKey === 'HSI' ? tt('恒生指数') : tt('标普 500')) + tt('（归一化）') + '</span>'
-      + '<span class="imm-tabs">'
-      + '<button type="button" class="imm-tab imm-cmp' + (cmpKey === 'SPX' ? ' on' : '') + '" data-c="SPX">' + tt('对标普') + '</button>'
-      + '<button type="button" class="imm-tab imm-cmp' + (cmpKey === 'HSI' ? ' on' : '') + '" data-c="HSI">' + tt('对恒指') + '</button>'
-      + tabs + '</span></div>'
-      + histSVG(hist, CMP)
+      + '<div class="imm-chart-head"><span class="imm-legend"><i class="lg-imm"></i>' + tt('移民指数') + ' · ' + tt('按季') + '</span>'
+      + '<span class="imm-tabs">' + tabs + '</span></div>'
+      + histSVG(hist)
       + '</div>'
       + '</div>'
       + '<div class="imm-desc">' + esc(descText(c)) + '</div>'
       + '</div>';
 
-    /* 事件：赋值式绑定，点击后只重绘图表区（不重建整个模块，避免丢焦点） */
+    /* 事件：赋值式绑定，点击后只重绘本模块（不重建页面） */
     const tabsEl = slot.querySelector('.imm-tabs');
     if (tabsEl) {
       tabsEl.onclick = function (e) {
         const b = e.target.closest('.imm-tab');
         if (!b) return;
         e.stopPropagation();
-        const c = b.getAttribute('data-c');
-        if (c) {
-          if (c === cmpKey) return;
-          cmpKey = c;
-          const pick = (PI && PI.items && PI.items[cmpKey]) || null;
-          CMP = pick ? { name: cmpKey, series: pick.series || pick.daily || [] } : null;
-          render();
-          return;
-        }
         const r = parseInt(b.getAttribute('data-r'), 10);
-        if (!r || r === range) return;
+        if (isNaN(r) || r === range) return;
         range = r;
         render();
       };
@@ -1345,17 +1323,14 @@
   }
 
   function load() {
-    Promise.all([
-      fetch('/api/immigration').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch('/api/perf-idx').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    ]).then(function (res) {
-      IMM = res[0];
-      PI = res[1];
-      if (!IMM || !IMM.current) return;
-      const pick = (PI && PI.items && PI.items[cmpKey]) || null;
-      CMP = pick ? { name: cmpKey, series: pick.series || pick.daily || [] } : null;
-      render();
-    }).catch(function () {});
+    fetch('/api/immigration')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        IMM = j;
+        if (!IMM || !IMM.current) return;
+        render();
+      })
+      .catch(function () {});
   }
 
   document.addEventListener('mpf:lang', function () { if (IMM) render(); });

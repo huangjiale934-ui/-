@@ -372,10 +372,13 @@ function initUpdateBanner() {
   const xEl = el.querySelector('.x');
   let dismissed = 0;
   try { dismissed = +(sessionStorage.getItem('mpf-updbar-x') || 0); } catch (e) {}
+  try { dismissedSig = sessionStorage.getItem('mpf-updbar-x-sig') || ''; } catch (e) {}
   xEl.addEventListener('click', () => {
     el.classList.remove('show');
     dismissed = Date.now();
+    dismissedSig = curSig;
     try { sessionStorage.setItem('mpf-updbar-x', String(dismissed)); } catch (e) {}
+    try { sessionStorage.setItem('mpf-updbar-x-sig', dismissedSig); } catch (e) {}
     syncUpdH();
   });
   const clamp = () => {
@@ -400,12 +403,22 @@ function initUpdateBanner() {
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { isStatic = !(j && j.mode === 'live'); check(); })
     .catch(() => {});
-  function paint(kind, label, text, meta, closable) {
-    el.className = 'upd-bar show ' + kind + (closable ? ' closable' : '');
+  /* 2026-12-02（用户反馈）：所有提示条都必须能关，且关掉后不能在下一轮 45 秒轮询里自己弹回来。
+     按「类型 + 标题」生成签名：同一条提示被关掉后 30 分钟内不再出现；换了提示才重新显示。
+     原实现把 closable 传 false 时不渲染 X，且 dismissed 只在时间窗提示里生效 → 关不掉/关了又回来。 */
+  let curSig = '', dismissedSig = '';
+  function paint(kind, label, text, meta) {
+    curSig = kind + '|' + label;
+    if (dismissed && dismissedSig === curSig && Date.now() - dismissed < 30 * 60 * 1000) {
+      el.className = 'upd-bar';
+      syncUpdH();
+      return;
+    }
+    el.className = 'upd-bar show ' + kind + ' closable';
     lbEl.textContent = label;
     tEl.textContent = text || '';
     mEl.textContent = meta || '';
-    xEl.style.display = closable ? 'block' : 'none';
+    xEl.style.display = 'block';
     el.style.top = ((header ? header.offsetHeight : 62) || 62) + 'px';
     syncUpdH();
   }
@@ -427,9 +440,8 @@ function initUpdateBanner() {
     return light ? 'light' : (full ? 'full' : '');
   }
   function paintWindow(shown) {
-    const quiet = dismissed && Date.now() - dismissed < 30 * 60 * 1000;
     const w = inWindow();
-    if (!w || quiet) return false;
+    if (!w) return false;
     phase = 'window';
     /* 2026-11-05（第三十八轮，用户反馈）：原来写「预计 10:20 前完成」，
        实际链路 20–30 分钟、偶尔被源站拖到 11 点，读者会以为更新失败。
@@ -437,7 +449,7 @@ function initUpdateBanner() {
     paint('info', TT('数据更新窗口'),
       w === 'light' ? TT('交易日 09:40 起自动更新净值，通常 20–30 分钟，完成后本提示自动消失')
                     : TT('每日 22:40 自动全量更新，完成后本提示自动消失'),
-      (shown || '') + ' · ' + TT('更新期间页面可能显示上一次的数据'), true);
+      (shown || '') + ' · ' + TT('更新期间页面可能显示上一次的数据'));
     return true;
   }
   /* 2026-11-10（用户反馈）：服务端数据版本比本页新 → 自动拉取并重绘，不再要求用户手动刷新。
@@ -477,22 +489,16 @@ function initUpdateBanner() {
           /* 2026-11-17：不要把内部命令（node tools/...）显示给用户，只保留「第 N/M 步」 */
           const sm = String(u.step || '').match(/^(\d+\/\d+)/);
           const stepTxt = sm ? TQ('正在执行第 {n} 步', { n: sm[1] }) : '';
-          paint('run', TT('数据更新进行中'), stepTxt, shown + ' · ' + TT('更新完成后本页提示，无需手动刷新'), true);
+          paint('run', TT('数据更新进行中'), stepTxt, shown + ' · ' + TT('更新完成后本页提示，无需手动刷新'));
           return;
         }
         if (j && j.refreshing) {
           phase = 'running'; clearTimeout(doneTimer);
-          paint('run', TT('数据刷新中'), TT('正在重新读取最新数据…'), '', false);
+          paint('run', TT('数据刷新中'), TT('正在重新读取最新数据…'), '');
           return;
         }
-        /* 2026-10-30（5.0）：季度便览哨兵发现新季并自动写回 → 常驻提示复核（不自动消失）。
-           2026-11-05：挪到「已完成」判断之前——它是要人复核的提示，不能被 done 静默掉。 */
-        const q = j && j.quarterly;
-        if (q && q.updated && q.updated.length && phase !== 'running') {
-          const names = q.updated.map((g) => g.name + '（' + g.latestPeriod + '）').join('、');
-          paint('ok', TT('季度便览已自动更新'), names, TT('已写回持仓与分布数据，请复核'), false);
-          return;
-        }
+        /* 2026-12-02（用户要求）：季度便览更新不再挂顶端提示条 ——
+           季度是后台例行维护，客户无需知道；有问题走看门狗邮件给管理员。 */
         /* 2026-11-19：静态站（B 站）状态文件只在构建时更新，运行期间永远看不到 running →
            按班次时间窗给出「数据更新窗口」提示（可关闭，完成后自动消失）。仅静态站生效。 */
         /* 2026-12-01（核验报告 C9）：已完成/失败还显示「更新窗口」会让客户以为 B 站还在跑另一轮。

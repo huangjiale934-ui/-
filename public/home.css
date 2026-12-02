@@ -1259,7 +1259,6 @@ body { overflow-x: visible; }
 .imm-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); }
 .imm-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-left: 8px; }
 .imm-legend .lg-imm { background: #3f7cb0; margin-left: 0; }
-.imm-legend .lg-spx { background: #b9c6d4; }
 .imm-tabs { display: inline-flex; gap: 4px; }
 .imm-tab {
   font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
@@ -1268,11 +1267,11 @@ body { overflow-x: visible; }
 .imm-tab.on { background: var(--brand-weak, #e8f2fb); border-color: var(--brand-line, #cfe2f3); color: var(--brand, #0866bb); font-weight: 600; }
 .imm-hist { width: 100%; height: auto; display: block; }
 .imm-grid { stroke: #eef4fa; stroke-width: 1; }
+.imm-grid-mid { stroke: #dfe9f3; }
 .imm-grid-t { font-size: 10px; fill: #93a8ba; }
 .imm-area { fill: rgba(116, 169, 214, 0.14); }
-.imm-line { fill: none; stroke: #3f7cb0; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.imm-spx { fill: none; stroke: #b9c6d4; stroke-width: 1.8; stroke-dasharray: 4 3; }
-.imm-pt { fill: #74a9d6; }
+.imm-line { fill: none; stroke: #3f7cb0; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.imm-pt { fill: #fff; stroke: #3f7cb0; stroke-width: 1.6; }
 .imm-pt-cur { fill: #5f9e2f; stroke: #fff; stroke-width: 1.6; }
 .imm-q { font-size: 10.5px; fill: #93a8ba; }
 .imm-q-cur { font-size: 12px; font-weight: 700; fill: #5f9e2f; }

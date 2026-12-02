@@ -403,6 +403,7 @@
 '与 2019 年以来均值': 'vs. the 2019-onwards average',
 '相差': 'differs by',
 '移民指数': 'Migration index',
+'按季': 'quarterly',
 '标普 500（归一化）': 'S&P 500 (rebased)',
 '（归一化）': ' (rebased)',
 '对标普': 'vs S&P',
