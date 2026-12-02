@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-02 08:40:12",
+ "runAt": "2026-12-02 08:52:36",
  "window": [
   "2026-11-27",
   "2026-12-02"
@@ -7,51 +7,51 @@
  "sources": {
   "bct": {
    "checked": 232,
-   "secs": 53.6
+   "secs": 45.2
   },
   "bea": {
    "checked": 80,
-   "secs": 3.0
+   "secs": 1.7
   },
   "manulife": {
    "checked": 95,
-   "secs": 5.3
+   "secs": 5.0
   },
   "fidelity": {
    "checked": 69,
-   "secs": 4.3
+   "secs": 0.8
   },
   "aia": {
    "checked": 42,
-   "secs": 11.2
+   "secs": 9.9
   },
   "chinalife": {
    "checked": 20,
-   "secs": 1.7
+   "secs": 1.9
   },
   "yflife": {
    "checked": 28,
-   "secs": 1.4
+   "secs": 1.1
   },
   "haitong": {
    "checked": 28,
-   "secs": 8.4
+   "secs": 7.7
   },
   "sunlife": {
    "checked": 62,
-   "secs": 6.5
+   "secs": 7.7
   },
   "etnet": {
    "checked": 16,
-   "secs": 3.5
+   "secs": 2.9
   },
   "bocom": {
    "checked": 28,
-   "secs": 14.5
+   "secs": 15.9
   },
   "hsbc": {
    "checked": 120,
-   "secs": 1.6
+   "secs": 1.2
   },
   "bocpt": {
    "checked": 68,
