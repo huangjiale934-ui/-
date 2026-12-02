@@ -128,6 +128,12 @@ function levelOf(v) {
     seasonFactor[n] = seasCnt[n] ? (seasSum[n] / seasCnt[n]) / grandMean : 1;
   });
   const adjAmounts = qs.map((q, i) => amounts[i] / (seasonFactor[+q.quarter.slice(-1)] || 1));
+  /* 「持续压力」口径：季调金额的 4 季滚动均值（前 3 季用扩张窗口） */
+  const roll4 = adjAmounts.map((v, i) => {
+    const from = Math.max(0, i - 3);
+    const win = adjAmounts.slice(from, i + 1);
+    return win.reduce((a, b) => a + b, 0) / win.length;
+  });
 
   function pctRank(v, arr) {
     const n = arr.length;
@@ -147,7 +153,7 @@ function levelOf(v) {
   }
 
   /* 分量 1/2：水平（金额、宗数的历史分位） */
-  const f1Amount = adjAmounts.map((v) => pctRank(v, adjAmounts));
+  const f1Amount = roll4.map((v) => pctRank(v, roll4));
   const claimsValid = claimsArr.filter((v) => v != null);
   const f2Claims = claimsArr.map((v) => (v == null ? null : pctRank(v, claimsValid)));
 
@@ -194,6 +200,7 @@ function levelOf(v) {
     yoyPct: yoyArr[i] == null ? null : Math.round(yoyArr[i] * 10) / 10,
     amount: q.amount,
     adjAmount: Math.round(adjAmounts[i] * 100) / 100,
+    roll4: Math.round(roll4[i] * 100) / 100,
     claims: q.claims == null ? null : q.claims,
   }));
 
@@ -213,6 +220,10 @@ function levelOf(v) {
   ) || null;
   const yoyPct = yoyRec ? Math.round(((cur.amount / yoyRec.amount - 1) * 100) * 10) / 10 : null;
   const qoqPct = prev ? Math.round(((cur.amount / prev.amount - 1) * 100) * 10) / 10 : null;
+  /* 季调口径：快照文本必须与指数内部的动量口径一致，否则「环比 +27.5%」与动量分对不上 */
+  const lastAdj = adjAmounts[adjAmounts.length - 1];
+  const prevAdj = adjAmounts.length > 1 ? adjAmounts[adjAmounts.length - 2] : null;
+  const adjQoqPct = prevAdj ? Math.round(((lastAdj / prevAdj - 1) * 100) * 10) / 10 : null;
 
   const doc = {
     updatedAt: Date.now(),
@@ -236,7 +247,7 @@ function levelOf(v) {
       weights: { departure: 1 },
       seasonal: {
         method: 'multiplicative',
-        note: 'Q3 暑期最高、Q1 最低；水平与环比均按季节因子还原后再排名',
+        note: 'Q3 暑期最高、Q1 最低；水平与环比均按季节因子还原后再排名；金额分量取季调后的 4 季滚动均值',
         factors: {
           Q1: Math.round(seasonFactor[1] * 1000) / 1000,
           Q2: Math.round(seasonFactor[2] * 1000) / 1000,
@@ -276,6 +287,9 @@ function levelOf(v) {
       prevQuarter: prev ? prev.quarter : null,
       prevAmount: prev ? prev.amount : null,
       qoqAmountPct: qoqPct,
+      adjAmount: Math.round(lastAdj * 100) / 100,
+      adjQoQPct: adjQoqPct,
+      roll4: Math.round(roll4[roll4.length - 1] * 100) / 100,
       yoyIndex: yoyRec ? yoyRec.index : null,
       yoyQuarter: yoyRec ? yoyRec.quarter : null,
       yoyAmountPct: yoyPct,

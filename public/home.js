@@ -1204,7 +1204,7 @@
   function histSVG(history) {
     const data = range > 0 ? history.slice(-range) : history.slice();
     if (!data.length) return '';
-    const W = 640, H = 200, padL = 32, padR = 26, padT = 16, padB = 26;
+    const W = 640, H = 262, padL = 32, padR = 26, padT = 16, padB = 26;
     const iw = W - padL - padR, ih = H - padT - padB;
 
     const t0 = toTs(qStart(data[0].quarter));
@@ -1268,26 +1268,28 @@
     return s;
   }
 
-  /* 解读文字：一句话讲清「现在多少、在历史上算高还是低、比去年如何」 */
+  /* 解读文字：只讲「本期提取多少 + 冷热指数怎么来的」，不再混用原始值与季调值。
+     2026-12-02：原文把「金额同比」和「指数分位」并列，读者会以为指数在跌；且环引用的是未季调值，
+     与动量分量口径不一致 —— 现统一为：金额、季节调整后金额、同比、季调后环比、两层分解。 */
   function descText(c) {
     const lv = tt(LEVEL[c.level] || '中性');
-    const pct = c.percentile == null ? null : c.percentile.toFixed(0);
     const comp = c.components || {};
-    const yoy = c.yoyAmountPct;
-    const qoq = c.qoqAmountPct;
     const parts = [];
-    parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元'));
-    if (c.index != null) parts.push(tt('综合压力') + ' ' + c.index.toFixed(1) + '（' + lv + '）');
-    if (comp.level != null) parts.push(tt('水平') + ' ' + comp.level.toFixed(0));
-    if (comp.momentum != null) parts.push(tt('动量') + ' ' + comp.momentum.toFixed(0));
-    if (yoy != null) parts.push(tt('较去年同期') + (yoy >= 0 ? '上升 ' : '下降 ') + Math.abs(yoy).toFixed(1) + '%');
-    if (qoq != null) parts.push(tt('较上季') + (qoq >= 0 ? '回升 ' : '回落 ') + Math.abs(qoq).toFixed(1) + '%');
-    if (c.vsMeanPct != null) parts.push(tt('与 2019 年以来均值') + '（' + c.meanAmount + ' ' + tt('亿') + '）' + tt('相差') + ' ' + (c.vsMeanPct >= 0 ? '+' : '') + c.vsMeanPct.toFixed(1) + '%');
+    parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元')
+      + (c.adjAmount == null ? '' : '（' + tt('季调后') + ' ' + c.adjAmount.toFixed(2) + ' ' + tt('亿') + '）'));
+    if (c.index != null) parts.push(tt('冷热指数') + ' ' + c.index.toFixed(1) + '「' + lv + '」');
+    const yoy = c.yoyAmountPct, aq = c.adjQoQPct;
+    if (yoy != null) parts.push(tt('同比') + (yoy >= 0 ? ' +' : ' ') + yoy.toFixed(1) + '%');
+    if (aq != null) parts.push(tt('季调后环比') + (aq >= 0 ? ' +' : ' ') + aq.toFixed(1) + '%');
+    const seg = [];
+    if (comp.level != null) seg.push(tt('水平') + ' ' + comp.level.toFixed(0) + '（' + tt('4 季滚动压力') + '）');
+    if (comp.momentum != null) seg.push(tt('动量') + ' ' + comp.momentum.toFixed(0) + '（' + tt('增速') + '）');
+    if (seg.length) parts.push(tt('由') + seg.join(' + ') + tt('各半合成'));
     return parts.join('，') + '。';
   }
 
-  /* 对比条：与恐贪指数同款版式——标签 … 档位 / 数值 / 短刻度条 / 季度。
-     数据是季度，取「上季 / 去年同季 / 前年同季」三个真实观测值，不做插值。 */
+  /* 对比条：只放在左列（仪表下方），仅「上季 / 去年同季」两个真实观测值。
+     版式：标签 + 季度 + 数值/档位 一行，刻度条一行，三角标记在横线下方。 */
   function levelOf(v) {
     if (v == null || !isFinite(v)) return 'neutral';
     if (v < 20) return 'cold';
@@ -1303,19 +1305,16 @@
     const rows = [
       ['上季', c.prevQuarter || (y + 'Q' + (n - 1)), c.prevIndex],
       ['去年同季', c.yoyQuarter || ((y - 1) + 'Q' + n), c.yoyIndex],
-      ['前年同季', (y - 2) + 'Q' + n, (byQ[(y - 2) + 'Q' + n] || {}).index],
     ];
     const out = rows.map(function (r) {
       const v = r[2];
       if (v == null || !isFinite(v)) return '';
       const pos = Math.max(1, Math.min(99, v));
       return '<div class="imm-crow">'
-        + '<span class="cr-lb">' + esc(tt(r[0])) + '</span>'
-        + '<span class="cr-sp"></span>'
-        + '<span class="cr-lv">' + esc(tt(LEVEL[levelOf(v)] || '中性')) + '</span>'
-        + '<span class="cr-v">' + v.toFixed(1) + '</span>'
-        + '<span class="cr-bar"><i style="left:' + pos.toFixed(1) + '%"></i></span>'
-        + '<span class="cr-q">' + esc(r[1]) + '</span>'
+        + '<div class="cr-head"><span class="cr-lb">' + esc(tt(r[0]))
+        + '<em class="cr-q">' + esc(r[1]) + '</em></span>'
+        + '<span class="cr-r"><b>' + v.toFixed(1) + '</b><i>' + esc(tt(LEVEL[levelOf(v)] || '中性')) + '</i></span></div>'
+        + '<div class="cr-bar"><span style="left:' + pos.toFixed(1) + '%"></span></div>'
         + '</div>';
     }).join('');
     return out ? '<div class="imm-crows">' + out + '</div>' : '';
@@ -1325,21 +1324,20 @@
     if (!slot || !IMM || !IMM.current) return;
     const c = IMM.current;
     const hist = IMM.history || [];
-    const tabs = [[8, '近 2 年'], [16, '近 4 年'], [0, '全部']]
+    const tabs = [[4, '近 1 年'], [8, '近 2 年'], [16, '近 4 年'], [0, '全部']]
       .map(function (t) {
         return '<button type="button" class="imm-tab' + (range === t[0] ? ' on' : '') + '" data-r="' + t[0] + '">' + tt(t[1]) + '</button>';
       }).join('');
 
     slot.innerHTML = '<div class="imm-wrap">'
       + '<div class="imm-top">'
-      + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level) + '</div>'
+      + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level) + cmpRows(c, hist) + '</div>'
       + '<div class="imm-chart-col">'
       + '<div class="imm-chart-head"><span class="imm-legend"><i class="lg-imm"></i>' + tt('移民指数') + ' · ' + tt('按季') + '</span>'
       + '<span class="imm-tabs">' + tabs + '</span></div>'
       + histSVG(hist)
       + '</div>'
       + '</div>'
-      + cmpRows(c, hist)
       + '<div class="imm-desc">' + esc(descText(c)) + '</div>'
       + '</div>';
 
@@ -1366,7 +1364,7 @@
         if (!IMM || !IMM.current) return;
         render();
       })
-      .catch(function () {});
+      .catch(function (e) { console.error('[imm] render failed:', e && e.message ? e.message : e); });
   }
 
   document.addEventListener('mpf:lang', function () { if (IMM) render(); });
