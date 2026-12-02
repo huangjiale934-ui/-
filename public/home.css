@@ -1288,3 +1288,24 @@ body { overflow-x: visible; }
   .imm-gauge { max-width: 260px; margin: 0 auto; }
   .imm-chart-col { flex: 1 1 100%; }
 }
+
+/* 2026-12-02：仪表下方的「上季 / 去年同季 / 前年同季」对比条（参照恐贪指数版式） */
+.imm-crows { display: flex; flex-direction: column; margin-top: -2px; }
+.imm-crow { display: grid; grid-template-columns: 92px 1fr 58px 50px 158px 70px;
+  align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border, #eef2f6); }
+.imm-crow:first-child { border-top: 0; }
+.cr-lb { font-size: 12.5px; color: var(--text-2); }
+.cr-sp { display: block; }
+.cr-lv { font-size: 12px; color: var(--text-3); text-align: right; }
+.cr-v { font-size: 13.5px; font-weight: 700; color: #1b4a72; text-align: right;
+  font-variant-numeric: tabular-nums; }
+.cr-bar { position: relative; height: 4px; border-radius: 3px; display: block;
+  background: linear-gradient(90deg, #dcebf8 0%, #a3c9e8 38%, #74a9d6 72%, #3f7cb0 100%); }
+.cr-bar i { position: absolute; top: -6px; width: 0; height: 0; transform: translateX(-50%);
+  border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
+  border-bottom: 7px solid #1b4a72; }
+.cr-q { font-size: 11.5px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .imm-crow { grid-template-columns: 78px 1fr 46px 38px 90px; gap: 8px; }
+  .cr-q { display: none; }
+}

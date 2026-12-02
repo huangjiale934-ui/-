@@ -108,6 +108,27 @@ function levelOf(v) {
   const amounts = qs.map((q) => q.amount);
   const claimsArr = qs.map((q) => (q.claims == null ? null : q.claims));
 
+  /* ===== 季节性调整（2026-12-02）=====
+     问题：积金局「永久离港提取」有明显季节形态——Q3（暑期）最高、Q1 最低
+     （实测均值 Q1 15.14 / Q2 15.62 / Q3 18.88 / Q4 16.80 亿）。
+     若直接用原始金额排名、并用「环比」做动量，每年 Q4 必然偏低、Q1 必然偏高，
+     产生与真实离港压力无关的假周期。
+     做法：乘法季节因子 s_q = 该季序号的均值 / 全样本均值，调整值 = 原值 / s_q。
+     调整后再算水平分位与环比；同比本身是「同季对比」，已天然去季节，不再调整。 */
+  const grandMean = amounts.reduce((a, b) => a + b, 0) / amounts.length;
+  const seasSum = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  const seasCnt = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  qs.forEach((q, i) => {
+    const n = +q.quarter.slice(-1);
+    seasSum[n] += amounts[i];
+    seasCnt[n] += 1;
+  });
+  const seasonFactor = {};
+  [1, 2, 3, 4].forEach((n) => {
+    seasonFactor[n] = seasCnt[n] ? (seasSum[n] / seasCnt[n]) / grandMean : 1;
+  });
+  const adjAmounts = qs.map((q, i) => amounts[i] / (seasonFactor[+q.quarter.slice(-1)] || 1));
+
   function pctRank(v, arr) {
     const n = arr.length;
     if (!n) return 50;
@@ -126,7 +147,7 @@ function levelOf(v) {
   }
 
   /* 分量 1/2：水平（金额、宗数的历史分位） */
-  const f1Amount = amounts.map((v) => pctRank(v, amounts));
+  const f1Amount = adjAmounts.map((v) => pctRank(v, adjAmounts));
   const claimsValid = claimsArr.filter((v) => v != null);
   const f2Claims = claimsArr.map((v) => (v == null ? null : pctRank(v, claimsValid)));
 
@@ -137,7 +158,8 @@ function levelOf(v) {
     if (pi < 0 || !qs[pi].amount) return null;
     return (q.amount / qs[pi].amount - 1) * 100;
   });
-  const qoqArr = qs.map((q, i) => (i === 0 || !amounts[i - 1] ? null : (amounts[i] / amounts[i - 1] - 1) * 100));
+  /* 环比用「调整后金额」，否则 Q4→Q1、Q3→Q4 的季节点会把动量层带偏 */
+  const qoqArr = qs.map((q, i) => (i === 0 || !adjAmounts[i - 1] ? null : (adjAmounts[i] / adjAmounts[i - 1] - 1) * 100));
   const yoyValid = yoyArr.filter((v) => v != null);
   const qoqValid = qoqArr.filter((v) => v != null);
   const f3Yoy = yoyArr.map((v) => (v == null ? null : pctRank(v, yoyValid)));
@@ -171,6 +193,7 @@ function levelOf(v) {
     },
     yoyPct: yoyArr[i] == null ? null : Math.round(yoyArr[i] * 10) / 10,
     amount: q.amount,
+    adjAmount: Math.round(adjAmounts[i] * 100) / 100,
     claims: q.claims == null ? null : q.claims,
   }));
 
@@ -211,6 +234,16 @@ function levelOf(v) {
         note: '锚窗固定不随新数据变动；每满 4 年滚动一次',
       },
       weights: { departure: 1 },
+      seasonal: {
+        method: 'multiplicative',
+        note: 'Q3 暑期最高、Q1 最低；水平与环比均按季节因子还原后再排名',
+        factors: {
+          Q1: Math.round(seasonFactor[1] * 1000) / 1000,
+          Q2: Math.round(seasonFactor[2] * 1000) / 1000,
+          Q3: Math.round(seasonFactor[3] * 1000) / 1000,
+          Q4: Math.round(seasonFactor[4] * 1000) / 1000,
+        },
+      },
       referenceNote: '机场香港居民出境动量（28 日 MA 同比）仅作 reference 保留，权重 0：该口径含旅游/留学/商务，不等于移民，且日度与季度混用会造成口径不一致',
       levelBands: { cold: '0–20', cool: '20–40', neutral: '40–60', warm: '60–80', hot: '80–100' },
     },

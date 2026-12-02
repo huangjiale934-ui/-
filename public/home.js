@@ -1286,6 +1286,41 @@
     return parts.join('，') + '。';
   }
 
+  /* 对比条：与恐贪指数同款版式——标签 … 档位 / 数值 / 短刻度条 / 季度。
+     数据是季度，取「上季 / 去年同季 / 前年同季」三个真实观测值，不做插值。 */
+  function levelOf(v) {
+    if (v == null || !isFinite(v)) return 'neutral';
+    if (v < 20) return 'cold';
+    if (v < 40) return 'cool';
+    if (v < 60) return 'neutral';
+    if (v < 80) return 'warm';
+    return 'hot';
+  }
+  function cmpRows(c, hist) {
+    const byQ = {};
+    hist.forEach(function (h) { byQ[h.quarter] = h; });
+    const y = +String(c.quarter).slice(0, 4), n = String(c.quarter).slice(-1);
+    const rows = [
+      ['上季', c.prevQuarter || (y + 'Q' + (n - 1)), c.prevIndex],
+      ['去年同季', c.yoyQuarter || ((y - 1) + 'Q' + n), c.yoyIndex],
+      ['前年同季', (y - 2) + 'Q' + n, (byQ[(y - 2) + 'Q' + n] || {}).index],
+    ];
+    const out = rows.map(function (r) {
+      const v = r[2];
+      if (v == null || !isFinite(v)) return '';
+      const pos = Math.max(1, Math.min(99, v));
+      return '<div class="imm-crow">'
+        + '<span class="cr-lb">' + esc(tt(r[0])) + '</span>'
+        + '<span class="cr-sp"></span>'
+        + '<span class="cr-lv">' + esc(tt(LEVEL[levelOf(v)] || '中性')) + '</span>'
+        + '<span class="cr-v">' + v.toFixed(1) + '</span>'
+        + '<span class="cr-bar"><i style="left:' + pos.toFixed(1) + '%"></i></span>'
+        + '<span class="cr-q">' + esc(r[1]) + '</span>'
+        + '</div>';
+    }).join('');
+    return out ? '<div class="imm-crows">' + out + '</div>' : '';
+  }
+
   function render() {
     if (!slot || !IMM || !IMM.current) return;
     const c = IMM.current;
@@ -1304,6 +1339,7 @@
       + histSVG(hist)
       + '</div>'
       + '</div>'
+      + cmpRows(c, hist)
       + '<div class="imm-desc">' + esc(descText(c)) + '</div>'
       + '</div>';
 
