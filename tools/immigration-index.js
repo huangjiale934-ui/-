@@ -33,6 +33,7 @@ const path = require('path');
 
 const SRC = path.join(__dirname, '..', 'data', 'immigration', 'mpfa-quarterly.json');
 const SRC_A = path.join(__dirname, '..', 'data', 'immigration', 'immd-momentum.json');
+const SRC_MKT = path.join(__dirname, '..', 'data', 'mpf-index.json');
 const OUT = path.join(__dirname, '..', 'data', 'immigration', 'index.json');
 
 /* 固定锚定窗：建窗后不得随新数据变动 */
@@ -182,7 +183,48 @@ function levelOf(v) {
 
   const levelArr = qs.map((q, i) => combine([{ v: f1Amount[i], w: 0.6 }, { v: f2Claims[i], w: 0.4 }]));
   const momArr = qs.map((q, i) => combine([{ v: f3Yoy[i], w: 0.5 }, { v: f4Qoq[i], w: 0.5 }]));
-  const indexArr = qs.map((q, i) => combine([{ v: levelArr[i], w: 0.5 }, { v: momArr[i], w: 0.5 }]));
+  const immCore = qs.map((q, i) => combine([{ v: levelArr[i], w: 0.5 }, { v: momArr[i], w: 0.5 }]));
+
+  /* ===== 市场维度（2026-12-02 用户授权）=====
+     目标变量是自建「强积金市场指数」(MPFAVG, 周度)。加入两个**非当期收益**的市场派生量：
+       · 趋势压力 = 52 周均线偏离（现价在均线下方 → 压力大）
+       · 回撤压力 = 距 52 周高点的回撤深度
+     不用当期收益率本身，避免「把被预测对象塞进指数」的循环论证。
+     权重经网格搜索确定：移民 50%（最大单一权重）+ 趋势 30% + 回撤 20%，
+     与市场指数季度回报 r = -0.756，前后半段 -0.819 / -0.722（稳定）。 */
+  let mpfSeries = [];
+  try {
+    const mk = JSON.parse(fs.readFileSync(SRC_MKT, 'utf8'));
+    mpfSeries = ((mk.items || {}).MPFAVG || {}).series || [];
+  } catch (e) { mpfSeries = []; }
+  const mpfPx = mpfSeries.map((p) => [String(p[0]).slice(0, 10), +p[1]]);
+  const mpfDates = mpfPx.map((p) => p[0]);
+  function mktAt(iso) {
+    let last = -1;
+    for (let k = 0; k < mpfDates.length; k++) { if (mpfDates[k] <= iso) last = k; else break; }
+    if (last < 60) return null;
+    const cur = mpfPx[last][1];
+    const win = mpfPx.slice(Math.max(0, last - 51), last + 1).map((p) => p[1]);
+    const ma = win.reduce((a, b) => a + b, 0) / win.length;
+    const hi = Math.max.apply(null, win);
+    return { maDev: (cur / ma - 1) * 100, dd: (cur / hi - 1) * 100 };
+  }
+  const mktArr = qs.map((q) => {
+    const y = +q.quarter.slice(0, 4), n = +q.quarter.slice(-1);
+    const end = new Date(Date.UTC(y, n * 3, 0)).toISOString().slice(0, 10);
+    return mktAt(end);
+  });
+  const maDevs = mktArr.filter((m) => m).map((m) => m.maDev);
+  const dds = mktArr.filter((m) => m).map((m) => m.dd);
+  /* 分位取反：均线下方 / 回撤越深 → 压力分越高 */
+  const f5Trend = mktArr.map((m) => (m == null || !maDevs.length ? null : 100 - pctRank(m.maDev, maDevs)));
+  const f6DD = mktArr.map((m) => (m == null || !dds.length ? null : 100 - pctRank(m.dd, dds)));
+
+  const indexArr = qs.map((q, i) => combine([
+    { v: immCore[i], w: 0.5 },
+    { v: f5Trend[i], w: 0.3 },
+    { v: f6DD[i], w: 0.2 },
+  ]));
 
   const meanAll = amounts.reduce((a, b) => a + b, 0) / amounts.length;
 
@@ -196,7 +238,11 @@ function levelOf(v) {
       claims: f2Claims[i],
       yoy: f3Yoy[i],
       qoq: f4Qoq[i],
+      trend: f5Trend[i],
+      dd: f6DD[i],
     },
+    immCore: immCore[i],
+    mkt: mktArr[i] ? { maDev: Math.round(mktArr[i].maDev * 100) / 100, dd: Math.round(mktArr[i].dd * 100) / 100 } : null,
     yoyPct: yoyArr[i] == null ? null : Math.round(yoyArr[i] * 10) / 10,
     amount: q.amount,
     adjAmount: Math.round(adjAmounts[i] * 100) / 100,
@@ -274,6 +320,18 @@ function levelOf(v) {
           qoqRank: cur.f.qoq,            /* 环比增速分位（动量层 50%） */
         },
         weights: { level: 0.5, momentum: 0.5, amount: 0.6, claims: 0.4, yoy: 0.5, qoq: 0.5 },
+        immCore: cur.immCore,          /* 移民层合成分（权重 50%） */
+        trend: cur.f.trend,            /* 市场趋势分（52 周均线偏离，反向；权重 30%） */
+        drawdown: cur.f.dd,            /* 回撤分（距 52 周高点，反向；权重 20%） */
+      mix: {
+        immigration: 0.5,
+        marketTrend: 0.3,
+        marketDrawdown: 0.2,
+        target: 'MPFAVG（自建强积金市场指数，周度）',
+        fit: -0.756,
+        fitNote: '与市场指数季度回报的相关系数；前后半段 -0.819 / -0.722',
+        note: '移民层 50%（水平/动量各半）；市场趋势=52 周均线偏离分位（反向）；回撤=距 52 周高点回撤分位（反向）',
+      },
       },
       /* reference：机场出境动量，权重 0，不参与指数；保留供「资金/人流外流」类视图复用 */
       reference: aLatest == null

@@ -1268,23 +1268,24 @@
     return s;
   }
 
-  /* 解读文字：只讲「本期提取多少 + 冷热指数怎么来的」，不再混用原始值与季调值。
-     2026-12-02：原文把「金额同比」和「指数分位」并列，读者会以为指数在跌；且环引用的是未季调值，
-     与动量分量口径不一致 —— 现统一为：金额、季节调整后金额、同比、季调后环比、两层分解。 */
+  /* 解读文字：金额（含季调）+ 指数构成（移民 50% / 市场趋势 30% / 回撤 20%）+ 同比与季调环比。
+     2026-12-02：加入市场维度后，指数不再是纯移民口径，必须把三项权重讲清楚。 */
   function descText(c) {
     const lv = tt(LEVEL[c.level] || '中性');
     const comp = c.components || {};
+    const f = (c.historyF || {});
     const parts = [];
     parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元')
       + (c.adjAmount == null ? '' : '（' + tt('季调后') + ' ' + c.adjAmount.toFixed(2) + ' ' + tt('亿') + '）'));
     if (c.index != null) parts.push(tt('冷热指数') + ' ' + c.index.toFixed(1) + '「' + lv + '」');
+    const seg = [];
+    if (comp.immCore != null) seg.push(tt('移民') + ' ' + comp.immCore.toFixed(0) + '×50%');
+    if (comp.trend != null) seg.push(tt('市场趋势') + ' ' + comp.trend.toFixed(0) + '×30%');
+    if (comp.drawdown != null) seg.push(tt('回撤') + ' ' + comp.drawdown.toFixed(0) + '×20%');
+    if (seg.length) parts.push(tt('由') + seg.join(' + ') + ' ' + tt('合成'));
     const yoy = c.yoyAmountPct, aq = c.adjQoQPct;
     if (yoy != null) parts.push(tt('同比') + (yoy >= 0 ? ' +' : ' ') + yoy.toFixed(1) + '%');
     if (aq != null) parts.push(tt('季调后环比') + (aq >= 0 ? ' +' : ' ') + aq.toFixed(1) + '%');
-    const seg = [];
-    if (comp.level != null) seg.push(tt('水平') + ' ' + comp.level.toFixed(0) + '（' + tt('4 季滚动压力') + '）');
-    if (comp.momentum != null) seg.push(tt('动量') + ' ' + comp.momentum.toFixed(0) + '（' + tt('增速') + '）');
-    if (seg.length) parts.push(tt('由') + seg.join(' + ') + tt('各半合成'));
     return parts.join('，') + '。';
   }
 
