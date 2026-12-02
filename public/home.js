@@ -1285,10 +1285,10 @@
     const qoq = c.qoqAmountPct;
     const parts = [];
     parts.push(tt('本季以永久离港为由提取') + ' ' + (c.amount == null ? '—' : c.amount.toFixed(2)) + ' ' + tt('亿港元'));
-    if (pct != null) parts.push(tt('处于近 5 年') + ' ' + pct + '% ' + tt('分位') + '（' + lv + '）');
+    if (pct != null) parts.push(tt('处于 2019 年以来') + ' ' + pct + '% ' + tt('分位') + '（' + lv + '）');
     if (yoy != null) parts.push(tt('较去年同期') + (yoy >= 0 ? '上升 ' : '下降 ') + Math.abs(yoy).toFixed(1) + '%');
     if (qoq != null) parts.push(tt('较上季') + (qoq >= 0 ? '回升 ' : '回落 ') + Math.abs(qoq).toFixed(1) + '%');
-    if (c.vsMeanPct != null) parts.push(tt('与 2022 年以来均值') + '（' + c.meanAmount + ' ' + tt('亿') + '）' + tt('相差') + ' ' + (c.vsMeanPct >= 0 ? '+' : '') + c.vsMeanPct.toFixed(1) + '%');
+    if (c.vsMeanPct != null) parts.push(tt('与 2019 年以来均值') + '（' + c.meanAmount + ' ' + tt('亿') + '）' + tt('相差') + ' ' + (c.vsMeanPct >= 0 ? '+' : '') + c.vsMeanPct.toFixed(1) + '%');
     return parts.join('，') + '。';
   }
 

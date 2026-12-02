@@ -1,17 +1,17 @@
 {
- "updatedAt": 1796181648504,
+ "updatedAt": 1796183115529,
  "generatedBy": "tools/immigration-index.js",
  "caliber": {
   "v": 2,
-  "desc": "离港基本面分：积金局「以永久離港為由提早提取強積金」季度金额，在 2022Q1 起全部季度中的历史百分位（0-100）",
-  "meaning": "读数 = 当前季度金额在历史 19 个季度中的百分位：40 表示比历史上 40% 的季度更高。端点：0 = 历史最低 2025Q4 10.20 亿；100 = 历史最高 2023Q3 22.13 亿。",
-  "method": "percentile",
-  "meanAmount": 16.68,
+  "desc": "离港基本面分（方法 B）：积金局「以永久離港為由提早提取強積金」季度金额的同比增速，在 2020Q1 起全部季度同比中的历史百分位（0-100）",
+  "method": "yoy-rank",
+  "meaning": "读数 = 当前季度「提取金额同比增速」在历史全部季度同比中的百分位：80 表示比历史上 80% 的季度增速更高（离港在加速）。端点：0 = 历史最低 2025Q4 10.20 亿；100 = 历史最高 2023Q3 22.13 亿。",
+  "meanAmount": 16.61,
   "anchor": {
    "from": "2022Q1",
    "to": "2025Q4",
    "quarters": 16,
-   "lo": 10.2,
+   "lo": 10.24,
    "loQuarter": "2025Q4",
    "hi": 22.13,
    "hiQuarter": "2023Q3",
@@ -31,187 +31,316 @@
  },
  "current": {
   "quarter": "2026Q3",
-  "index": 22.2,
+  "index": 34.6,
   "level": "cool",
+  "percentile": 34.6,
+  "yoyPct": -7.6,
   "components": {
    "departure": {
-    "index": 22.2,
+    "index": 33.3,
     "weight": 1,
-    "quarter": "2026Q3"
+    "quarter": "2026Q3",
+    "method": "amount-rank"
    }
   },
   "reference": {
    "kind": "airportOutbound",
-   "index": 65.2,
+   "index": 64.4,
    "weight": 0,
-   "date": "2026-12-01",
-   "yoyPct": 4.6,
-   "ma28": 32110
+   "date": "2026-11-30",
+   "yoyPct": 4.3,
+   "ma28": 32010
   },
   "amount": 15.34,
   "claims": 6300,
-  "percentile": 22.2,
-  "vsMeanPct": -8,
-  "meanAmount": 16.68,
-  "prevIndex": 11.1,
+  "vsMeanPct": -7.6,
+  "meanAmount": 16.61,
+  "prevIndex": 11.5,
   "prevQuarter": "2026Q2",
   "prevAmount": 12.03,
   "qoqAmountPct": 27.5,
-  "yoyIndex": 50,
+  "yoyIndex": 30.8,
   "yoyQuarter": "2025Q3",
   "yoyAmountPct": -7.6,
   "trend": "falling"
  },
  "history": [
   {
+   "quarter": "2019Q1",
+   "index": 0,
+   "method": "amount-rank",
+   "yoyPct": null,
+   "aIndex": 0,
+   "amount": 9.8,
+   "claims": 4400
+  },
+  {
+   "quarter": "2019Q2",
+   "index": 10,
+   "method": "amount-rank",
+   "yoyPct": null,
+   "aIndex": 10,
+   "amount": 10.32,
+   "claims": 3362
+  },
+  {
+   "quarter": "2019Q3",
+   "index": 23.3,
+   "method": "amount-rank",
+   "yoyPct": null,
+   "aIndex": 23.3,
+   "amount": 13.98,
+   "claims": 5500
+  },
+  {
+   "quarter": "2019Q4",
+   "index": 26.7,
+   "method": "amount-rank",
+   "yoyPct": null,
+   "aIndex": 26.7,
+   "amount": 14.35,
+   "claims": 3239
+  },
+  {
+   "quarter": "2020Q1",
+   "index": 84.6,
+   "method": "yoy-rank",
+   "yoyPct": 32.1,
+   "aIndex": 20,
+   "amount": 12.95,
+   "claims": 3361
+  },
+  {
+   "quarter": "2020Q2",
+   "index": 53.8,
+   "method": "yoy-rank",
+   "yoyPct": -4.1,
+   "aIndex": 3.3,
+   "amount": 9.9,
+   "claims": 3781
+  },
+  {
+   "quarter": "2020Q3",
+   "index": 76.9,
+   "method": "yoy-rank",
+   "yoyPct": 21.9,
+   "aIndex": 60,
+   "amount": 17.04,
+   "claims": 3495
+  },
+  {
+   "quarter": "2020Q4",
+   "index": 88.5,
+   "method": "yoy-rank",
+   "yoyPct": 35.3,
+   "aIndex": 76.7,
+   "amount": 19.41,
+   "claims": 3503
+  },
+  {
+   "quarter": "2021Q1",
+   "index": 92.3,
+   "method": "yoy-rank",
+   "yoyPct": 49.1,
+   "aIndex": 73.3,
+   "amount": 19.31,
+   "claims": 3723
+  },
+  {
+   "quarter": "2021Q2",
+   "index": 100,
+   "method": "yoy-rank",
+   "yoyPct": 111.6,
+   "aIndex": 83.3,
+   "amount": 20.95,
+   "claims": 3789
+  },
+  {
+   "quarter": "2021Q3",
+   "index": 96.2,
+   "method": "yoy-rank",
+   "yoyPct": 52.8,
+   "aIndex": 100,
+   "amount": 26.04,
+   "claims": 3702
+  },
+  {
+   "quarter": "2021Q4",
+   "index": 80.8,
+   "method": "yoy-rank",
+   "yoyPct": 22.8,
+   "aIndex": 96.7,
+   "amount": 23.84,
+   "claims": 3745
+  },
+  {
    "quarter": "2022Q1",
-   "index": 83.3,
-   "bIndex": 83.3,
-   "aIndex": null,
+   "index": 69.2,
+   "method": "yoy-rank",
+   "yoyPct": 4.3,
+   "aIndex": 80,
    "amount": 20.14,
    "claims": 7500
   },
   {
    "quarter": "2022Q2",
-   "index": 88.9,
-   "bIndex": 88.9,
-   "aIndex": null,
+   "index": 61.5,
+   "method": "yoy-rank",
+   "yoyPct": 0.9,
+   "aIndex": 86.7,
    "amount": 21.14,
    "claims": 8600
   },
   {
    "quarter": "2022Q3",
-   "index": 94.4,
-   "bIndex": 94.4,
-   "aIndex": null,
+   "index": 23.1,
+   "method": "yoy-rank",
+   "yoyPct": -16.4,
+   "aIndex": 90,
    "amount": 21.77,
    "claims": 8600
   },
   {
    "quarter": "2022Q4",
-   "index": 66.7,
-   "bIndex": 66.7,
-   "aIndex": null,
+   "index": 3.8,
+   "method": "yoy-rank",
+   "yoyPct": -28,
+   "aIndex": 63.3,
    "amount": 17.16,
    "claims": 7000
   },
   {
    "quarter": "2023Q1",
-   "index": 33.3,
-   "bIndex": 33.3,
-   "aIndex": null,
+   "index": 15.4,
+   "method": "yoy-rank",
+   "yoyPct": -21.9,
+   "aIndex": 40,
    "amount": 15.73,
    "claims": 6700
   },
   {
    "quarter": "2023Q2",
-   "index": 72.2,
-   "bIndex": 72.2,
-   "aIndex": null,
+   "index": 26.9,
+   "method": "yoy-rank",
+   "yoyPct": -15.5,
+   "aIndex": 66.7,
    "amount": 17.87,
    "claims": 7300
   },
   {
    "quarter": "2023Q3",
-   "index": 100,
-   "bIndex": 100,
-   "aIndex": null,
+   "index": 65.4,
+   "method": "yoy-rank",
+   "yoyPct": 1.7,
+   "aIndex": 93.3,
    "amount": 22.13,
    "claims": 8700
   },
   {
    "quarter": "2023Q4",
-   "index": 55.6,
-   "bIndex": 55.6,
-   "aIndex": null,
+   "index": 57.7,
+   "method": "yoy-rank",
+   "yoyPct": -1.6,
+   "aIndex": 53.3,
    "amount": 16.88,
    "claims": 7200
   },
   {
    "quarter": "2024Q1",
-   "index": 16.7,
-   "bIndex": 16.7,
-   "aIndex": null,
+   "index": 50,
+   "method": "yoy-rank",
+   "yoyPct": -4.2,
+   "aIndex": 30,
    "amount": 15.07,
    "claims": 6500
   },
   {
    "quarter": "2024Q2",
-   "index": 61.1,
-   "bIndex": 61.1,
-   "aIndex": null,
+   "index": 46.2,
+   "method": "yoy-rank",
+   "yoyPct": -4.8,
+   "aIndex": 56.7,
    "amount": 17.02,
    "claims": 7300
   },
   {
    "quarter": "2024Q3",
-   "index": 77.8,
-   "bIndex": 77.8,
-   "aIndex": 91.5,
+   "index": 19.2,
+   "method": "yoy-rank",
+   "yoyPct": -18,
+   "aIndex": 70,
    "amount": 18.15,
    "claims": 7600
   },
   {
    "quarter": "2024Q4",
-   "index": 27.8,
-   "bIndex": 27.8,
-   "aIndex": 93.9,
+   "index": 42.3,
+   "method": "yoy-rank",
+   "yoyPct": -6.9,
+   "aIndex": 36.7,
    "amount": 15.72,
    "claims": 6600
   },
   {
    "quarter": "2025Q1",
-   "index": 44.4,
-   "bIndex": 44.4,
-   "aIndex": 0,
-   "amount": 16.3,
-   "claims": null
+   "index": 73.1,
+   "method": "yoy-rank",
+   "yoyPct": 7.9,
+   "aIndex": 46.7,
+   "amount": 16.26,
+   "claims": 5025
   },
   {
    "quarter": "2025Q2",
-   "index": 38.9,
-   "bIndex": 38.9,
-   "aIndex": 27.3,
+   "index": 38.5,
+   "method": "yoy-rank",
+   "yoyPct": -7.5,
+   "aIndex": 43.3,
    "amount": 15.75,
-   "claims": null
+   "claims": 5030
   },
   {
    "quarter": "2025Q3",
-   "index": 50,
-   "bIndex": 50,
-   "aIndex": 39.6,
-   "amount": 16.6,
+   "index": 30.8,
+   "method": "yoy-rank",
+   "yoyPct": -8.5,
+   "aIndex": 50,
+   "amount": 16.61,
    "claims": 6900
   },
   {
    "quarter": "2025Q4",
    "index": 0,
-   "bIndex": 0,
-   "aIndex": 68.1,
-   "amount": 10.2,
-   "claims": null
+   "method": "yoy-rank",
+   "yoyPct": -34.9,
+   "aIndex": 6.7,
+   "amount": 10.24,
+   "claims": 5027
   },
   {
    "quarter": "2026Q1",
-   "index": 5.6,
-   "bIndex": 5.6,
-   "aIndex": 97.3,
+   "index": 7.7,
+   "method": "yoy-rank",
+   "yoyPct": -26.9,
+   "aIndex": 13.3,
    "amount": 11.88,
    "claims": null
   },
   {
    "quarter": "2026Q2",
-   "index": 11.1,
-   "bIndex": 11.1,
-   "aIndex": 57.7,
+   "index": 11.5,
+   "method": "yoy-rank",
+   "yoyPct": -23.6,
+   "aIndex": 16.7,
    "amount": 12.03,
    "claims": 5200
   },
   {
    "quarter": "2026Q3",
-   "index": 22.2,
-   "bIndex": 22.2,
-   "aIndex": 61.7,
+   "index": 34.6,
+   "method": "yoy-rank",
+   "yoyPct": -7.6,
+   "aIndex": 33.3,
    "amount": 15.34,
    "claims": 6300
   }
@@ -223,6 +352,8 @@
   "https://inews.hket.com/article/4229684（2026Q3 统计摘要报道）",
   "https://www.hkcna.hk/cn/content/s6aa27a0ee4b09800a91ef7b7.html（2025 各季回溯）",
   "https://inews.hket.com/article/4178311（2026Q2 统计摘要报道）",
-  "https://www.stheadline.com/realtime-finance/3640362（2026Q3 交叉印证）"
+  "https://www.stheadline.com/realtime-finance/3640362（2026Q3 交叉印证）",
+  "MPFA 季刊 PDF 批量提取（2019Q1–2025Q4）",
+  "2026 各季沿用 HKET 统计表"
  ]
 }
