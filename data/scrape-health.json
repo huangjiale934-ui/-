@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796143266322,
+ "updatedAt": 1796176085427,
  "day": "2026-12-02",
  "summary": {
   "total": 24,
@@ -22,7 +22,7 @@
    "detail": "",
    "count": 16,
    "asOf": "2026-11-26",
-   "rawBytes": 1504
+   "rawBytes": 17624
   },
   {
    "key": "HSBC",
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-11-27",
-   "rawBytes": 45386
+   "asOf": "2026-11-30",
+   "rawBytes": 45396
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-11-27",
-   "rawBytes": 36549
+   "asOf": "2026-11-30",
+   "rawBytes": 36555
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-11-27",
-   "rawBytes": 37645
+   "asOf": "2026-11-30",
+   "rawBytes": 37649
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-11-27",
-   "rawBytes": 18933
+   "asOf": "2026-11-30",
+   "rawBytes": 18931
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-11-27",
-   "rawBytes": 13630
+   "asOf": "2026-11-30",
+   "rawBytes": 13631
   },
   {
    "key": "BCT-Industry",
@@ -177,7 +177,7 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-11-27",
+   "asOf": "2026-11-30",
    "rawBytes": 20129
   },
   {
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-11-27",
-   "rawBytes": 462351
+   "asOf": "2026-11-30",
+   "rawBytes": 474372
   },
   {
    "key": "YF",
