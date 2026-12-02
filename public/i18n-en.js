@@ -403,6 +403,7 @@
 '与 2019 年以来均值': 'vs. the 2019-onwards average',
 '相差': 'differs by',
 '移民指数': 'Migration index',
+'提取金额同比': 'Amount YoY',
 '9月': 'Sep',
 '6月': 'Jun',
 '3月': 'Mar',

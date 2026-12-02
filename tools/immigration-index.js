@@ -207,7 +207,7 @@ function levelOf(v) {
     const win = mpfPx.slice(Math.max(0, last - 51), last + 1).map((p) => p[1]);
     const ma = win.reduce((a, b) => a + b, 0) / win.length;
     const hi = Math.max.apply(null, win);
-    return { maDev: (cur / ma - 1) * 100, dd: (cur / hi - 1) * 100 };
+    return { maDev: (cur / ma - 1) * 100, dd: (cur / hi - 1) * 100, close: cur };
   }
   const mktArr = qs.map((q) => {
     const y = +q.quarter.slice(0, 4), n = +q.quarter.slice(-1);
@@ -243,6 +243,7 @@ function levelOf(v) {
     },
     immCore: immCore[i],
     mkt: mktArr[i] ? { maDev: Math.round(mktArr[i].maDev * 100) / 100, dd: Math.round(mktArr[i].dd * 100) / 100 } : null,
+    mktClose: mktArr[i] ? Math.round(mktArr[i].close * 100) / 100 : null,
     yoyPct: yoyArr[i] == null ? null : Math.round(yoyArr[i] * 10) / 10,
     amount: q.amount,
     adjAmount: Math.round(adjAmounts[i] * 100) / 100,

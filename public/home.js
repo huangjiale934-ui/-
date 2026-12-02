@@ -1244,6 +1244,21 @@
     });
 
     const pts = data.map(function (h) { return [fx(X(qEnd(h.quarter))), fx(Y(h.index))]; });
+
+    /* 市场指数（季末点位）在本窗口内归一化到 0-100，只用于看形态是否同步 */
+    const mk = data.map(function (h) { return h.mktClose == null ? null : h.mktClose; });
+    const mkv = mk.filter(function (v) { return v != null; });
+    if (mkv.length > 2) {
+      const lo2 = Math.min.apply(null, mkv), hi2 = Math.max.apply(null, mkv);
+      const mpts = [];
+      data.forEach(function (h, i) {
+        if (mk[i] == null) return;
+        const nv = hi2 === lo2 ? 50 : ((mk[i] - lo2) / (hi2 - lo2)) * 100;
+        mpts.push([fx(X(qEnd(h.quarter))), fx(Y(nv))]);
+      });
+      if (mpts.length > 2) s += '<path class="imm-mkt" d="' + smooth(mpts) + '"/>';
+    }
+
     const line = smooth(pts);
     const base = fx(Y(0));
     s += '<path class="imm-area" d="' + line + ' L ' + pts[pts.length - 1][0] + ' ' + base
@@ -1266,11 +1281,23 @@
           + esc(tt((q4 * 3) + '月')) + '</text>';
       });
     }
+    /* 年份标签：首年若只剩不到 44 个单位（≈ 一个标签宽），直接跳过，
+       避免「2022」被推到 2023 的位置、再把 2023 挤掉，出现「2022 2024」这种跳号。 */
+    let lastX = -1e9;
     for (let y = y0; y <= y1; y++) {
-      let ts = Date.UTC(y, 0, 1);
-      if (ts >= t1) continue;
-      if (ts <= t0) ts = t0 + (t1 - t0) * 0.012;
-      s += '<text class="imm-year" x="' + fx(Xt(ts)) + '" y="' + (H - 5) + '" text-anchor="middle">' + y + '</text>';
+      const jan = Date.UTC(y, 0, 1);
+      if (jan >= t1) continue;
+      let px;
+      if (jan <= t0) {
+        const nextJan = Xt(Date.UTC(y + 1, 0, 1));
+        if (nextJan - (padL + 6) < 44) continue;
+        px = padL + 6;
+      } else {
+        px = Xt(jan);
+      }
+      if (px - lastX < 30) continue;
+      lastX = px;
+      s += '<text class="imm-year" x="' + fx(px) + '" y="' + (H - 5) + '" text-anchor="middle">' + y + '</text>';
     }
 
     /* 季末实测点 + 末端高亮 */
@@ -1296,7 +1323,7 @@
       + (c.adjAmount == null ? '' : '（' + tt('季调后') + ' ' + c.adjAmount.toFixed(2) + ' ' + tt('亿') + '）'));
     if (c.index != null) parts.push(tt('冷热指数') + ' ' + c.index.toFixed(1) + '「' + lv + '」');
     const yoy = c.yoyAmountPct, aq = c.adjQoQPct;
-    if (yoy != null) parts.push(tt('同比') + (yoy >= 0 ? ' +' : ' ') + yoy.toFixed(1) + '%');
+    if (yoy != null) parts.push(tt('提取金额同比') + (yoy >= 0 ? ' +' : ' ') + yoy.toFixed(1) + '%');
     if (aq != null) parts.push(tt('季调后环比') + (aq >= 0 ? ' +' : ' ') + aq.toFixed(1) + '%');
     return parts.join('，') + '。';
   }
@@ -1345,7 +1372,8 @@
       + '<div class="imm-top">'
       + '<div class="imm-gauge-col">' + gaugeSVG(c.index, c.level) + cmpRows(c, hist) + '</div>'
       + '<div class="imm-chart-col">'
-      + '<div class="imm-chart-head"><span class="imm-legend"><i class="lg-imm"></i>' + tt('移民指数') + ' · ' + tt('按季') + '</span>'
+      + '<div class="imm-chart-head"><span class="imm-legend"><i class="lg-imm"></i>' + tt('移民指数') + ' · ' + tt('按季')
+      + '<i class="lg-mkt"></i>' + tt('强积金市场指数') + tt('（归一化）') + '</span>'
       + '<span class="imm-tabs">' + tabs + '</span></div>'
       + histSVG(hist)
       + '</div>'

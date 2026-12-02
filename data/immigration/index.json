@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796197132951,
+ "updatedAt": 1796198808415,
  "generatedBy": "tools/immigration-index.js",
  "caliber": {
   "v": 2,
@@ -76,11 +76,11 @@
   },
   "reference": {
    "kind": "airportOutbound",
-   "index": 65.2,
+   "index": 64.4,
    "weight": 0,
-   "date": "2026-12-01",
-   "yoyPct": 4.6,
-   "ma28": 32110
+   "date": "2026-11-30",
+   "yoyPct": 4.3,
+   "ma28": 32010
   },
   "amount": 15.34,
   "claims": 6300,
@@ -117,6 +117,7 @@
     "maDev": 2.23,
     "dd": -2.26
    },
+   "mktClose": 1190.8,
    "yoyPct": null,
    "amount": 9.8,
    "adjAmount": 10.75,
@@ -141,6 +142,7 @@
     "maDev": 3.52,
     "dd": -0.94
    },
+   "mktClose": 1202.27,
    "yoyPct": null,
    "amount": 10.32,
    "adjAmount": 10.97,
@@ -165,6 +167,7 @@
     "maDev": 1.86,
     "dd": -2.39
    },
+   "mktClose": 1184.67,
    "yoyPct": null,
    "amount": 13.98,
    "adjAmount": 12.29,
@@ -189,6 +192,7 @@
     "maDev": 5.58,
     "dd": -0.17
    },
+   "mktClose": 1259.26,
    "yoyPct": null,
    "amount": 14.35,
    "adjAmount": 14.18,
@@ -213,6 +217,7 @@
     "maDev": -9.62,
     "dd": -15.27
    },
+   "mktClose": 1087.91,
    "yoyPct": 32.1,
    "amount": 12.95,
    "adjAmount": 14.2,
@@ -237,6 +242,7 @@
     "maDev": 2.01,
     "dd": -4.68
    },
+   "mktClose": 1223.91,
    "yoyPct": -4.1,
    "amount": 9.9,
    "adjAmount": 10.52,
@@ -261,6 +267,7 @@
     "maDev": 4.15,
     "dd": -3.92
    },
+   "mktClose": 1276.17,
    "yoyPct": 21.9,
    "amount": 17.04,
    "adjAmount": 14.99,
@@ -285,6 +292,7 @@
     "maDev": 13.32,
     "dd": 0
    },
+   "mktClose": 1429.36,
    "yoyPct": 35.3,
    "amount": 19.41,
    "adjAmount": 19.19,
@@ -309,6 +317,7 @@
     "maDev": 9.98,
     "dd": -3.45
    },
+   "mktClose": 1463.05,
    "yoyPct": 49.1,
    "amount": 19.31,
    "adjAmount": 21.18,
@@ -333,6 +342,7 @@
     "maDev": 8.29,
     "dd": 0
    },
+   "mktClose": 1525.71,
    "yoyPct": 111.6,
    "amount": 20.95,
    "adjAmount": 22.27,
@@ -357,6 +367,7 @@
     "maDev": 1.21,
     "dd": -3.08
    },
+   "mktClose": 1478.79,
    "yoyPct": 52.8,
    "amount": 26.04,
    "adjAmount": 22.9,
@@ -381,6 +392,7 @@
     "maDev": -0.51,
     "dd": -2.74
    },
+   "mktClose": 1483.87,
    "yoyPct": 22.8,
    "amount": 23.84,
    "adjAmount": 23.56,
@@ -405,6 +417,7 @@
     "maDev": 0.18,
     "dd": -4.38
    },
+   "mktClose": 1397.21,
    "yoyPct": 4.3,
    "amount": 20.14,
    "adjAmount": 22.09,
@@ -429,6 +442,7 @@
     "maDev": -0.76,
     "dd": -3.83
    },
+   "mktClose": 1285.51,
    "yoyPct": 0.9,
    "amount": 21.14,
    "adjAmount": 22.47,
@@ -453,6 +467,7 @@
     "maDev": -7.16,
     "dd": -11.19
    },
+   "mktClose": 1167.72,
    "yoyPct": -16.4,
    "amount": 21.77,
    "adjAmount": 19.15,
@@ -477,6 +492,7 @@
     "maDev": 0.47,
     "dd": -1.79
    },
+   "mktClose": 1258.5,
    "yoyPct": -28,
    "amount": 17.16,
    "adjAmount": 16.96,
@@ -501,6 +517,7 @@
     "maDev": 1.61,
     "dd": -1.31
    },
+   "mktClose": 1319.68,
    "yoyPct": -21.9,
    "amount": 15.73,
    "adjAmount": 17.25,
@@ -525,6 +542,7 @@
     "maDev": 0.82,
     "dd": -1.56
    },
+   "mktClose": 1321.46,
    "yoyPct": -15.5,
    "amount": 17.87,
    "adjAmount": 18.99,
@@ -549,6 +567,7 @@
     "maDev": -1.79,
     "dd": -3.87
    },
+   "mktClose": 1281.1,
    "yoyPct": 1.7,
    "amount": 22.13,
    "adjAmount": 19.46,
@@ -573,6 +592,7 @@
     "maDev": 2.34,
     "dd": -0.12
    },
+   "mktClose": 1340.83,
    "yoyPct": -1.6,
    "amount": 16.88,
    "adjAmount": 16.68,
@@ -597,6 +617,7 @@
     "maDev": 1.34,
     "dd": -0.33
    },
+   "mktClose": 1383.17,
    "yoyPct": -4.2,
    "amount": 15.07,
    "adjAmount": 16.53,
@@ -621,6 +642,7 @@
     "maDev": -0.16,
     "dd": -1.32
    },
+   "mktClose": 1423.19,
    "yoyPct": -4.8,
    "amount": 17.02,
    "adjAmount": 18.09,
@@ -645,6 +667,7 @@
     "maDev": 5.28,
     "dd": 0
    },
+   "mktClose": 1527.43,
    "yoyPct": -18,
    "amount": 18.15,
    "adjAmount": 15.96,
@@ -669,6 +692,7 @@
     "maDev": -0.84,
     "dd": -2.56
    },
+   "mktClose": 1479.15,
    "yoyPct": -6.9,
    "amount": 15.72,
    "adjAmount": 15.54,
@@ -693,6 +717,7 @@
     "maDev": -1.65,
     "dd": -2.82
    },
+   "mktClose": 1515.88,
    "yoyPct": 7.9,
    "amount": 16.26,
    "adjAmount": 17.83,
@@ -717,6 +742,7 @@
     "maDev": 2.38,
     "dd": -0.04
    },
+   "mktClose": 1620.43,
    "yoyPct": -7.5,
    "amount": 15.75,
    "adjAmount": 16.74,
@@ -741,6 +767,7 @@
     "maDev": 3.01,
     "dd": 0
    },
+   "mktClose": 1726.42,
    "yoyPct": -8.5,
    "amount": 16.61,
    "adjAmount": 14.61,
@@ -765,6 +792,7 @@
     "maDev": 0.79,
     "dd": -0.34
    },
+   "mktClose": 1748.03,
    "yoyPct": -34.9,
    "amount": 10.24,
    "adjAmount": 10.12,
@@ -789,6 +817,7 @@
     "maDev": -3.82,
     "dd": -6.42
    },
+   "mktClose": 1715.55,
    "yoyPct": -26.9,
    "amount": 11.88,
    "adjAmount": 13.03,
@@ -813,6 +842,7 @@
     "maDev": 0.21,
     "dd": -2.04
    },
+   "mktClose": 1861.84,
    "yoyPct": -23.6,
    "amount": 12.03,
    "adjAmount": 12.79,
@@ -837,6 +867,7 @@
     "maDev": -0.73,
     "dd": -1.94
    },
+   "mktClose": 1874.04,
    "yoyPct": -7.6,
    "amount": 15.34,
    "adjAmount": 13.49,
