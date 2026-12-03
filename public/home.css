@@ -1327,7 +1327,7 @@ body { overflow-x: visible; }
 .inb-svg { width: 100%; height: auto; display: block; }
 .inb-grid { stroke: #eef4fa; stroke-width: 1; }
 .inb-yt { font-size: 8.8px; fill: #9db0c2; }
-.inb-vt { font-size: 8.4px; fill: #5c7186; font-variant-numeric: tabular-nums; stroke: var(--bg, #fff); stroke-width: 3; paint-order: stroke fill; }
+.inb-vt { font-size: 8px; fill: #5c7186; font-variant-numeric: tabular-nums; }
 .inb-idx-line { fill: none; stroke: #5b9bd5; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .inb-idx-dot { fill: #fff; stroke: #5b9bd5; stroke-width: 1.5; }
 .inb-yt2 { font-size: 8.5px; fill: #7ba7cc; }
@@ -1335,5 +1335,5 @@ body { overflow-x: visible; }
 .inb-desc { margin-top: 10px; font-size: 12px; color: var(--text-3); line-height: 1.6; }
 @media (max-width: 720px) { .inb-left { flex: 1 1 100%; } }
 
-.inb-vt-in { font-size: 8.4px; fill: #1f3d57; font-weight: 600; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6; }
-.inb-idx-vt { font-size: 8.2px; fill: #3d7cad; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--bg, #fff); stroke-width: 2.4; }
+.inb-vt-in { font-size: 8px; fill: #14324b; font-weight: 600; font-variant-numeric: tabular-nums; }
+.inb-idx-vt { font-size: 8px; fill: #2f6c9e; font-variant-numeric: tabular-nums; }
