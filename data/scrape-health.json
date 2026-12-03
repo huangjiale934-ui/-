@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796273550410,
+ "updatedAt": 1796274292775,
  "day": "2026-12-03",
  "summary": {
   "total": 24,
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-12-01",
-   "rawBytes": 462330
+   "rawBytes": 462435
   },
   {
    "key": "YF",
