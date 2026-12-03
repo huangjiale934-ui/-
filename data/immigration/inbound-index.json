@@ -29,7 +29,7 @@
   }
  ],
  "method": {
-  "formula": "R = exp(Σ w·ln(V_c/B_c))；heat = 100/(1+(1/R)^K)",
+  "formula": "heat = 0.5 × 水平分 + 0.5 × 同比动量分；水平分 = 100/(1+(1/R)^2.2)，R = exp(Σ w·ln(V_c/B_c))",
   "k": 2.2,
   "channels": [
    {
@@ -68,11 +68,11 @@
     "baseValue": 41895
    }
   ],
-  "note": "各渠道相对自身基准的倍数后几何加权，2019 基准 = 50 分；高才通以 2023 为自身基准，避免新计划首年放量造成断裂"
+  "note": "水平为各渠道相对 2019 的倍数（高才通以 2023 为自身基准）；同比与上年持平记 50 分；水平 50% + 动量 50%"
  },
  "current": {
   "year": 2025,
-  "heat": 82.1,
+  "heat": 62,
   "ratio": 1.996,
   "talent": 92953,
   "dependant": 96411,
@@ -120,7 +120,7 @@
    "dependant": 26266,
    "totalInbound": 46232,
    "ratio": 0.678,
-   "heat": 29.8
+   "heat": 39.9
   },
   {
    "year": 2017,
@@ -133,7 +133,7 @@
    "dependant": 28805,
    "totalInbound": 50928,
    "ratio": 0.785,
-   "heat": 37
+   "heat": 47.3
   },
   {
    "year": 2018,
@@ -146,7 +146,7 @@
    "dependant": 26083,
    "totalInbound": 50556,
    "ratio": 0.899,
-   "heat": 44.2
+   "heat": 50.8
   },
   {
    "year": 2019,
@@ -159,7 +159,7 @@
    "dependant": 24908,
    "totalInbound": 50634,
    "ratio": 1,
-   "heat": 50
+   "heat": 51.9
   },
   {
    "year": 2020,
@@ -172,7 +172,7 @@
    "dependant": 17383,
    "totalInbound": 33241,
    "ratio": 0.716,
-   "heat": 32.4
+   "heat": 25.7
   },
   {
    "year": 2021,
@@ -185,7 +185,7 @@
    "dependant": 21219,
    "totalInbound": 39547,
    "ratio": 0.84,
-   "heat": 40.5
+   "heat": 50.6
   },
   {
    "year": 2022,
@@ -198,7 +198,7 @@
    "dependant": 28255,
    "totalInbound": 54134,
    "ratio": 1.113,
-   "heat": 55.9
+   "heat": 64.8
   },
   {
    "year": 2023,
@@ -211,7 +211,7 @@
    "dependant": 114937,
    "totalInbound": 223489,
    "ratio": 2.016,
-   "heat": 82.4
+   "heat": 90.5
   },
   {
    "year": 2024,
@@ -224,7 +224,7 @@
    "dependant": 108410,
    "totalInbound": 212134,
    "ratio": 2.104,
-   "heat": 83.7
+   "heat": 65.1
   },
   {
    "year": 2025,
@@ -237,7 +237,7 @@
    "dependant": 96411,
    "totalInbound": 189364,
    "ratio": 1.996,
-   "heat": 82.1
+   "heat": 62
   }
  ]
 }

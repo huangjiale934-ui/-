@@ -70,15 +70,31 @@ rows.forEach((r) => {
 
 /* 标定：R=1（2019 基准年）= 50 分；K 由「R=2.2 → 85 分」定标 */
 const K = Math.log(100 / 85 - 1) / Math.log(1 / 2.2);
-rows.forEach((r) => {
-  if (r.ratio == null) { r.heat = null; return; }
-  const s = 1 / (1 + Math.pow(1 / r.ratio, K));
-  r.heat = Math.round(Math.min(99.9, Math.max(0.1, s * 100)) * 10) / 10;
-});
-
+/* 先算人才合计：动量分依赖它，顺序不能放在后面（2026-12-03 踩过：talent 未赋值导致动量全部退化为 50） */
 rows.forEach((r) => {
   r.talent = (r.asmtp || 0) + (r.qmas || 0) + (r.iang || 0) + (r.ttps || 0);
   r.totalInbound = r.talent + (r.dependant || 0);
+});
+
+/* 水平 → 分数 */
+rows.forEach((r) => {
+  if (r.ratio == null) { r.levelScore = null; return; }
+  const s = 1 / (1 + Math.pow(1 / r.ratio, K));
+  r.levelScore = Math.min(99.9, Math.max(0.1, s * 100));
+});
+
+/* 同比动量 → 分数：以「与上年持平」（1.0 倍）为 50 分。
+   2026-12-03 用户要求：以 2019 为基期会让长期水平虚高，把同比变动也纳入，
+   同比下降就把热度往下拉。权重 8:2（水平为主、动量为修正）。 */
+const K_MOM = 3.0;
+rows.forEach((r, i) => {
+  const prev = rows[i - 1];
+  r.yoyRatio = (prev && prev.talent > 0) ? r.talent / prev.talent : null;
+  r.momScore = r.yoyRatio == null ? null
+    : Math.min(99.9, Math.max(0.1, 100 / (1 + Math.pow(1 / r.yoyRatio, K_MOM))));
+  if (r.levelScore == null) { r.heat = null; return; }
+  const m = r.momScore == null ? 50 : r.momScore;
+  r.heat = Math.round((r.levelScore * 0.5 + m * 0.5) * 10) / 10;
 });
 
 const cur = rows[rows.length - 1];
@@ -99,12 +115,12 @@ const doc = {
   note: raw.note,
   sources: raw.sources,
   method: {
-    formula: 'R = exp(Σ w·ln(V_c/B_c))；heat = 100/(1+(1/R)^K)',
+    formula: 'heat = 0.5 × 水平分 + 0.5 × 同比动量分；水平分 = 100/(1+(1/R)^2.2)，R = exp(Σ w·ln(V_c/B_c))',
     k: Math.round(K * 1000) / 1000,
     channels: CHANNELS.map((c) => ({
       key: c.key, label: c.label, weight: c.weight, base: c.base, baseValue: Math.round(c.baseValue || 0),
     })),
-    note: '各渠道相对自身基准的倍数后几何加权，2019 基准 = 50 分；高才通以 2023 为自身基准，避免新计划首年放量造成断裂',
+    note: '水平为各渠道相对 2019 的倍数（高才通以 2023 为自身基准）；同比与上年持平记 50 分；水平 50% + 动量 50%',
   },
   current: {
     year: cur.year,
