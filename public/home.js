@@ -1232,8 +1232,6 @@
       + '<div class="inb-rows">'
       + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批合计') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('受养人合计') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
-      + '<div class="inb-row"><span>' + tt('规模分') + '</span><b>' + c.levelScore.toFixed(1) + '</b></div>'
-      + '<div class="inb-row"><span>' + tt('同比动量分') + '</span><b>' + (c.momentumAvailable ? c.momScore.toFixed(1) : '—') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('同比') + '</span><b class="' + (c.yoyPct >= 0 ? 'up' : 'down') + '">'
       + (c.yoyPct >= 0 ? '+' : '') + c.yoyPct.toFixed(1) + '%</b></div>'
       + '</div></div>'

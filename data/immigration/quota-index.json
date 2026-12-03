@@ -21,28 +21,28 @@
      "status": "少量名额"
     },
     {
+     "office": "屯门办事处",
+     "earliest": "2026-12-04",
+     "days": 1,
+     "status": "少量名额"
+    },
+    {
      "office": "元朗办事处",
-     "earliest": "2026-12-07",
-     "days": 4,
+     "earliest": "2026-12-04",
+     "days": 1,
      "status": "少量名额"
     },
     {
      "office": "港岛办事处",
-     "earliest": "2026-12-10",
-     "days": 7,
-     "status": "少量名额"
+     "earliest": "2026-12-22",
+     "days": 19,
+     "status": "尚有名额"
     },
     {
      "office": "火炭办事处",
      "earliest": "2027-01-04",
      "days": 32,
      "status": "尚有名额"
-    },
-    {
-     "office": "屯门办事处",
-     "earliest": "2027-01-04",
-     "days": 32,
-     "status": "少量名额"
     }
    ]
   }
