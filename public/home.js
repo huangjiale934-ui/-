@@ -1185,13 +1185,12 @@
     return out;
   }
 
-  /* 柱状图 + 指数曲线：左轴是获批宗数，右轴是 0-100 指数。
-     曲线只画在有分数的年份（2016 起全部有），用暖色区分，圆点带白描边避免与柱子糊在一起。 */
+  /* 柱状图 + 指数曲线：左轴获批宗数（0/8/16 万），右轴指数 0-100。
+     柱子数值放进柱体顶部（白字），把柱顶之上让给指数曲线，两者不再抢位置。 */
   function barsSVG(years) {
-    const W = 640, H = 246, padL = 40, padR = 44, padT = 26, padB = 30;
+    const W = 640, H = 246, padL = 38, padR = 40, padT = 22, padB = 28;
     const iw = W - padL - padR, ih = H - padT - padB;
-    const max = Math.max.apply(null, years.map(function (y) { return y.talent; })) || 1;
-    const top = Math.ceil(max / 50000) * 50000;
+    const top = 160000;                       /* 固定 16 万，保证 0/8/16 万三条刻度 */
     const Y = function (v) { return padT + ih * (1 - v / top); };
     const Yh = function (v) { return padT + ih * (1 - v / 100); };
     const bw = (iw / years.length) * 0.56;
@@ -1199,10 +1198,10 @@
 
     const labels = [];
     let s2 = '<svg class="inb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('移民基本面冷热指数')) + '">';
-    [0, 0.5, 1].forEach(function (p) {
-      const v = top * p;
+
+    [0, 80000, 160000].forEach(function (v) {
       s2 += '<line class="inb-grid" x1="' + padL + '" y1="' + fx(Y(v)) + '" x2="' + (W - padR) + '" y2="' + fx(Y(v)) + '"/>';
-      s2 += '<text class="inb-yt" x="' + (padL - 5) + '" y="' + fx(Y(v) + 3.5) + '" text-anchor="end">' + (v / 10000) + '万</text>';
+      s2 += '<text class="inb-yt" x="' + (padL - 5) + '" y="' + fx(Y(v) + 3.2) + '" text-anchor="end">' + (v / 10000) + '万</text>';
     });
 
     years.forEach(function (y, i) {
@@ -1217,11 +1216,14 @@
           + '<title>' + esc(y.year + ' ' + tt(se[1]) + ' ' + fmt(v) + ' ' + tt('宗')) + '</title></rect>';
         acc += v;
       });
-      labels.push('<text class="inb-vt" x="' + fx(cx) + '" y="' + fx(Y(y.talent) - 5) + '" text-anchor="middle">' + wan(y.talent) + '</text>');
-      s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 9) + '" text-anchor="middle">' + y.year + '</text>';
+      const barTop = Y(y.talent);
+      const tall = Y(0) - barTop > 20;
+      labels.push('<text class="' + (tall ? 'inb-vt-in' : 'inb-vt') + '" x="' + fx(cx) + '" y="'
+        + fx(tall ? barTop + 11 : barTop - 4) + '" text-anchor="middle">' + wan(y.talent) + '</text>');
+      s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 8) + '" text-anchor="middle">' + y.year + '</text>';
     });
 
-    /* 指数曲线（右轴） */
+    /* 指数曲线（右轴，浅蓝） */
     const pts = [];
     years.forEach(function (y, i) {
       if (y.heat == null) return;
@@ -1233,11 +1235,12 @@
       }).join(' ') + '"/>';
     }
     pts.forEach(function (p) {
-      s2 += '<circle class="inb-idx-dot" cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="2.6">'
+      s2 += '<circle class="inb-idx-dot" cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="2.4">'
         + '<title>' + esc(p[2].year + ' ' + tt('指数') + ' ' + p[2].heat.toFixed(1)) + '</title></circle>';
+      s2 += '<text class="inb-idx-vt" x="' + fx(p[0]) + '" y="' + fx(p[1] - 6) + '" text-anchor="middle">' + p[2].heat.toFixed(1) + '</text>';
     });
     [0, 50, 100].forEach(function (v) {
-      s2 += '<text class="inb-yt2" x="' + (W - padR + 6) + '" y="' + fx(Yh(v) + 3.5) + '" text-anchor="start">' + v + '</text>';
+      s2 += '<text class="inb-yt2" x="' + (W - padR + 5) + '" y="' + fx(Yh(v) + 3.2) + '" text-anchor="start">' + v + '</text>';
     });
     s2 += labels.join('');
     s2 += '</svg>';

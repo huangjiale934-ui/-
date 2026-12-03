@@ -1,10 +1,10 @@
 {
- "at": "2026-12-03T07:58:29.816Z",
- "latest": "2026-12-01",
+ "at": "2026-12-03T08:07:40.907Z",
+ "latest": "2026-12-02",
  "marketLatest": "2026-12-02",
- "fundLag": 1,
+ "fundLag": 0,
  "marketAge": 1,
- "globalAge": 2,
+ "globalAge": 1,
  "maxLag": 4,
  "hardLag": 10,
  "warnCount": 0,
@@ -13,8 +13,8 @@
   {
    "trustee": "HSBC",
    "count": 77,
-   "latest": "2026-12-01",
-   "lagDays": 1,
+   "latest": "2026-12-02",
+   "lagDays": 0,
    "exempt": null
   },
   {
