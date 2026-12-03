@@ -1,6 +1,6 @@
 {
- "updatedAt": 1796287127249,
- "day": "2026-12-03",
+ "updatedAt": 1796320801426,
+ "day": "2026-12-04",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -33,7 +33,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -45,7 +45,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-12-01",
-   "rawBytes": 462179
+   "rawBytes": 462321
   },
   {
    "key": "YF",
@@ -249,7 +249,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 23,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -434,6 +434,19 @@
   },
   {
    "day": "2026-12-03",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-04",
    "summary": {
     "total": 24,
     "ok": 24,

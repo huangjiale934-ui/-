@@ -1,51 +1,42 @@
 {
- "checkedAt": "2026-12-03T08:51:17.448Z",
- "checkedAtHKT": "2026-12-03 16:51:17",
+ "checkedAt": "2026-12-03T18:15:01.498Z",
+ "checkedAtHKT": "2026-12-04 02:15:01",
  "ok": true,
  "problems": [],
  "detail": {
   "A": {
    "navLatest": "2026-12-02",
    "count": 451,
-   "updatedAt": 1796286301675,
+   "updatedAt": 1796307249864,
    "build": "2026-12-03-an",
    "status": {
     "phase": "done",
     "step": "全部完成",
-    "finishedAt": "11:21",
     "day": "2026-12-03",
+    "finishedAt": "2026-12-",
     "host": "workbuddy"
    }
   },
   "B": {
    "navLatest": "2026-12-02",
    "count": 451,
-   "updatedAt": 1796286301675,
+   "updatedAt": 1796287877533,
    "build": "2026-12-03-an",
    "status": {
     "phase": "done",
-    "step": "全部完成",
-    "finishedAt": "11:21",
+    "step": "全量更新完成",
+    "finishedAt": "16:51",
     "day": "2026-12-03",
-    "host": "workbuddy"
+    "host": "github"
    }
   },
   "referenceLatest": "2026-12-01",
-  "today": "2026-12-03",
-  "WorkBuddy 站_planLag": 12,
-  "GitHub 站_planLag": 12,
+  "today": "2026-12-04",
+  "WorkBuddy 站_planLag": 24,
   "issues": [
    {
     "level": "warn",
-    "text": "季度链路未完成：p21 目及基金：未匹配清单"
-   },
-   {
-    "level": "warn",
-    "text": "季度便覽改用积金局回退源：中銀保誠便覽下載（MPFA 回退源）"
-   },
-   {
-    "level": "warn",
-    "text": "持仓配置合计 >101%：1 条需回源（1543:102.43）"
+    "text": "季度链路未完成：p24 目及基金：未匹配清单"
    },
    {
     "level": "warn",
@@ -53,7 +44,7 @@
    },
    {
     "level": "warn",
-    "text": "前十大不足 10 条：216:8 460:7 1543:9"
+    "text": "前十大不足 10 条：208:9 209:7 210:9 216:8 460:7 1543:9"
    },
    {
     "level": "warn",
