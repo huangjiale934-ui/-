@@ -1515,9 +1515,9 @@
       + '</div></div>'
       + '<div class="inb-right"><div class="inb-legend">' + legend + '</div>' + barsSVG(D.years) + '</div>'
       + '</div>'
-      + '<div class="inb-desc">' + esc(tt('0 = ') + D.heatAnchor.lowYear + ' ' + tt('年最低') + '（' + wan(D.heatAnchor.low) + ' ' + tt('宗') + '），'
-        + '100 = ' + D.heatAnchor.highYear + ' ' + tt('年最高') + '（' + wan(D.heatAnchor.high) + ' ' + tt('宗') + '）。'
-        + tt('这批人是强积金新增账户的主要来源，可作为潜在客户规模的先行参考。')) + '</div>';
+      + '<div class="inb-desc">' + esc(tt('10 分 = ') + D.heatAnchor.lowYear + ' ' + tt('年最低') + '（' + wan(D.heatAnchor.low) + ' ' + tt('宗') + '），'
+        + '90 = ' + D.heatAnchor.highYear + ' ' + tt('年最高') + '（' + wan(D.heatAnchor.high) + ' ' + tt('宗') + '），'
+        + tt('对数刻度，超出只逼近 0 或 100。') + tt('这批人是强积金新增账户的主要来源。')) + '</div>';
   }
 
   fetch('/api/inbound').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {

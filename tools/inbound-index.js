@@ -48,9 +48,20 @@ const ANCHOR_LOW_YEAR = (rows.find((r) => r.talent === ANCHOR_LOW) || {}).year;
 const ANCHOR_HIGH = Math.max.apply(null, rows.map((r) => r.talent));
 const ANCHOR_HIGH_YEAR = (rows.find((r) => r.talent === ANCHOR_HIGH) || {}).year;
 
+/* 0-100 热度（2026-12-03 改）：
+   原来用线性 min-max，2023=100 是硬上限 —— 一旦某年超过 2023 就会算出 >100。
+   改为「对数刻度 + 固定锚点 + 饱和截断」：
+     低锚 2020 年 = 10 分，高锚 2023 年 = 90 分，中间按 ln(获批宗数) 线性插值，
+     两端用 0/100 截断。对数刻度能拉开早年差距，固定锚点保证跨年可比，
+     截断保证任何未来值都落在 0–100 内（超过 2023 只会逼近 100，不会突破）。 */
+const LN_LOW = Math.log(ANCHOR_LOW);
+const LN_HIGH = Math.log(ANCHOR_HIGH);
+const HEAT_LOW = 10, HEAT_HIGH = 90;
+
 rows.forEach((r) => {
   r.index = Math.round((r.talent / baseAvg) * 1000) / 10;   /* 基期倍数，保留供参考 */
-  r.heat = Math.round(((r.talent - ANCHOR_LOW) / (ANCHOR_HIGH - ANCHOR_LOW)) * 1000) / 10;
+  const raw = HEAT_LOW + (HEAT_HIGH - HEAT_LOW) * ((Math.log(r.talent) - LN_LOW) / (LN_HIGH - LN_LOW));
+  r.heat = Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
 });
 
 const cur = rows[rows.length - 1];
@@ -73,9 +84,10 @@ const doc = {
   sources: raw.sources,
   base: { years: BASE_YEARS, talent: Math.round(baseAvg), method: 'index = 当年人才获批合计 / 2016–2019 均值 × 100' },
   heatAnchor: {
-    low: ANCHOR_LOW, lowYear: ANCHOR_LOW_YEAR,
-    high: ANCHOR_HIGH, highYear: ANCHOR_HIGH_YEAR,
-    method: 'heat = (当年人才获批 − 最低年) / (最高年 − 最低年) × 100',
+    low: ANCHOR_LOW, lowYear: ANCHOR_LOW_YEAR, lowScore: HEAT_LOW,
+    high: ANCHOR_HIGH, highYear: ANCHOR_HIGH_YEAR, highScore: HEAT_HIGH,
+    method: 'heat = 10 + 80 × (ln 当年获批 − ln 低锚) / (ln 高锚 − ln 低锚)，并截断到 0–100',
+    note: '对数刻度；固定锚点保证跨年可比；饱和截断保证未来超过高锚也不会超过 100',
   },
   current: {
     year: cur.year,

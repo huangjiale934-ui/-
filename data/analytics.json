@@ -3474,7 +3474,7 @@
  "2026-12-02": {
   "pv": {
    "idx": 50,
-   "home": 60
+   "home": 61
   },
   "vids": [
    "ii2twt4qmx4wmjhi",
@@ -3552,7 +3552,18 @@
    "p2ripgdbmx5vczus",
    "ja5f5ef6mx5vd9ii",
    "mtevz0mqmx5vdm19",
-   "6oj6t13omx5vesbn"
+   "6oj6t13omx5vesbn",
+   "4l429rxbmx5vk7vc"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-03": {
+  "pv": {
+   "idx": 4
+  },
+  "vids": [
+   "b65p8vnfmx6y8w9c"
   ],
   "export": 0,
   "share": 0

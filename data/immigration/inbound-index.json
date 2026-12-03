@@ -37,14 +37,17 @@
  "heatAnchor": {
   "low": 15858,
   "lowYear": 2020,
+  "lowScore": 10,
   "high": 108552,
   "highYear": 2023,
-  "method": "heat = (当年人才获批 − 最低年) / (最高年 − 最低年) × 100"
+  "highScore": 90,
+  "method": "heat = 10 + 80 × (ln 当年获批 − ln 低锚) / (ln 高锚 − ln 低锚)，并截断到 0–100",
+  "note": "对数刻度；固定锚点保证跨年可比；饱和截断保证未来超过高锚也不会超过 100"
  },
  "current": {
   "year": 2025,
   "index": 402.9,
-  "heat": 83.2,
+  "heat": 83.5,
   "talent": 92953,
   "dependant": 96411,
   "totalInbound": 189364,
@@ -89,7 +92,7 @@
    "dependant": 26266,
    "totalInbound": 46232,
    "index": 86.5,
-   "heat": 4.4
+   "heat": 19.6
   },
   {
    "year": 2017,
@@ -101,7 +104,7 @@
    "dependant": 28805,
    "totalInbound": 50928,
    "index": 95.9,
-   "heat": 6.8
+   "heat": 23.8
   },
   {
    "year": 2018,
@@ -113,7 +116,7 @@
    "dependant": 26083,
    "totalInbound": 50556,
    "index": 106.1,
-   "heat": 9.3
+   "heat": 28
   },
   {
    "year": 2019,
@@ -125,7 +128,7 @@
    "dependant": 24908,
    "totalInbound": 50634,
    "index": 111.5,
-   "heat": 10.6
+   "heat": 30.1
   },
   {
    "year": 2020,
@@ -137,7 +140,7 @@
    "dependant": 17383,
    "totalInbound": 33241,
    "index": 68.7,
-   "heat": 0
+   "heat": 10
   },
   {
    "year": 2021,
@@ -149,7 +152,7 @@
    "dependant": 21219,
    "totalInbound": 39547,
    "index": 79.4,
-   "heat": 2.7
+   "heat": 16
   },
   {
    "year": 2022,
@@ -161,7 +164,7 @@
    "dependant": 28255,
    "totalInbound": 54134,
    "index": 112.2,
-   "heat": 10.8
+   "heat": 30.4
   },
   {
    "year": 2023,
@@ -173,7 +176,7 @@
    "dependant": 114937,
    "totalInbound": 223489,
    "index": 470.5,
-   "heat": 100
+   "heat": 90
   },
   {
    "year": 2024,
@@ -185,7 +188,7 @@
    "dependant": 108410,
    "totalInbound": 212134,
    "index": 449.6,
-   "heat": 94.8
+   "heat": 88.1
   },
   {
    "year": 2025,
@@ -197,7 +200,7 @@
    "dependant": 96411,
    "totalInbound": 189364,
    "index": 402.9,
-   "heat": 83.2
+   "heat": 83.5
   }
  ]
 }
