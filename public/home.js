@@ -1218,8 +1218,8 @@
       });
       const barTop = Y(y.talent);
       /* 全部统一放进柱体顶部，同一字号同一颜色；柱高不足时上移到柱顶之上，样式不变 */
-      const inside = (Y(0) - barTop) >= 16;
-      labels.push('<text class="inb-vt-in" x="' + fx(cx) + '" y="' + fx(inside ? barTop + 10 : barTop - 4)
+      const inside = (Y(0) - barTop) >= 12;
+      labels.push('<text class="inb-vt-in" x="' + fx(cx) + '" y="' + fx(inside ? barTop + 8 : barTop - 3)
         + '" text-anchor="middle">' + wan(y.talent) + '</text>');
       s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 8) + '" text-anchor="middle">' + y.year + '</text>';
     });
@@ -1238,7 +1238,7 @@
     pts.forEach(function (p) {
       s2 += '<circle class="inb-idx-dot" cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="2.4">'
         + '<title>' + esc(p[2].year + ' ' + tt('指数') + ' ' + p[2].heat.toFixed(1)) + '</title></circle>';
-      s2 += '<text class="inb-idx-vt" x="' + fx(p[0]) + '" y="' + fx(p[1] - 5) + '" text-anchor="middle">' + p[2].heat.toFixed(1) + '</text>';
+      s2 += '<text class="inb-idx-vt" x="' + fx(p[0]) + '" y="' + fx(p[1] - 9) + '" text-anchor="middle">' + p[2].heat.toFixed(1) + '</text>';
     });
     [0, 50, 100].forEach(function (v) {
       s2 += '<text class="inb-yt2" x="' + (W - padR + 5) + '" y="' + fx(Yh(v) + 3.2) + '" text-anchor="start">' + v + '</text>';
