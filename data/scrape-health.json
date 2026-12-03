@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796282507496,
+ "updatedAt": 1796266463338,
  "day": "2026-12-03",
  "summary": {
   "total": 24,
@@ -21,8 +21,8 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-11-26",
-   "rawBytes": 1504
+   "asOf": "2026-07-31",
+   "rawBytes": 17623
   },
   {
    "key": "HSBC",
@@ -57,7 +57,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -81,7 +81,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -93,7 +93,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -189,7 +189,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 31,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-12-01",
-   "rawBytes": 462104
+   "rawBytes": 474657
   },
   {
    "key": "YF",
@@ -213,7 +213,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -225,7 +225,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -237,7 +237,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -249,7 +249,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 23,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -261,7 +261,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {
@@ -273,7 +273,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 39,
-   "asOf": "2026-11-30",
+   "asOf": "2026-11-27",
    "rawBytes": 0
   },
   {
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
+   "asOf": "2026-11-30",
    "rawBytes": 0
   },
   {

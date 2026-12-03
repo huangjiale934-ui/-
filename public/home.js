@@ -1185,14 +1185,19 @@
     return out;
   }
 
+  /* 柱状图 + 指数曲线：左轴是获批宗数，右轴是 0-100 指数。
+     曲线只画在有分数的年份（2016 起全部有），用暖色区分，圆点带白描边避免与柱子糊在一起。 */
   function barsSVG(years) {
-    const W = 640, H = 246, padL = 40, padR = 10, padT = 26, padB = 30;
+    const W = 640, H = 246, padL = 40, padR = 44, padT = 26, padB = 30;
     const iw = W - padL - padR, ih = H - padT - padB;
     const max = Math.max.apply(null, years.map(function (y) { return y.talent; })) || 1;
     const top = Math.ceil(max / 50000) * 50000;
     const Y = function (v) { return padT + ih * (1 - v / top); };
+    const Yh = function (v) { return padT + ih * (1 - v / 100); };
     const bw = (iw / years.length) * 0.56;
+    const cxOf = function (i) { return padL + (iw / years.length) * (i + 0.5); };
 
+    const labels = [];
     let s2 = '<svg class="inb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('移民基本面冷热指数')) + '">';
     [0, 0.5, 1].forEach(function (p) {
       const v = top * p;
@@ -1201,7 +1206,7 @@
     });
 
     years.forEach(function (y, i) {
-      const cx = padL + (iw / years.length) * (i + 0.5);
+      const cx = cxOf(i);
       let acc = 0;
       SERIES.forEach(function (se) {
         const v = y[se[0]] || 0;
@@ -1212,9 +1217,29 @@
           + '<title>' + esc(y.year + ' ' + tt(se[1]) + ' ' + fmt(v) + ' ' + tt('宗')) + '</title></rect>';
         acc += v;
       });
-      s2 += '<text class="inb-vt" x="' + fx(cx) + '" y="' + fx(Y(y.talent) - 5) + '" text-anchor="middle">' + wan(y.talent) + '</text>';
+      labels.push('<text class="inb-vt" x="' + fx(cx) + '" y="' + fx(Y(y.talent) - 5) + '" text-anchor="middle">' + wan(y.talent) + '</text>');
       s2 += '<text class="inb-x" x="' + fx(cx) + '" y="' + (H - 9) + '" text-anchor="middle">' + y.year + '</text>';
     });
+
+    /* 指数曲线（右轴） */
+    const pts = [];
+    years.forEach(function (y, i) {
+      if (y.heat == null) return;
+      pts.push([cxOf(i), Yh(y.heat), y]);
+    });
+    if (pts.length > 1) {
+      s2 += '<path class="inb-idx-line" d="' + pts.map(function (p, i) {
+        return (i ? 'L' : 'M') + fx(p[0]) + ' ' + fx(p[1]);
+      }).join(' ') + '"/>';
+    }
+    pts.forEach(function (p) {
+      s2 += '<circle class="inb-idx-dot" cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="2.6">'
+        + '<title>' + esc(p[2].year + ' ' + tt('指数') + ' ' + p[2].heat.toFixed(1)) + '</title></circle>';
+    });
+    [0, 50, 100].forEach(function (v) {
+      s2 += '<text class="inb-yt2" x="' + (W - padR + 6) + '" y="' + fx(Yh(v) + 3.5) + '" text-anchor="start">' + v + '</text>';
+    });
+    s2 += labels.join('');
     s2 += '</svg>';
     return s2;
   }
@@ -1224,7 +1249,7 @@
     const c = D.current;
     const legend = SERIES.map(function (se) {
       return '<span class="inb-lg"><i style="background:' + se[2] + '"></i>' + tt(se[1]) + '</span>';
-    }).join('');
+    }).join('') + '<span class="inb-lg"><i class="inb-lg-line"></i>' + tt('指数') + '</span>';
 
     slot.innerHTML = '<div class="inb-wrap">'
       + '<div class="inb-left">'

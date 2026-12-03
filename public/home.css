@@ -1323,10 +1323,14 @@ body { overflow-x: visible; }
 .inb-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 2px; }
 .inb-lg { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-3); }
 .inb-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.inb-lg i.inb-lg-line { height: 0; width: 12px; border-radius: 0; border-top: 2px solid #d97706; background: none; }
 .inb-svg { width: 100%; height: auto; display: block; }
 .inb-grid { stroke: #eef4fa; stroke-width: 1; }
 .inb-yt { font-size: 10px; fill: #9db0c2; }
-.inb-vt { font-size: 9.5px; fill: #5c7186; font-variant-numeric: tabular-nums; }
+.inb-vt { font-size: 9.5px; fill: #5c7186; font-variant-numeric: tabular-nums; stroke: var(--bg, #fff); stroke-width: 3; paint-order: stroke fill; }
+.inb-idx-line { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.inb-idx-dot { fill: #fff; stroke: #d97706; stroke-width: 1.6; }
+.inb-yt2 { font-size: 9px; fill: #c08a3e; }
 .inb-x { font-size: 9.5px; fill: #93a8ba; }
 .inb-desc { margin-top: 10px; font-size: 12px; color: var(--text-3); line-height: 1.6; }
 @media (max-width: 720px) { .inb-left { flex: 1 1 100%; } }
