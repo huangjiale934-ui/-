@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 /**
- * 来港人才热度指数（2026-12-02）
+ * 来港人才热度指数（2026-12-03 重构）
  * ============================================================
- * 目的：领导要的是「有多少人移居来港」——这些新香港人会开强积金账户，是潜在客户。
- *       原「移民基本面冷热指数」测的是离港，方向相反，不能反推，所以单独建这条。
+ * 目的：衡量「每年有多少人来港定居/工作/读书」——这批人开强积金账户，
+ *       是潜在客户规模的先行指标。
  *
- * 数据：入境处开放数据「签证统计」年度获批宗数（2016–2025）
- *       专才 ASMTP / 优才 QMAS / 非本地毕业生 IANG / 高才通 TTPS
- *       （受养人单列，不计入人才口径）
+ * 相比上一版的三处改动：
+ *   1) 学生签证纳入（按留存概率折算，不直接当人才用）；
+ *   2) 消除 2023 年高才通造成的口径断裂 —— 各渠道改为「相对自身基准的倍数」
+ *      再做几何加权，高才通以 2023 年（首个完整年）为自身基准，
+ *      这样新计划的首年放量不会把总指数一次性拉爆；
+ *   3) 分渠道赋权（按「到港后进入就业市场、开立强积金账户」的概率）。
  *
- * 指数：以 2016–2019（疫情前常态）四年合计的均值为基期 100
- *       index = 当年人才获批合计 / 基期 × 100
- *       选基期法而不是分位法：年度数据只有 10 个点，分位太粗；基期法可直接读成
- *       「相当于疫情前的 N%」，业务方最容易理解。
+ * 合成：R = exp( Σ w_c · ln(V_c / B_c) )      各渠道倍数（几何加权平均）
+ *       heat = 100 / (1 + (1/R)^K)            R=1（等于 2019 基准）时恰为 50 分
  *
  * 输出：data/immigration/inbound-index.json
  */
@@ -27,42 +28,60 @@ const OUT = path.join(__dirname, '..', 'data', 'immigration', 'inbound-index.jso
 const raw = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 const rows = raw.rows.slice().sort((a, b) => a.year - b.year);
 
+/* 渠道定义：权重 = 到港后进入就业市场、开立强积金账户的相对概率 */
+const CHANNELS = [
+  { key: 'asmtp', weight: 0.30, base: 2019, label: '专才（雇主担保）' },
+  { key: 'iang', weight: 0.25, base: 2019, label: '非本地毕业生留港' },
+  { key: 'student', weight: 0.20, base: 2019, label: '学生签证（按留存折算）' },
+  { key: 'ttps', weight: 0.15, base: 2023, since: 2023, label: '高才通（2023 起）' },
+  { key: 'qmas', weight: 0.10, base: 2019, label: '优才（打分制）' },
+];
+
+/* 学生留存折算：并非所有学生留港就业，按 0.35 折成等效人数。
+   依据：IANG 年获批约 2.6–2.8 万，而学生签证年约 6–9 万，比例约 0.3–0.4。 */
+const STUDENT_RETAIN = 0.35;
+
+const byYear = new Map(rows.map((r) => [r.year, r]));
+
+function valueOf(year, key) {
+  const r = byYear.get(year);
+  if (!r) return null;
+  const v = r[key];
+  if (v == null || v <= 0) return null;
+  return key === 'student' ? v * STUDENT_RETAIN : v;
+}
+
+CHANNELS.forEach((c) => { c.baseValue = valueOf(c.base, c.key); });
+
+rows.forEach((r) => {
+  let sum = 0, wsum = 0;
+  const parts = {};
+  CHANNELS.forEach((c) => {
+    /* 计划上线前的年份不参与合成：否则 2022 年高才通只有 12 月末几天（875 宗），
+       却被拿去和 2023 全年（49,737）比，会把 2022 误算成大幅下滑。 */
+    if (r.year < (c.since || 0)) return;
+    const v = valueOf(r.year, c.key);
+    if (v == null || !c.baseValue) return;
+    const ratio = v / c.baseValue;
+    parts[c.key] = Math.round(ratio * 1000) / 1000;
+    sum += c.weight * Math.log(ratio);
+    wsum += c.weight;
+  });
+  r.channels = parts;
+  r.ratio = wsum ? Math.exp(sum / wsum) : null;
+});
+
+/* 标定：R=1（2019 基准年）= 50 分；K 由「R=2.2 → 85 分」定标 */
+const K = Math.log(100 / 85 - 1) / Math.log(1 / 2.2);
+rows.forEach((r) => {
+  if (r.ratio == null) { r.heat = null; return; }
+  const s = 1 / (1 + Math.pow(1 / r.ratio, K));
+  r.heat = Math.round(Math.min(99.9, Math.max(0.1, s * 100)) * 10) / 10;
+});
+
 rows.forEach((r) => {
   r.talent = (r.asmtp || 0) + (r.qmas || 0) + (r.iang || 0) + (r.ttps || 0);
   r.totalInbound = r.talent + (r.dependant || 0);
-});
-
-const BASE_YEARS = [2016, 2017, 2018, 2019];
-const baseRows = rows.filter((r) => BASE_YEARS.indexOf(r.year) >= 0);
-if (baseRows.length !== 4) {
-  console.error('[inbound] 基期年份不全，期望 2016–2019，实际 ' + baseRows.map((r) => r.year).join(','));
-  process.exit(1);
-}
-const baseSum = baseRows.reduce((a, r) => a + r.talent, 0);
-const baseAvg = baseSum / baseRows.length;
-
-/* 0-100 热度：固定锚点，0 = 2020 年疫情低点，100 = 2023 年历史峰值。
-   比「基期=100」更好讲：客户一眼知道现在离最冷/最热有多远。 */
-const ANCHOR_LOW = Math.min.apply(null, rows.map((r) => r.talent));
-const ANCHOR_LOW_YEAR = (rows.find((r) => r.talent === ANCHOR_LOW) || {}).year;
-const ANCHOR_HIGH = Math.max.apply(null, rows.map((r) => r.talent));
-const ANCHOR_HIGH_YEAR = (rows.find((r) => r.talent === ANCHOR_HIGH) || {}).year;
-
-/* 0-100 热度（2026-12-03 三次修正：改用 logistic）：
-   前两版都是「截断」——超过上锚就顶死在 100，低于下锚就压成 0，区间外没有分辨力。
-   改为 S 型（logistic）映射：分数 = 100 / (1 + (中点 / 当年获批)^k)
-     · 中点 = 2016–2019 均值（疫情前常态）= 50 分
-     · k 由「15 万宗 = 95 分」定标 → k = ln(19) / ln(150000 / 中点) ≈ 1.573
-     · 任何正数都有分数，且严格落在 (0,100) 开区间内：
-       15 万 ≈ 95，30 万 ≈ 98.3，100 万 ≈ 99.7；5000 宗 ≈ 8，1000 宗 ≈ 0.6
-   这正好是用户要的「越靠近两端，需要增加的数值越大」。 */
-const HEAT_MID = baseAvg;                 /* 中点：2016–2019 均值 = 50 分 */
-const HEAT_K = Math.log(19) / Math.log(150000 / HEAT_MID);   /* 15 万 → 95 分 */
-
-rows.forEach((r) => {
-  r.index = Math.round((r.talent / baseAvg) * 1000) / 10;   /* 基期倍数，保留供参考 */
-  const s = 1 / (1 + Math.pow(HEAT_MID / Math.max(1, r.talent), HEAT_K));
-  r.heat = Math.round(Math.min(99.9, Math.max(0.1, s * 100)) * 10) / 10;
 });
 
 const cur = rows[rows.length - 1];
@@ -70,7 +89,6 @@ const prev = rows[rows.length - 2];
 const yoy = prev && prev.talent ? ((cur.talent / prev.talent - 1) * 100) : null;
 const peak = rows.reduce((a, r) => (r.talent > a.talent ? r : a), rows[0]);
 
-/* 结构占比（最新一年） */
 const mix = [
   { key: 'ttps', label: '高才通', value: cur.ttps || 0 },
   { key: 'asmtp', label: '专才', value: cur.asmtp || 0 },
@@ -83,19 +101,19 @@ const doc = {
   unit: raw.unit,
   note: raw.note,
   sources: raw.sources,
-  base: { years: BASE_YEARS, talent: Math.round(baseAvg), method: 'index = 当年人才获批合计 / 2016–2019 均值 × 100' },
-  heatAnchor: {
-    mid: Math.round(HEAT_MID), midScore: 50,
-    k: Math.round(HEAT_K * 1000) / 1000,
-    method: 'heat = 100 / (1 + (23072 / 当年获批)^1.573)，logistic，永不触顶触底',
-    note: '15 万≈95 分，30 万≈98.3，100 万≈99.7；5000 宗≈8 分。两端越走越密，不会卡在 0 或 100',
+  method: {
+    formula: 'R = exp(Σ w·ln(V_c/B_c))；heat = 100/(1+(1/R)^K)',
+    k: Math.round(K * 1000) / 1000,
+    studentRetain: STUDENT_RETAIN,
+    channels: CHANNELS.map((c) => ({
+      key: c.key, label: c.label, weight: c.weight, base: c.base, baseValue: Math.round(c.baseValue || 0),
+    })),
+    note: '各渠道相对自身基准的倍数后几何加权，2019 基准 = 50 分；高才通以 2023 为自身基准，避免新计划首年放量造成断裂',
   },
-
-
   current: {
     year: cur.year,
-    index: cur.index,
     heat: cur.heat,
+    ratio: Math.round(cur.ratio * 1000) / 1000,
     talent: cur.talent,
     dependant: cur.dependant,
     student: cur.student || 0,
@@ -107,19 +125,16 @@ const doc = {
   },
   years: rows.map((r) => ({
     year: r.year,
-    asmtp: r.asmtp,
-    qmas: r.qmas,
-    iang: r.iang,
-    ttps: r.ttps,
+    asmtp: r.asmtp, qmas: r.qmas, iang: r.iang, ttps: r.ttps,
+    student: r.student || 0,
     talent: r.talent,
     dependant: r.dependant,
-    student: r.student || 0,
     totalInbound: r.totalInbound,
-    index: r.index,
+    ratio: r.ratio == null ? null : Math.round(r.ratio * 1000) / 1000,
     heat: r.heat,
   })),
 };
 
 fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + '\n', 'utf8');
-console.log('[inbound] ' + cur.year + ' 人才获批 ' + cur.talent + ' 宗｜指数 ' + cur.index +
-  '（基期 ' + Math.round(baseAvg) + '）｜受养人 ' + cur.dependant + '｜峰值 ' + peak.year + ' ' + peak.talent);
+console.log('[inbound] ' + cur.year + ' 指数 ' + cur.heat + '（R=' + cur.ratio.toFixed(2) +
+  '）｜人才 ' + cur.talent + '｜学生 ' + cur.student + '｜K=' + K.toFixed(3));

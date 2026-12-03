@@ -282,6 +282,10 @@ jobs:
           node tools/immd-momentum.js || echo "!! 離港活動動量抓取失敗（沿用快取 immd-daily.csv）"
           node tools/immd-momentum.js --offline || true
           node tools/immigration-index.js || echo "!! 移民指數生成失敗（保留舊數據）"
+          # 2026-12-03（用户要求：两站都跑）：入境处预约配额逐日快照，从零积累历史。
+          # 云端若无法访问该接口会静默跳过，不阻断流水线。
+          python tools/immd-quota-snapshot.py || echo "!! 預約配額快照失敗（不影響發布）"
+          node tools/inbound-index.js || echo "!! 來港熱度指數生成失敗（保留舊數據）"
           node tools/health-check.js --local || echo "!! health-check 有告警（不影响发布）"
           # 2026-11-23（用户要求：解决不了的必须告诉我）：把本班没自动解决的事汇总，
           # critical 进下面的告警邮件，warn 随邮件附上；同时写 Actions 的 Step Summary。

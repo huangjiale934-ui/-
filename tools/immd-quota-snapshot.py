@@ -28,6 +28,7 @@ IDX = os.path.join(ROOT, 'data', 'immigration', 'quota-index.json')
 # 技术部脚本所在目录（可用 MPF_IMMD_DIR 覆盖）
 CAND_DIRS = [
     os.environ.get('MPF_IMMD_DIR', ''),
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'vendor'),
     os.path.join(os.path.expanduser('~'), 'Desktop'),
 ]
 
