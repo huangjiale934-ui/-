@@ -31,50 +31,49 @@
  "method": {
   "formula": "R = exp(Σ w·ln(V_c/B_c))；heat = 100/(1+(1/R)^K)",
   "k": 2.2,
-  "studentRetain": 0.35,
   "channels": [
    {
     "key": "asmtp",
     "label": "专才（雇主担保）",
-    "weight": 0.3,
+    "weight": 0.32,
     "base": 2019,
     "baseValue": 14053
    },
    {
     "key": "iang",
     "label": "非本地毕业生留港",
-    "weight": 0.25,
+    "weight": 0.26,
     "base": 2019,
     "baseValue": 10799
    },
    {
-    "key": "student",
-    "label": "学生签证（按留存折算）",
-    "weight": 0.2,
-    "base": 2019,
-    "baseValue": 14663
-   },
-   {
     "key": "ttps",
     "label": "高才通（2023 起）",
-    "weight": 0.15,
+    "weight": 0.2,
     "base": 2023,
     "baseValue": 49737
    },
    {
     "key": "qmas",
     "label": "优才（打分制）",
-    "weight": 0.1,
+    "weight": 0.12,
     "base": 2019,
     "baseValue": 874
+   },
+   {
+    "key": "student",
+    "label": "学生签证",
+    "weight": 0.1,
+    "base": 2019,
+    "baseValue": 41895
    }
   ],
   "note": "各渠道相对自身基准的倍数后几何加权，2019 基准 = 50 分；高才通以 2023 为自身基准，避免新计划首年放量造成断裂"
  },
  "current": {
   "year": 2025,
-  "heat": 83.3,
-  "ratio": 2.078,
+  "heat": 82.1,
+  "ratio": 1.996,
   "talent": 92953,
   "dependant": 96411,
   "student": 94517,
@@ -120,8 +119,8 @@
    "talent": 19966,
    "dependant": 26266,
    "totalInbound": 46232,
-   "ratio": 0.69,
-   "heat": 30.6
+   "ratio": 0.678,
+   "heat": 29.8
   },
   {
    "year": 2017,
@@ -133,8 +132,8 @@
    "talent": 22123,
    "dependant": 28805,
    "totalInbound": 50928,
-   "ratio": 0.79,
-   "heat": 37.3
+   "ratio": 0.785,
+   "heat": 37
   },
   {
    "year": 2018,
@@ -146,8 +145,8 @@
    "talent": 24473,
    "dependant": 26083,
    "totalInbound": 50556,
-   "ratio": 0.907,
-   "heat": 44.7
+   "ratio": 0.899,
+   "heat": 44.2
   },
   {
    "year": 2019,
@@ -172,8 +171,8 @@
    "talent": 15858,
    "dependant": 17383,
    "totalInbound": 33241,
-   "ratio": 0.72,
-   "heat": 32.7
+   "ratio": 0.716,
+   "heat": 32.4
   },
   {
    "year": 2021,
@@ -185,8 +184,8 @@
    "talent": 18328,
    "dependant": 21219,
    "totalInbound": 39547,
-   "ratio": 0.849,
-   "heat": 41.1
+   "ratio": 0.84,
+   "heat": 40.5
   },
   {
    "year": 2022,
@@ -198,8 +197,8 @@
    "talent": 25879,
    "dependant": 28255,
    "totalInbound": 54134,
-   "ratio": 1.095,
-   "heat": 55
+   "ratio": 1.113,
+   "heat": 55.9
   },
   {
    "year": 2023,
@@ -211,8 +210,8 @@
    "talent": 108552,
    "dependant": 114937,
    "totalInbound": 223489,
-   "ratio": 1.956,
-   "heat": 81.4
+   "ratio": 2.016,
+   "heat": 82.4
   },
   {
    "year": 2024,
@@ -224,8 +223,8 @@
    "talent": 103724,
    "dependant": 108410,
    "totalInbound": 212134,
-   "ratio": 2.093,
-   "heat": 83.5
+   "ratio": 2.104,
+   "heat": 83.7
   },
   {
    "year": 2025,
@@ -237,8 +236,8 @@
    "talent": 92953,
    "dependant": 96411,
    "totalInbound": 189364,
-   "ratio": 2.078,
-   "heat": 83.3
+   "ratio": 1.996,
+   "heat": 82.1
   }
  ]
 }

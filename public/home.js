@@ -1508,15 +1508,16 @@
       + '<div class="inb-left">'
       + gaugeSVG(c.heat)
       + '<div class="inb-rows">'
-      + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
-      + '<div class="inb-row"><span>' + tt('受养人') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
-      + '<div class="inb-row"><span>' + tt('学生签证') + '</span><b>' + fmt(c.student || 0) + ' ' + tt('宗') + '</b></div>'
+      + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批合计') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
+      + '<div class="inb-row"><span>' + tt('受养人合计') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('同比') + '</span><b class="' + (c.yoyPct >= 0 ? 'up' : 'down') + '">'
       + (c.yoyPct >= 0 ? '+' : '') + c.yoyPct.toFixed(1) + '%</b></div>'
       + '</div></div>'
       + '<div class="inb-right"><div class="inb-legend">' + legend + '</div>' + barsSVG(D.years) + '</div>'
       + '</div>'
-'</div>';
+      + '<div class="inb-desc">'
+      + esc(tt('数据：入境处年度获批宗数（专才、优才、高才通、非本地毕业生、学生签证），受养人单列不计入指数；次年首季公布，滞后约 3–6 个月。'))
+      + '</div>';
   }
 
   fetch('/api/inbound').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {

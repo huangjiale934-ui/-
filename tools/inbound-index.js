@@ -30,16 +30,13 @@ const rows = raw.rows.slice().sort((a, b) => a.year - b.year);
 
 /* 渠道定义：权重 = 到港后进入就业市场、开立强积金账户的相对概率 */
 const CHANNELS = [
-  { key: 'asmtp', weight: 0.30, base: 2019, label: '专才（雇主担保）' },
-  { key: 'iang', weight: 0.25, base: 2019, label: '非本地毕业生留港' },
-  { key: 'student', weight: 0.20, base: 2019, label: '学生签证（按留存折算）' },
-  { key: 'ttps', weight: 0.15, base: 2023, since: 2023, label: '高才通（2023 起）' },
-  { key: 'qmas', weight: 0.10, base: 2019, label: '优才（打分制）' },
+  /* 权重 = 留港并进入就业市场的概率（已含学生留存，不再另乘系数，避免二次折算） */
+  { key: 'asmtp', weight: 0.32, base: 2019, label: '专才（雇主担保）' },
+  { key: 'iang', weight: 0.26, base: 2019, label: '非本地毕业生留港' },
+  { key: 'ttps', weight: 0.20, base: 2023, since: 2023, label: '高才通（2023 起）' },
+  { key: 'qmas', weight: 0.12, base: 2019, label: '优才（打分制）' },
+  { key: 'student', weight: 0.10, base: 2019, label: '学生签证' },
 ];
-
-/* 学生留存折算：并非所有学生留港就业，按 0.35 折成等效人数。
-   依据：IANG 年获批约 2.6–2.8 万，而学生签证年约 6–9 万，比例约 0.3–0.4。 */
-const STUDENT_RETAIN = 0.35;
 
 const byYear = new Map(rows.map((r) => [r.year, r]));
 
@@ -48,7 +45,7 @@ function valueOf(year, key) {
   if (!r) return null;
   const v = r[key];
   if (v == null || v <= 0) return null;
-  return key === 'student' ? v * STUDENT_RETAIN : v;
+  return v;
 }
 
 CHANNELS.forEach((c) => { c.baseValue = valueOf(c.base, c.key); });
@@ -104,7 +101,6 @@ const doc = {
   method: {
     formula: 'R = exp(Σ w·ln(V_c/B_c))；heat = 100/(1+(1/R)^K)',
     k: Math.round(K * 1000) / 1000,
-    studentRetain: STUDENT_RETAIN,
     channels: CHANNELS.map((c) => ({
       key: c.key, label: c.label, weight: c.weight, base: c.base, baseValue: Math.round(c.baseValue || 0),
     })),
