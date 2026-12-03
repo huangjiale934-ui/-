@@ -1,1 +1,1 @@
-{"phase":"running","step":"3.5/9 各发行人历史近端补齐 bash tools/hist-topup.sh recent","day":"2026-12-03","host":"workbuddy"}
+{"phase":"done","step":"全量更新完成","finishedAt":"10:59","day":"2026-12-03","host":"github"}
