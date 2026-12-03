@@ -403,6 +403,7 @@
 '与 2019 年以来均值': 'vs. the 2019-onwards average',
 '相差': 'differs by',
 '移民指数': 'Migration index',
+'50 分 = 疫情前常态（每年约 2.3 万宗）；15 万宗约 95 分，越往上越难涨。': '50 = pre-pandemic norm (~23,000 a year); 150,000 scores about 95, with diminishing gains.',
 '0 分 = 每年 1 万宗，100 分 = 每年 15 万宗（对数刻度）。': '0 = 10,000 a year; 100 = 150,000 a year (log scale).',
 '学生签证': 'Student visa',
 '对数刻度，超出只逼近 0 或 100。': 'Log scale; values saturate toward 0 / 100.',

@@ -1516,7 +1516,7 @@
       + '</div></div>'
       + '<div class="inb-right"><div class="inb-legend">' + legend + '</div>' + barsSVG(D.years) + '</div>'
       + '</div>'
-      + '<div class="inb-desc">' + esc(tt('0 分 = 每年 1 万宗，100 分 = 每年 15 万宗（对数刻度）。')
+      + '<div class="inb-desc">' + esc(tt('50 分 = 疫情前常态（每年约 2.3 万宗）；15 万宗约 95 分，越往上越难涨。')
         + tt('这批人是强积金新增账户的主要来源。')) + '</div>';
   }
 

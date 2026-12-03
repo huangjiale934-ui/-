@@ -334,6 +334,7 @@ soft_step "9.92/9 状态漂移（na/unmatched）" node tools/status-drift.js
 # 人工核对录入 data/immigration/mpfa-quarterly.json，季度更新；预约动量接入后此处追加抓取步骤）。
 # run-issues 会检查 index.json 龄期（>130 天 = 新季度摘要应已发布，提醒更新源数据）。
 soft_step "9.90/9 离港活动动量（入境处日度客流）" sh -c "node tools/immd-momentum.js || node tools/immd-momentum.js --offline"
+soft_step "9.93/9 身份证预约配额快照（逐日累积）" "$PY" tools/immd-quota-snapshot.py
 soft_step "9.92/9 来港人才热度（入境处年度获批）" node tools/inbound-index.js
 soft_step "9.91/9 移民基本面指数（B70 + A30 合成）" node tools/immigration-index.js
 # 2026-11-23（用户要求）：每晚把「没自动解决的事」汇成清单——critical 进邮件，warn 随邮件附上。

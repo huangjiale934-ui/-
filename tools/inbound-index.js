@@ -48,22 +48,21 @@ const ANCHOR_LOW_YEAR = (rows.find((r) => r.talent === ANCHOR_LOW) || {}).year;
 const ANCHOR_HIGH = Math.max.apply(null, rows.map((r) => r.talent));
 const ANCHOR_HIGH_YEAR = (rows.find((r) => r.talent === ANCHOR_HIGH) || {}).year;
 
-/* 0-100 热度（2026-12-03 二次修正）：
-   上一版用「历史最低/最高年」做锚点 —— 数据一更新，锚点就漂移，而且用户问得对：
-   若某年比 2020 更低，分母就变了，历史分数会跟着变，前后不可比。
-   改为**绝对常数锚点**，与样本无关：
-     0 分 = 每年 10,000 宗（视作几乎没有人才来港）
-     100 分 = 每年 150,000 宗（政策上限量级：高才通+专才+优才+IANG 的饱和值）
-   中间用 ln 线性插值，两端截断。任何未来值都落在 0-100，且不会因为样本更新而重算历史。 */
-const HEAT_FLOOR = 10000;    /* 0 分 */
-const HEAT_CEIL = 150000;    /* 100 分 */
-const LN_FLOOR = Math.log(HEAT_FLOOR);
-const LN_CEIL = Math.log(HEAT_CEIL);
+/* 0-100 热度（2026-12-03 三次修正：改用 logistic）：
+   前两版都是「截断」——超过上锚就顶死在 100，低于下锚就压成 0，区间外没有分辨力。
+   改为 S 型（logistic）映射：分数 = 100 / (1 + (中点 / 当年获批)^k)
+     · 中点 = 2016–2019 均值（疫情前常态）= 50 分
+     · k 由「15 万宗 = 95 分」定标 → k = ln(19) / ln(150000 / 中点) ≈ 1.573
+     · 任何正数都有分数，且严格落在 (0,100) 开区间内：
+       15 万 ≈ 95，30 万 ≈ 98.3，100 万 ≈ 99.7；5000 宗 ≈ 8，1000 宗 ≈ 0.6
+   这正好是用户要的「越靠近两端，需要增加的数值越大」。 */
+const HEAT_MID = baseAvg;                 /* 中点：2016–2019 均值 = 50 分 */
+const HEAT_K = Math.log(19) / Math.log(150000 / HEAT_MID);   /* 15 万 → 95 分 */
 
 rows.forEach((r) => {
   r.index = Math.round((r.talent / baseAvg) * 1000) / 10;   /* 基期倍数，保留供参考 */
-  const raw = 100 * ((Math.log(r.talent) - LN_FLOOR) / (LN_CEIL - LN_FLOOR));
-  r.heat = Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
+  const s = 1 / (1 + Math.pow(HEAT_MID / Math.max(1, r.talent), HEAT_K));
+  r.heat = Math.round(Math.min(99.9, Math.max(0.1, s * 100)) * 10) / 10;
 });
 
 const cur = rows[rows.length - 1];
@@ -86,11 +85,12 @@ const doc = {
   sources: raw.sources,
   base: { years: BASE_YEARS, talent: Math.round(baseAvg), method: 'index = 当年人才获批合计 / 2016–2019 均值 × 100' },
   heatAnchor: {
-    floor: HEAT_FLOOR, ceil: HEAT_CEIL,
-    floorScore: 0, ceilScore: 100,
-    method: 'heat = 100 × (ln 当年获批 − ln 10000) / (ln 150000 − ln 10000)，截断到 0–100',
-    note: '绝对常数锚点，不随样本最大/最小值漂移；未来超过 15 万宗也只会是 100，不会爆表',
+    mid: Math.round(HEAT_MID), midScore: 50,
+    k: Math.round(HEAT_K * 1000) / 1000,
+    method: 'heat = 100 / (1 + (23072 / 当年获批)^1.573)，logistic，永不触顶触底',
+    note: '15 万≈95 分，30 万≈98.3，100 万≈99.7；5000 宗≈8 分。两端越走越密，不会卡在 0 或 100',
   },
+
 
   current: {
     year: cur.year,
