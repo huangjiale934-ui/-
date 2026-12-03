@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T00:20:28",
+  "generatedAt": "2026-12-03T11:11:23",
   "proxy": false,
   "groups": [
     {
@@ -7,7 +7,8 @@
       "currentAsOf": "2026-06-30",
       "slugs": 16,
       "updated": false,
-      "action": "样张下载失败（网络或代理）"
+      "latestPeriod": "2026-06-30",
+      "action": "官方尚未发布新季"
     },
     {
       "name": "滙豐",

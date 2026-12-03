@@ -48,19 +48,21 @@ const ANCHOR_LOW_YEAR = (rows.find((r) => r.talent === ANCHOR_LOW) || {}).year;
 const ANCHOR_HIGH = Math.max.apply(null, rows.map((r) => r.talent));
 const ANCHOR_HIGH_YEAR = (rows.find((r) => r.talent === ANCHOR_HIGH) || {}).year;
 
-/* 0-100 热度（2026-12-03 改）：
-   原来用线性 min-max，2023=100 是硬上限 —— 一旦某年超过 2023 就会算出 >100。
-   改为「对数刻度 + 固定锚点 + 饱和截断」：
-     低锚 2020 年 = 10 分，高锚 2023 年 = 90 分，中间按 ln(获批宗数) 线性插值，
-     两端用 0/100 截断。对数刻度能拉开早年差距，固定锚点保证跨年可比，
-     截断保证任何未来值都落在 0–100 内（超过 2023 只会逼近 100，不会突破）。 */
-const LN_LOW = Math.log(ANCHOR_LOW);
-const LN_HIGH = Math.log(ANCHOR_HIGH);
-const HEAT_LOW = 10, HEAT_HIGH = 90;
+/* 0-100 热度（2026-12-03 二次修正）：
+   上一版用「历史最低/最高年」做锚点 —— 数据一更新，锚点就漂移，而且用户问得对：
+   若某年比 2020 更低，分母就变了，历史分数会跟着变，前后不可比。
+   改为**绝对常数锚点**，与样本无关：
+     0 分 = 每年 10,000 宗（视作几乎没有人才来港）
+     100 分 = 每年 150,000 宗（政策上限量级：高才通+专才+优才+IANG 的饱和值）
+   中间用 ln 线性插值，两端截断。任何未来值都落在 0-100，且不会因为样本更新而重算历史。 */
+const HEAT_FLOOR = 10000;    /* 0 分 */
+const HEAT_CEIL = 150000;    /* 100 分 */
+const LN_FLOOR = Math.log(HEAT_FLOOR);
+const LN_CEIL = Math.log(HEAT_CEIL);
 
 rows.forEach((r) => {
   r.index = Math.round((r.talent / baseAvg) * 1000) / 10;   /* 基期倍数，保留供参考 */
-  const raw = HEAT_LOW + (HEAT_HIGH - HEAT_LOW) * ((Math.log(r.talent) - LN_LOW) / (LN_HIGH - LN_LOW));
+  const raw = 100 * ((Math.log(r.talent) - LN_FLOOR) / (LN_CEIL - LN_FLOOR));
   r.heat = Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
 });
 
@@ -84,17 +86,19 @@ const doc = {
   sources: raw.sources,
   base: { years: BASE_YEARS, talent: Math.round(baseAvg), method: 'index = 当年人才获批合计 / 2016–2019 均值 × 100' },
   heatAnchor: {
-    low: ANCHOR_LOW, lowYear: ANCHOR_LOW_YEAR, lowScore: HEAT_LOW,
-    high: ANCHOR_HIGH, highYear: ANCHOR_HIGH_YEAR, highScore: HEAT_HIGH,
-    method: 'heat = 10 + 80 × (ln 当年获批 − ln 低锚) / (ln 高锚 − ln 低锚)，并截断到 0–100',
-    note: '对数刻度；固定锚点保证跨年可比；饱和截断保证未来超过高锚也不会超过 100',
+    floor: HEAT_FLOOR, ceil: HEAT_CEIL,
+    floorScore: 0, ceilScore: 100,
+    method: 'heat = 100 × (ln 当年获批 − ln 10000) / (ln 150000 − ln 10000)，截断到 0–100',
+    note: '绝对常数锚点，不随样本最大/最小值漂移；未来超过 15 万宗也只会是 100，不会爆表',
   },
+
   current: {
     year: cur.year,
     index: cur.index,
     heat: cur.heat,
     talent: cur.talent,
     dependant: cur.dependant,
+    student: cur.student || 0,
     totalInbound: cur.totalInbound,
     yoyPct: yoy == null ? null : Math.round(yoy * 10) / 10,
     peakYear: peak.year,
@@ -109,6 +113,7 @@ const doc = {
     ttps: r.ttps,
     talent: r.talent,
     dependant: r.dependant,
+    student: r.student || 0,
     totalInbound: r.totalInbound,
     index: r.index,
     heat: r.heat,

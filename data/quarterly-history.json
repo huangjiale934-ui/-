@@ -628,5 +628,35 @@
       "滙豐 新季 2026-09-30：FFS 已下载到 D:\\2026-10-08-11-05-17\\mpf-app\\tmp\\quarterly\\滙豐.pdf，请运行持仓解析并复核",
       "恒生 新季 2026-09-30：FFS 已下载到 D:\\2026-10-08-11-05-17\\mpf-app\\tmp\\quarterly\\恒生.pdf，请运行持仓解析并复核"
     ]
+  },
+  {
+    "generatedAt": "2026-12-03T11:11:23",
+    "groups": [
+      {
+        "name": "AMTD",
+        "currentAsOf": "2026-06-30",
+        "latestPeriod": "2026-06-30",
+        "action": "官方尚未发布新季",
+        "updated": false
+      },
+      {
+        "name": "滙豐",
+        "currentAsOf": "2026-06-30",
+        "latestPeriod": "2026-09-30",
+        "action": "已下载新季 FFS，待写回",
+        "updated": true
+      },
+      {
+        "name": "恒生",
+        "currentAsOf": "2026-06-30",
+        "latestPeriod": "2026-09-30",
+        "action": "已下载新季 FFS，待写回",
+        "updated": true
+      }
+    ],
+    "review": [
+      "滙豐 新季 2026-09-30：FFS 已下载到 D:\\2026-10-08-11-05-17\\mpf-app\\tmp\\quarterly\\滙豐.pdf，请运行持仓解析并复核",
+      "恒生 新季 2026-09-30：FFS 已下载到 D:\\2026-10-08-11-05-17\\mpf-app\\tmp\\quarterly\\恒生.pdf，请运行持仓解析并复核"
+    ]
   }
 ]

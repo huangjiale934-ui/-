@@ -3469,8 +3469,8 @@ global-bond.pdf          → id=782   AMTD 景順環球債券基金          asO
   异常明细： 173:98.3 183:98.3 208:32.11 209:59.43 210:16.17 218:100.6 282:98.63 283:98.63 387:88.1 390:84.9 460:97.68 463:96.91 659:95 660:92.6 701:99.4 707:99.4 710:99.4 800:79.4 816:77.52 818:15 819:83.51 820:96.36 821:81.29 822:29.22 824:63.5 825:57.22 826:79.76 896:99.4 999:99.1 1399:96.83 1498:94.36 1533:99.2 1537:99.3 1539:97.4 1543:23.49 1553:99.46 1554:99.46 1819:99.4 1820:99.4 2399:27.62 2401:92.35
 top10 校验：无违规 ✓；其中 6 只官方只披露不足 10 条（非抓取缺陷）：208(9) 209(7) 210(9) 216(8) 460(7) 1543(9)
 [2026-12-02 00:34] 季度持仓刷新结束：成功 40 步，失败 3 步
-[2026-12-03 02:59] 季度持仓刷新开始（python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node chrome=/usr/bin/google-chrome）
-持仓快照已保存 → tmp/holdings-txn.json（451 只，其中不合规 2 只）
+[2026-12-03 11:12] 季度持仓刷新开始（python=/c/Users/11718/.workbuddy-ai/binaries/python/envs/default/Scripts/python.exe node=/c/Users/11718/.workbuddy/binaries/node/versions/22.23.4-6/node chrome=未找到）
+持仓快照已保存 → tmp\holdings-txn.json（451 只，其中不合规 2 只）
   ✔ 東亞FFS → tmp/bea_ffs.pdf
 asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
 ✔ p3 [集成信託] #813 東亞 (強積金) 環球股票基金 top10=10
@@ -3486,7 +3486,7 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   ✔ 滙豐invrptce1 → tmp/hsbc_invrptce1.pdf
 == hsbc_invrptce1.pdf（HB）：5 只目標，hist 價格 5 個
   價格匹配到 0 個區塊： 無
-· 跳過（無 PDF）: /home/runner/work/-/-/tmp/hase_invrptce1.pdf
+· 跳過（無 PDF）: D:\2026-10-08-11-05-17\mpf-app\tmp/hase_invrptce1.pdf
 共 0 條
   ✔ 滙豐持仓(价格匹配)
   ✔ 恒生FFS → tmp/hase_invrptce1.pdf
@@ -3773,11 +3773,21 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   ✔ 富達持仓
   · 永明：本季持仓已齐，跳过下载/解析
   · 中國人壽：本季持仓已齐，跳过下载/解析
-待下载：0 只
+(node:45140) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+待下载：16 只
+→ conservative … ✓ 456KB  AMTD景順強積金保守基金
+→ global-bond … ✓ 467KB  AMTD景順環球債券基金
+→ asia … ✓ 487KB  AMTD景順亞洲基金
+→ europe … ERR [safe-delete] 操作失败: ERROR D:\2026-10-08-11-05-17\mpf-app\tmp\amtd\_dl\europe: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+  ✘ AMTD下载(Chrome)
+asia.pdf                 → id=778   AMTD 景順亞洲基金            asOf=2026-06-30 top=10 分布=11 合计=100.01
+conservative.pdf         → id=781   AMTD 景順強積金保守基金         asOf=2026-06-30 top=10 分布= 3 合计=100.00
+europe.pdf               → id=779   AMTD 景順歐洲基金            asOf=2026-06-30 top=10 分布= 9 合计=100.00
+global-bond.pdf          → id=782   AMTD 景順環球債券基金          asOf=2026-06-30 top=10 分布= 8 合计=100.01
 
-完成：成功 0，失败 0
-  ✔ AMTD下载(Chrome)
-  · AMTD：未下载到 PDF，跳过解析
+已写回 holdings.json：4 只
+  ✔ AMTD持仓
 宏利系目标 67 只
   进度 10/67
   进度 20/67
@@ -3809,29 +3819,54 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   Strategic-MPF-Factsheet-(A)-202610.pdf     新写入 13
 自动解析写入 122；holdings 共 451
   ✔ BCT 便览自动发现
-✔ 3126KB → tmp/bocpt_fs.pdf
-  https://www.bocpt.com/media/2718/my-choice-fund-factsheet-2q26.pdf
-  ✔ 中銀保誠便覽下載
-✔ #822 我的香港股票基金 top10=10 alloc=6 asOf=2026-06-30
-✔ #824 我的香港追蹤指數基金 top10=10 alloc=16 asOf=2026-06-30
-✔ #821 我的中國股票基金 top10=10 alloc=7 asOf=2026-06-30
-✔ #2401 我的美洲股票基金 top10=10 alloc=3 asOf=2026-06-30
-✔ #2399 我的歐洲優勢股票指數基金 top10=10 alloc=5 asOf=2026-06-30
-✔ #820 我的亞洲股票基金 top10=10 alloc=8 asOf=2026-06-30
-✔ #819 我的環球股票基金 top10=10 alloc=5 asOf=2026-06-30
-✔ #1543 我的核心累積基金 top10=9 alloc=2 asOf=2026-06-30
-✔ #1544 我的65歲後基金 top10=10 alloc=1 asOf=2026-06-30
-✔ #816 我的增長基金 top10=10 alloc=7 asOf=2026-06-30
-✔ #817 我的均衡基金 top10=10 alloc=3 asOf=2026-06-30
-✔ #818 我的平穩基金 top10=10 alloc=2 asOf=2026-06-30
-✔ #826 我的港元債券基金 top10=10 alloc=6 asOf=2026-06-30
-✔ #2400 我的中國國債及政策性銀行債券追蹤指數 top10=10 alloc=0 asOf=2026-06-30
-✔ #825 我的環球債券基金 top10=10 alloc=10 asOf=2026-06-30
-✔ #1359 我的人民幣及港元貨幣市場基金 top10=10 alloc=0 asOf=2026-06-30
-✔ #827 我的強積金保守基金 top10=10 alloc=1 asOf=2026-06-30
-✘ p24 目及基金：未匹配清单
+(node:45532) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+网络错误：fetch failed
+(node:15656) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+已下载 MT00091 → tmp/bocpt_fs.pdf（3510 KB）
+✔ #654 中銀保誠中國股票基金 top10=2 alloc=0 asOf=None
+✔ #232 中銀保誠香港股票基金 top10=3 alloc=0 asOf=None
+✔ #226 中銀保誠日本股票基金 top10=10 alloc=0 asOf=None
+✔ #234 中銀保誠亞洲股票基金 top10=10 alloc=0 asOf=None
+✔ #231 中銀保誠環球股票基金 top10=10 alloc=0 asOf=None
+✔ #999 中銀保誠中證香港100指數基金 top10=9 alloc=0 asOf=None
+✔ #1001 中銀保誠歐洲指數追蹤基金 top10=7 alloc=0 asOf=None
+✔ #1000 中銀保誠北美指數追蹤基金 top10=9 alloc=0 asOf=None
+✔ #227 中銀保誠增長基金 top10=9 alloc=0 asOf=None
+✔ #228 中銀保誠均衡基金 top10=10 alloc=0 asOf=None
+✔ #229 中銀保誠平穩基金 top10=10 alloc=0 asOf=None
+✔ #1959 中銀保誠香港平穩退休基金 top10=10 alloc=0 asOf=None
+✔ #233 中銀保誠債券基金 top10=10 alloc=0 asOf=None
+✔ #1119 中銀保誠強積金人民幣及港元貨幣市場基 top10=10 alloc=0 asOf=None
+✔ #230 中銀保誠強積金保守基金 top10=10 alloc=0 asOf=None
+✔ #1541 中銀保誠核心累積基金 top10=8 alloc=0 asOf=None
+✔ #1542 中銀保誠65歲後基金 top10=10 alloc=0 asOf=None
 完成：写入 17 只；holdings 共 451
-  ✔ 中銀保誠持仓
+  ✔ 中銀保誠持仓（MPFA 回退：中銀保誠簡易強積金計劃）
+(node:38316) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+已下载 MT00547 → tmp/bocpt_fs.pdf（2989 KB）
+✔ #816 我的增長基金 top10=10 alloc=6 asOf=2026-03-31
+✔ #817 我的均衡基金 top10=10 alloc=5 asOf=2026-03-31
+✔ #818 我的平穩基金 top10=10 alloc=4 asOf=2026-03-31
+✔ #819 我的環球股票基金 top10=10 alloc=5 asOf=2026-03-31
+✔ #820 我的亞洲股票基金 top10=10 alloc=7 asOf=2026-03-31
+✔ #821 我的中國股票基金 top10=10 alloc=7 asOf=2026-03-31
+✔ #822 我的香港股票基金 top10=10 alloc=9 asOf=2026-03-31
+✔ #824 我的香港追蹤指數基金 top10=10 alloc=16 asOf=2026-03-31
+✔ #825 我的環球債券基金 top10=10 alloc=10 asOf=2026-03-31
+✔ #826 我的港元債券基金 top10=10 alloc=7 asOf=2026-03-31
+✔ #1359 我的人民幣及港元貨幣市場基金 top10=10 alloc=0 asOf=2026-03-31
+✔ #827 我的強積金保守基金 top10=10 alloc=1 asOf=2026-03-31
+✔ #1543 我的核心累積基金 top10=9 alloc=2 asOf=2026-03-31
+✔ #1544 我的65歲後基金 top10=10 alloc=1 asOf=2026-03-31
+✘ p21 目及基金：未匹配清单
+完成：写入 14 只；holdings 共 451
+  ✔ 中銀保誠持仓（MPFA 回退：我的強積金計劃）
+  ✔ 中銀保誠便覽下載（MPFA 回退源）
+(node:2308) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
   列表最新 fileId=9043179 → MPF_FFS(2026Q3)_Final.pdf
 ✔ 1992KB → tmp/bocom_ffs.pdf
   https://www.bocomtrust.com.hk/BankCommSite/upload/infos/202611/30/9043179/20261130160553_MPF_FFS(2026Q3)_Final.pdf
@@ -3844,6 +3879,8 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
 ✔ #1979 交通銀行北美股票成分基金 top10=6 alloc=1
 完成：写入 6 只；holdings 共 451
   ✔ 交通持仓
+(node:10488) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
 ✔ 1069KB → tmp/ht_pdf3/Haitong_Korea_Fund.pdf
   https://gthtam.com.hk/hti_content/images/mpf/Haitong_Korea_Fund/FundDocument/30/zh-CHT/海通韓國基金 - 基金概覽.pdf
   ✔ 海通便覽下載
@@ -3868,15 +3905,15 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   BCT強積金—易富之選：10 只
 ② Fact Sheet PDF：8 個
   下載 MTS_Fact_Sheet.pdf …
-    解析 /home/runner/work/-/-/tmp/bct_pdf/MTS_Fa（0 頁，26 候選基金名）…
+    解析 MTS_Fact_Sheet.pdf（0 頁，26 候選基金名）…
     小計：0 個基金分節
   下載 MTS_Fact_Sheet.pdf …
-    解析 /home/runner/work/-/-/tmp/bct_pdf/MTS_Fa（0 頁，26 候選基金名）…
+    解析 MTS_Fact_Sheet.pdf（0 頁，26 候選基金名）…
     小計：0 個基金分節
   下載 publications#sd_fact_sheet …
   [!] PDF -updates/insights/publications#sd_fact_sheet → 200
   下載 IV_Fact_Sheet_H.pdf …
-    解析 /home/runner/work/-/-/tmp/bct_pdf/IV_Fac（0 頁，13 候選基金名）…
+    解析 IV_Fact_Sheet_H.pdf（0 頁，13 候選基金名）…
     頁 4 → 景順中港股票基金（top10 10 / alloc 1）
     頁 5 → 景順恒指基金（top10 10 / alloc 1）
     頁 6 → 景順亞洲股票基金（top10 10 / alloc 1）
@@ -3886,7 +3923,7 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
     頁 16 → 景順美國追蹤指數基金（top10 10 / alloc 1）
     小計：7 個基金分節
   下載 IV_Fact_Sheet.pdf …
-    解析 /home/runner/work/-/-/tmp/bct_pdf/IV_Fac（0 頁，13 候選基金名）…
+    解析 IV_Fact_Sheet.pdf（0 頁，13 候選基金名）…
     頁 4 → 景順中港股票基金（top10 10 / alloc 1）
     頁 5 → 景順恒指基金（top10 10 / alloc 1）
     頁 6 → 景順亞洲股票基金（top10 10 / alloc 1）
@@ -3899,7 +3936,7 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   下載 publications#sm_fact_sheet …
   [!] PDF -updates/insights/publications#sm_fact_sheet → 200
   下載 IS_Fact_Sheet.pdf …
-    解析 /home/runner/work/-/-/tmp/bct_pdf/IS_Fac（0 頁，12 候選基金名）…
+    解析 IS_Fact_Sheet.pdf（0 頁，12 候選基金名）…
     小計：15 個基金分節
   下載 publications#si_fact_sheet …
   [!] PDF -updates/insights/publications#si_fact_sheet → 200
@@ -3924,19 +3961,32 @@ asOf=2026-09-30 src=東亞銀行基金概覽 PDF（FFS，2026-09-30） [force]
   ⚠ #2069 解析结果不合规（空名稱/分布塌縮），保留旧数据
 ③ 寫入：命中 -19 / 未匹配 116
   ✔ BCT 持仓
-持仓事务校验：检测到退化 8 只
+持仓事务校验：检测到退化 33 只
   206:top10 缩水 10→1
-  817:分布混入持仓名(2)
-  824:分布混入持仓名(6)
-  827:新增不合规:分布塌缩;分布 2→1
-  1359:新增不合规:分布塌缩;分布 5→0
-  1544:新增不合规:分布塌缩;分布 10→1
-  1979:新增不合规:分布塌缩;分布 12→1
-  2400:新增不合规:分布塌缩;分布 3→0
-已按基金逐条回滚 8 只（其余保留本次抓取结果）
+  226:新增不合规:分布塌缩;分布 12→0;asOf 倒退 2026-09-30→2026-03-31
+  227:新增不合规:分布塌缩;分布 3→0;asOf 倒退 2026-09-30→2026-03-31
+  228:新增不合规:分布塌缩;分布 3→0;asOf 倒退 2026-09-30→2026-03-31
+  229:新增不合规:分布塌缩;分布 3→0;asOf 倒退 2026-09-30→2026-03-31
+  230:新增不合规:分布塌缩;分布 2→0;asOf 倒退 2026-09-30→2026-03-31
+  231:新增不合规:分布塌缩;分布 8→0;asOf 倒退 2026-09-30→2026-03-31
+  232:新增不合规:分布塌缩;top10 缩水 10→3;分布 12→0;asOf 倒退 2026-09-30→2026-03-31
+  233:新增不合规:分布塌缩;分布 10→0;asOf 倒退 2026-09-30→2026-03-31
+  234:新增不合规:分布塌缩;分布 13→0;asOf 倒退 2026-09-30→2026-03-31
+  654:新增不合规:分布塌缩;top10 缩水 10→2;分布 12→0;asOf 倒退 2026-09-30→2026-03-31
+  816:asOf 倒退 2026-06-30→2026-03-31
+  817:asOf 倒退 2026-06-30→2026-03-31;分布混入持仓名(4)
+  818:asOf 倒退 2026-06-30→2026-03-31;分布混入持仓名(2)
+  819:asOf 倒退 2026-06-30→2026-03-31
+  820:asOf 倒退 2026-06-30→2026-03-31
+  821:asOf 倒退 2026-06-30→2026-03-31
+  822:asOf 倒退 2026-06-30→2026-03-31
+  824:asOf 倒退 2026-06-30→2026-03-31;分布混入持仓名(7)
+  825:asOf 倒退 2026-06-30→2026-03-31
+  … 其余 13 只
+已按基金逐条回滚 33 只（其余保留本次抓取结果）
   ⚠ 持仓事务校验：检测到退化，已按基金逐条回滚到抓取前快照
-规范化：补口径标题 184 | 简→繁 0 | 排序 0 | 日期归一 0 | 补 allocSum 184 | 剥离行情字段 0
-持仓校验：合规 410 只 | 合计异常 41 只 | 缺分布 0 只
-  异常明细： 173:98.3 183:98.3 208:32.11 209:59.43 210:16.17 218:100.6 282:98.63 283:98.63 387:88.1 390:84.9 460:97.68 463:96.91 659:95 660:92.6 701:99.4 707:99.4 710:99.4 800:79.4 816:77.52 818:15 819:83.51 820:96.36 821:81.29 822:29.22 824:63.5 825:57.22 826:79.76 896:99.4 999:99.1 1399:96.83 1498:94.36 1533:99.2 1537:99.3 1539:97.4 1543:23.49 1553:99.46 1554:99.46 1819:99.4 1820:99.4 2399:27.62 2401:92.35
+规范化：补口径标题 173 | 简→繁 0 | 排序 0 | 日期归一 0 | 补 allocSum 173 | 剥离行情字段 0
+持仓校验：合规 413 只 | 合计异常 38 只 | 缺分布 0 只
+  异常明细： 173:98.3 183:98.3 208:32.11 209:59.43 210:16.17 218:100.6 282:98.63 283:98.63 387:88.1 390:84.9 460:97.68 463:96.91 659:95 660:92.6 701:99.4 707:99.4 710:99.4 800:79.4 816:77.52 819:83.51 820:96.36 821:81.29 822:98.68 824:63.5 826:79.76 896:99.4 999:99.1 1399:96.83 1498:94.36 1533:99.2 1537:99.3 1539:97.4 1543:102.43 1553:99.46 1554:99.46 1819:99.4 1820:99.4 2401:92.35
 top10 校验：无违规 ✓；其中 6 只官方只披露不足 10 条（非抓取缺陷）：208(9) 209(7) 210(9) 216(8) 460(7) 1543(9)
-[2026-12-03 03:04] 季度持仓刷新结束：成功 52 步，失败 1 步
+[2026-12-03 11:18] 季度持仓刷新结束：成功 66 步，失败 2 步

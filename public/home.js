@@ -1510,14 +1510,14 @@
       + '<div class="inb-rows">'
       + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('受养人') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
+      + '<div class="inb-row"><span>' + tt('学生签证') + '</span><b>' + fmt(c.student || 0) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('同比') + '</span><b class="' + (c.yoyPct >= 0 ? 'up' : 'down') + '">'
       + (c.yoyPct >= 0 ? '+' : '') + c.yoyPct.toFixed(1) + '%</b></div>'
       + '</div></div>'
       + '<div class="inb-right"><div class="inb-legend">' + legend + '</div>' + barsSVG(D.years) + '</div>'
       + '</div>'
-      + '<div class="inb-desc">' + esc(tt('10 分 = ') + D.heatAnchor.lowYear + ' ' + tt('年最低') + '（' + wan(D.heatAnchor.low) + ' ' + tt('宗') + '），'
-        + '90 = ' + D.heatAnchor.highYear + ' ' + tt('年最高') + '（' + wan(D.heatAnchor.high) + ' ' + tt('宗') + '），'
-        + tt('对数刻度，超出只逼近 0 或 100。') + tt('这批人是强积金新增账户的主要来源。')) + '</div>';
+      + '<div class="inb-desc">' + esc(tt('0 分 = 每年 1 万宗，100 分 = 每年 15 万宗（对数刻度）。')
+        + tt('这批人是强积金新增账户的主要来源。')) + '</div>';
   }
 
   fetch('/api/inbound').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
