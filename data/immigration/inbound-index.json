@@ -29,56 +29,43 @@
   }
  ],
  "method": {
-  "formula": "heat = 0.5 × 水平分 + 0.5 × 同比动量分；水平分 = 100/(1+(1/R)^2.2)，R = exp(Σ w·ln(V_c/B_c))",
-  "k": 2.2,
-  "channels": [
-   {
-    "key": "asmtp",
-    "label": "专才（雇主担保）",
-    "weight": 0.32,
-    "base": 2019,
-    "baseValue": 14053
-   },
-   {
-    "key": "iang",
-    "label": "非本地毕业生留港",
-    "weight": 0.26,
-    "base": 2019,
-    "baseValue": 10799
-   },
-   {
-    "key": "ttps",
-    "label": "高才通（2023 起）",
-    "weight": 0.2,
-    "base": 2023,
-    "baseValue": 49737
-   },
-   {
-    "key": "qmas",
-    "label": "优才（打分制）",
-    "weight": 0.12,
-    "base": 2019,
-    "baseValue": 874
-   },
-   {
-    "key": "student",
-    "label": "学生签证",
-    "weight": 0.1,
-    "base": 2019,
-    "baseValue": 41895
-   }
+  "id": "inbound-total-z-v1",
+  "formula": "综合 = (2 × 规模分 + 动量分) / 3；规模分 = S((ln(1+T) − μ)/sₗ)；动量分 = S(g/sᵍ)",
+  "constants": {
+   "mu": 10.440022762986853,
+   "sLevel": 0.7669927394193404,
+   "sGrowth": 0.23548487647715946
+  },
+  "weights": {
+   "level": 2,
+   "momentum": 1
+  },
+  "coreKeys": [
+   "asmtp",
+   "qmas",
+   "iang"
   ],
-  "note": "水平为各渠道相对 2019 的倍数（高才通以 2023 为自身基准）；同比与上年持平记 50 分；水平 50% + 动量 50%"
+  "allKeys": [
+   "asmtp",
+   "qmas",
+   "iang",
+   "ttps"
+  ],
+  "note": "2022–2023 年动量取核心三渠道（高才通尚未形成可比基数）；2016 年无上年数据，动量按 50 参与合成",
+  "frozen": true
  },
  "current": {
   "year": 2025,
-  "heat": 62,
-  "ratio": 1.996,
+  "heat": 65.28,
+  "levelScore": 78.64,
+  "momScore": 38.57,
   "talent": 92953,
   "dependant": 96411,
   "student": 94517,
   "totalInbound": 189364,
-  "yoyPct": -10.4,
+  "yoyPct": -10.38,
+  "comparableYoyPct": -10.38,
+  "momentumAvailable": true,
   "peakYear": 2023,
   "peakTalent": 108552,
   "mix": [
@@ -116,11 +103,16 @@
    "iang": 9289,
    "ttps": 0,
    "student": 29270,
-   "talent": 19966,
    "dependant": 26266,
+   "talent": 19966,
    "totalInbound": 46232,
-   "ratio": 0.678,
-   "heat": 39.9
+   "levelScore": 33.14,
+   "momScore": 50,
+   "heat": 38.76,
+   "yoyPct": null,
+   "comparableYoyPct": null,
+   "momentumAvailable": false,
+   "momentumBasis": "none"
   },
   {
    "year": 2017,
@@ -129,11 +121,16 @@
    "iang": 9331,
    "ttps": 0,
    "student": 32648,
-   "talent": 22123,
    "dependant": 28805,
+   "talent": 22123,
    "totalInbound": 50928,
-   "ratio": 0.785,
-   "heat": 47.3
+   "levelScore": 36.17,
+   "momScore": 60.72,
+   "heat": 44.35,
+   "yoyPct": 10.8,
+   "comparableYoyPct": 10.8,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2018,
@@ -142,11 +139,16 @@
    "iang": 10150,
    "ttps": 0,
    "student": 38728,
-   "talent": 24473,
    "dependant": 26083,
+   "talent": 24473,
    "totalInbound": 50556,
-   "ratio": 0.899,
-   "heat": 50.8
+   "levelScore": 39.26,
+   "momScore": 60.56,
+   "heat": 46.36,
+   "yoyPct": 10.62,
+   "comparableYoyPct": 10.62,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2019,
@@ -155,11 +157,16 @@
    "iang": 10799,
    "ttps": 0,
    "student": 41895,
-   "talent": 25726,
    "dependant": 24908,
+   "talent": 25726,
    "totalInbound": 50634,
-   "ratio": 1,
-   "heat": 51.9
+   "levelScore": 40.82,
+   "momScore": 55.28,
+   "heat": 45.64,
+   "yoyPct": 5.12,
+   "comparableYoyPct": 5.12,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2020,
@@ -168,11 +175,16 @@
    "iang": 7154,
    "ttps": 0,
    "student": 35330,
-   "talent": 15858,
    "dependant": 17383,
+   "talent": 15858,
    "totalInbound": 33241,
-   "ratio": 0.716,
-   "heat": 25.7
+   "levelScore": 26.85,
+   "momScore": 11.36,
+   "heat": 21.69,
+   "yoyPct": -38.36,
+   "comparableYoyPct": -38.36,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2021,
@@ -181,11 +193,16 @@
    "iang": 7259,
    "ttps": 0,
    "student": 43732,
-   "talent": 18328,
    "dependant": 21219,
+   "talent": 18328,
    "totalInbound": 39547,
-   "ratio": 0.84,
-   "heat": 50.6
+   "levelScore": 30.72,
+   "momScore": 64.9,
+   "heat": 42.11,
+   "yoyPct": 15.58,
+   "comparableYoyPct": 15.58,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2022,
@@ -194,11 +211,16 @@
    "iang": 10391,
    "ttps": 875,
    "student": 46821,
-   "talent": 25879,
    "dependant": 28255,
+   "talent": 25879,
    "totalInbound": 54134,
-   "ratio": 1.113,
-   "heat": 64.8
+   "levelScore": 41.01,
+   "momScore": 78.9,
+   "heat": 53.64,
+   "yoyPct": 41.2,
+   "comparableYoyPct": 36.43,
+   "momentumAvailable": true,
+   "momentumBasis": "core"
   },
   {
    "year": 2023,
@@ -207,11 +229,16 @@
    "iang": 26089,
    "ttps": 49737,
    "student": 62079,
-   "talent": 108552,
    "dependant": 114937,
+   "talent": 108552,
    "totalInbound": 223489,
-   "ratio": 2.016,
-   "heat": 90.5
+   "levelScore": 81.84,
+   "momScore": 97.42,
+   "heat": 87.04,
+   "yoyPct": 319.46,
+   "comparableYoyPct": 135.22,
+   "momentumAvailable": true,
+   "momentumBasis": "core"
   },
   {
    "year": 2024,
@@ -220,11 +247,16 @@
    "iang": 25475,
    "ttps": 41057,
    "student": 74466,
-   "talent": 103724,
    "dependant": 108410,
+   "talent": 103724,
    "totalInbound": 212134,
-   "ratio": 2.104,
-   "heat": 65.1
+   "levelScore": 80.95,
+   "momScore": 45.19,
+   "heat": 69.03,
+   "yoyPct": -4.45,
+   "comparableYoyPct": -4.45,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   },
   {
    "year": 2025,
@@ -233,11 +265,16 @@
    "iang": 27630,
    "ttps": 31508,
    "student": 94517,
-   "talent": 92953,
    "dependant": 96411,
+   "talent": 92953,
    "totalInbound": 189364,
-   "ratio": 1.996,
-   "heat": 62
+   "levelScore": 78.64,
+   "momScore": 38.57,
+   "heat": 65.28,
+   "yoyPct": -10.38,
+   "comparableYoyPct": -10.38,
+   "momentumAvailable": true,
+   "momentumBasis": "all"
   }
  ]
 }

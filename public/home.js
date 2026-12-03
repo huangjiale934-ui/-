@@ -1118,7 +1118,7 @@
   }).catch(() => {});
 })();
 
-/* ================= 来港人才热度（2026-12-02）=================
+/* ================= 移民基本面冷热指数（原「来港人才热度」，2026-12-03 改名）=================
    领导口径：想知道「有多少人移居来港」——这批新香港人会开强积金账户，是潜在客户。
    数据：入境处开放数据年度获批宗数（专才/优才/IANG/高才通 + 受养人）。
    0-100 热度：0 = 2020 年疫情低点，100 = 2023 年历史峰值。 */
@@ -1168,7 +1168,7 @@
     const a = Math.PI * (1 - val / 100);
     const x0 = cx + Math.cos(a) * 46, y0 = cy - Math.sin(a) * 46;
     const x1 = cx + Math.cos(a) * (R - 12), y1 = cy - Math.sin(a) * (R - 12);
-    let out = '<svg class="imm-gauge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('来港人才热度')) + '">';
+    let out = '<svg class="imm-gauge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('移民基本面冷热指数')) + '">';
     out += '<path class="imm-track" d="' + arcPath(R - 12, 0, 100, cx, cy) + '"/>';
     for (let i = 0; i < 5; i++) {
       out += '<path class="imm-band" d="' + arcPath(R - 12, i * 20 + 0.6, (i + 1) * 20 - 0.6, cx, cy) + '" stroke="' + BAND[i] + '"/>';
@@ -1193,7 +1193,7 @@
     const Y = function (v) { return padT + ih * (1 - v / top); };
     const bw = (iw / years.length) * 0.56;
 
-    let s2 = '<svg class="inb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('来港人才热度')) + '">';
+    let s2 = '<svg class="inb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(tt('移民基本面冷热指数')) + '">';
     [0, 0.5, 1].forEach(function (p) {
       const v = top * p;
       s2 += '<line class="inb-grid" x1="' + padL + '" y1="' + fx(Y(v)) + '" x2="' + (W - padR) + '" y2="' + fx(Y(v)) + '"/>';
@@ -1232,6 +1232,8 @@
       + '<div class="inb-rows">'
       + '<div class="inb-row"><span>' + c.year + ' ' + tt('人才获批合计') + '</span><b>' + fmt(c.talent) + ' ' + tt('宗') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('受养人合计') + '</span><b>' + fmt(c.dependant) + ' ' + tt('宗') + '</b></div>'
+      + '<div class="inb-row"><span>' + tt('规模分') + '</span><b>' + c.levelScore.toFixed(1) + '</b></div>'
+      + '<div class="inb-row"><span>' + tt('同比动量分') + '</span><b>' + (c.momentumAvailable ? c.momScore.toFixed(1) : '—') + '</b></div>'
       + '<div class="inb-row"><span>' + tt('同比') + '</span><b class="' + (c.yoyPct >= 0 ? 'up' : 'down') + '">'
       + (c.yoyPct >= 0 ? '+' : '') + c.yoyPct.toFixed(1) + '%</b></div>'
       + '</div></div>'

@@ -403,6 +403,8 @@
 '与 2019 年以来均值': 'vs. the 2019-onwards average',
 '相差': 'differs by',
 '移民指数': 'Migration index',
+'同比动量分': 'Momentum score',
+'规模分': 'Level score',
 '数据来源：香港特别行政区政府入境事务处《签证统计》年度获批宗数，次年首季公布，滞后约 3–6 个月；受养人单列，不计入指数。': 'Source: IMMD annual approvals (ASMTP, QMAS, TTPS, IANG, student visas). Published in Q1 of the following year, 3-6 months lag. Dependants are excluded.',
 '数据：入境处年度获批宗数（专才、优才、高才通、非本地毕业生、学生签证），受养人单列不计入指数；次年首季公布，滞后约 3–6 个月。': 'Source: IMMD annual approvals (ASMTP, QMAS, TTPS, IANG, student visas); dependants excluded. Published in Q1 of the following year, about 3-6 months lag.',
 '受养人合计': 'Dependants',
