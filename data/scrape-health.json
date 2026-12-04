@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796320801426,
+ "updatedAt": 1796348927313,
  "day": "2026-12-04",
  "summary": {
   "total": 24,
@@ -57,7 +57,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -81,7 +81,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -93,7 +93,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-01",
-   "rawBytes": 45401
+   "asOf": "2026-12-02",
+   "rawBytes": 45413
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-01",
-   "rawBytes": 36565
+   "asOf": "2026-12-02",
+   "rawBytes": 36571
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-01",
-   "rawBytes": 37657
+   "asOf": "2026-12-02",
+   "rawBytes": 37662
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
-   "rawBytes": 18934
+   "asOf": "2026-12-02",
+   "rawBytes": 18940
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-01",
-   "rawBytes": 13632
+   "asOf": "2026-12-02",
+   "rawBytes": 13637
   },
   {
    "key": "BCT-Industry",
@@ -177,8 +177,8 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-01",
-   "rawBytes": 20133
+   "asOf": "2026-12-02",
+   "rawBytes": 20135
   },
   {
    "key": "SunLife",
@@ -189,7 +189,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 31,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-01",
-   "rawBytes": 462321
+   "asOf": "2026-12-02",
+   "rawBytes": 462315
   },
   {
    "key": "YF",
@@ -213,7 +213,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -225,7 +225,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -261,7 +261,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "rawBytes": 0
   },
   {
@@ -273,7 +273,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 39,
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-01",
    "rawBytes": 0
   },
   {
