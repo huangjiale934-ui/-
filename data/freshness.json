@@ -1,37 +1,40 @@
 {
- "checkedAt": "2026-12-04T01:59:35.460Z",
- "checkedAtHKT": "2026-12-04 09:59:35",
- "ok": true,
- "problems": [],
+ "checkedAt": "2026-12-04T23:21:50.944Z",
+ "checkedAtHKT": "2026-12-05 07:21:50",
+ "ok": false,
+ "problems": [
+  "WorkBuddy 站 净值落后参考源：本站 2026-12-02 < BCT 2026-12-03",
+  "GitHub 站 净值落后参考源：本站 2026-12-02 < BCT 2026-12-03"
+ ],
  "detail": {
   "A": {
    "navLatest": "2026-12-02",
    "count": 451,
-   "updatedAt": 1796307249864,
+   "updatedAt": 1796358577542,
    "build": "2026-12-03-an",
    "status": {
     "phase": "done",
-    "step": "全部完成",
-    "day": "2026-12-03",
-    "finishedAt": "2026-12-",
+    "step": "早晨净值更新完成",
+    "finishedAt": "12:30",
+    "day": "2026-12-04",
     "host": "workbuddy"
    }
   },
   "B": {
    "navLatest": "2026-12-02",
    "count": 451,
-   "updatedAt": 1796321701588,
+   "updatedAt": 1796349575519,
    "build": "2026-12-04-an",
    "status": {
     "phase": "done",
-    "step": "全量更新完成",
-    "finishedAt": "02:15",
+    "step": "早晨净值更新完成",
+    "finishedAt": "09:59",
     "day": "2026-12-04",
     "host": "github"
    }
   },
-  "referenceLatest": "2026-12-02",
-  "today": "2026-12-04",
+  "referenceLatest": "2026-12-03",
+  "today": "2026-12-05",
   "WorkBuddy 站_planLag": 24,
   "GitHub 站_planLag": 2,
   "issues": [
