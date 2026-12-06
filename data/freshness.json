@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-05T22:56:32.793Z",
- "checkedAtHKT": "2026-12-06 06:56:32",
+ "checkedAt": "2026-12-06T23:19:22.357Z",
+ "checkedAtHKT": "2026-12-07 07:19:22",
  "ok": false,
  "problems": [
-  "WorkBuddy 站 数据时间已 42 小时未更新",
+  "WorkBuddy 站 数据时间已 67 小时未更新",
   "WorkBuddy 站 净值落后参考源：本站 2026-12-02 < BCT 2026-12-03",
   "两站净值日不一致（本站落后参考源）：2026-12-02 vs 2026-12-03"
  ],
@@ -24,24 +24,31 @@
   "B": {
    "navLatest": "2026-12-03",
    "count": 451,
-   "updatedAt": 1796426511035,
-   "build": "2026-12-05-an",
+   "updatedAt": 1796511392885,
+   "build": "2026-12-06-an",
    "status": {
     "phase": "done",
     "step": "全量更新完成",
-    "finishedAt": "07:21",
-    "day": "2026-12-05",
+    "finishedAt": "06:56",
+    "day": "2026-12-06",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-03",
-  "today": "2026-12-06",
+  "today": "2026-12-07",
   "WorkBuddy 站_planLag": 24,
-  "GitHub 站_planLag": 12,
   "issues": [
    {
     "level": "warn",
+    "text": "季度链路未完成：恒生FFS 下载失败"
+   },
+   {
+    "level": "warn",
     "text": "季度链路未完成：p24 目及基金：未匹配清单"
+   },
+   {
+    "level": "warn",
+    "text": "季度链路未完成：海通便覽下載失敗（官网列表页未给出 PDF，下次再试）"
    },
    {
     "level": "warn",
