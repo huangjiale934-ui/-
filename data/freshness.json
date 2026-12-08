@@ -1,41 +1,38 @@
 {
- "checkedAt": "2026-12-08T03:04:52.788Z",
- "checkedAtHKT": "2026-12-08 11:04:52",
- "ok": false,
- "problems": [
-  "WorkBuddy 站 净值落后参考源：本站 2026-12-03 < BCT 2026-12-04",
-  "两站净值日不一致（本站落后参考源）：2026-12-03 vs 2026-12-04"
- ],
+ "checkedAt": "2026-12-08T19:58:43.874Z",
+ "checkedAtHKT": "2026-12-09 03:58:43",
+ "ok": true,
+ "problems": [],
  "detail": {
   "A": {
-   "navLatest": "2026-12-03",
+   "navLatest": "2026-12-07",
    "count": 451,
-   "updatedAt": 1796611347422,
+   "updatedAt": 1796745382206,
    "build": "2026-12-03-an",
    "status": {
-    "phase": "running",
-    "step": "5.55\\9 宏利最新点补齐 C;C:\\Users\\11718\\AppData\\Local\\Programs\\WorkBuddy\\versions\\5.12.3\\resources\\vendor\\PortableGit\\Users\\11718\\.workbuddy-ai\\binaries\\python\\envs\\def",
+    "phase": "done",
+    "step": "全部完成",
     "day": "2026-12-08",
+    "finishedAt": "2026-12-",
     "host": "workbuddy"
    }
   },
   "B": {
    "navLatest": "2026-12-04",
    "count": 451,
-   "updatedAt": 1796636656091,
-   "build": "2026-12-07-an",
+   "updatedAt": 1796699095258,
+   "build": "2026-12-08-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "17:44",
-    "day": "2026-12-07",
+    "step": "全量更新完成",
+    "finishedAt": "11:04",
+    "day": "2026-12-08",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-04",
-  "today": "2026-12-08",
-  "WorkBuddy 站_planLag": 12,
-  "GitHub 站_planLag": 12,
+  "today": "2026-12-09",
+  "WorkBuddy 站_planLag": 5,
   "issues": [
    {
     "level": "warn",
@@ -44,10 +41,6 @@
    {
     "level": "warn",
     "text": "季度链路未完成：p24 目及基金：未匹配清单"
-   },
-   {
-    "level": "warn",
-    "text": "季度链路未完成：海通便覽下載失敗（官网列表页未给出 PDF，下次再试）"
    },
    {
     "level": "warn",
