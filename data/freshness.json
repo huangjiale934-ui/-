@@ -1,27 +1,41 @@
 {
- "checkedAt": "2026-12-07T09:44:16.016Z",
- "checkedAtHKT": "2026-12-07 17:44:16",
+ "checkedAt": "2026-12-08T03:04:52.788Z",
+ "checkedAtHKT": "2026-12-08 11:04:52",
  "ok": false,
  "problems": [
-  "WorkBuddy 站状态接口不可用：timeout"
+  "WorkBuddy 站 净值落后参考源：本站 2026-12-03 < BCT 2026-12-04",
+  "两站净值日不一致（本站落后参考源）：2026-12-03 vs 2026-12-04"
  ],
  "detail": {
-  "B": {
+  "A": {
    "navLatest": "2026-12-03",
    "count": 451,
-   "updatedAt": 1796599162421,
+   "updatedAt": 1796611347422,
+   "build": "2026-12-03-an",
+   "status": {
+    "phase": "running",
+    "step": "5.55\\9 宏利最新点补齐 C;C:\\Users\\11718\\AppData\\Local\\Programs\\WorkBuddy\\versions\\5.12.3\\resources\\vendor\\PortableGit\\Users\\11718\\.workbuddy-ai\\binaries\\python\\envs\\def",
+    "day": "2026-12-08",
+    "host": "workbuddy"
+   }
+  },
+  "B": {
+   "navLatest": "2026-12-04",
+   "count": 451,
+   "updatedAt": 1796636656091,
    "build": "2026-12-07-an",
    "status": {
     "phase": "done",
-    "step": "全量更新完成",
-    "finishedAt": "07:19",
+    "step": "早晨净值更新完成",
+    "finishedAt": "17:44",
     "day": "2026-12-07",
     "host": "github"
    }
   },
-  "referenceLatest": "2026-12-03",
-  "today": "2026-12-07",
-  "GitHub 站_planLag": 14,
+  "referenceLatest": "2026-12-04",
+  "today": "2026-12-08",
+  "WorkBuddy 站_planLag": 12,
+  "GitHub 站_planLag": 12,
   "issues": [
    {
     "level": "warn",

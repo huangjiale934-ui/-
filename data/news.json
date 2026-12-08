@@ -1,8 +1,13 @@
 {
- "updatedAt": 1796510691377,
+ "updatedAt": 1796698633019,
  "source": "積金局「新聞稿」",
  "sourceUrl": "https://www.mpfa.org.hk/tc/info-centre/press-releases",
  "items": [
+  {
+   "date": "06/12/2026",
+   "title": "積金局主席網誌 - 全球專家雲集香江 共商強化退休保障",
+   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20261206"
+  },
   {
    "date": "03/12/2026",
    "title": "積金局歡迎法庭就未經註冊推銷強積金的裁決",
@@ -87,11 +92,6 @@
    "date": "29/07/2026",
    "title": "平機會與積金局聯手促進不同種族人士平等機會和財務健康",
    "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260729"
-  },
-  {
-   "date": "26/07/2026",
-   "title": "積金局主席網誌 - 加強核實 保障成員",
-   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260726"
   }
  ]
 }

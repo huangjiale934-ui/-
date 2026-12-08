@@ -1,6 +1,6 @@
 {
- "updatedAt": 1796635959707,
- "day": "2026-12-07",
+ "updatedAt": 1796698439814,
+ "day": "2026-12-08",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -33,7 +33,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-04",
    "rawBytes": 0
   },
   {
@@ -45,7 +45,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-04",
    "rawBytes": 0
   },
   {
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-03",
-   "rawBytes": 45401
+   "asOf": "2026-12-04",
+   "rawBytes": 45416
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-03",
-   "rawBytes": 36567
+   "asOf": "2026-12-04",
+   "rawBytes": 36573
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-03",
-   "rawBytes": 37661
+   "asOf": "2026-12-04",
+   "rawBytes": 37670
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-03",
-   "rawBytes": 18934
+   "asOf": "2026-12-04",
+   "rawBytes": 18940
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-03",
-   "rawBytes": 13632
+   "asOf": "2026-12-04",
+   "rawBytes": 13638
   },
   {
    "key": "BCT-Industry",
@@ -177,8 +177,8 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-03",
-   "rawBytes": 20132
+   "asOf": "2026-12-04",
+   "rawBytes": 20137
   },
   {
    "key": "SunLife",
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-03",
-   "rawBytes": 462406
+   "asOf": "2026-12-04",
+   "rawBytes": 461426
   },
   {
    "key": "YF",
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-02",
+   "asOf": "2026-12-04",
    "rawBytes": 0
   },
   {
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-11-23",
-   "summary": {
-    "total": 24,
-    "ok": 23,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 1,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-11-24",
    "summary": {
@@ -473,6 +460,19 @@
   },
   {
    "day": "2026-12-07",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-08",
    "summary": {
     "total": 24,
     "ok": 24,
