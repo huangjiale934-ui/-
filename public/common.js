@@ -175,8 +175,10 @@ window.mpfSortSchemes = function (arr) {
   const rank = function (s) {
     const t = String(s || '');
     if (t.indexOf('宏利') >= 0) return 0;
-    if (t.indexOf('銀聯') >= 0 || t.indexOf('银联') >= 0) return 1;
-    return 2;
+    /* 2026-12-09（用户要求）：BCT積金之選合作最深，紧随宏利之后 */
+    if (t.indexOf('積金之選') >= 0 || t.indexOf('积金之选') >= 0) return 1;
+    if (t.indexOf('銀聯') >= 0 || t.indexOf('银联') >= 0) return 2;
+    return 3;
   };
   return (arr || []).slice().sort(function (a, b) {
     return rank(a) - rank(b) || String(a).localeCompare(String(b), 'zh-Hans-CN');
