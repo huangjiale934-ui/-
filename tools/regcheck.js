@@ -2287,7 +2287,7 @@ chk('导出中心·⑬只保留本站口径（积金局导出已下线）', (fun
   try {
     const e = fs.readFileSync(path.join(__dirname, '..', 'public', 'export-center.js'), 'utf8');
     return e.indexOf('data-mode=\"mpfa\"') < 0 && e.indexOf('mpfaCols') < 0 && e.indexOf('mfields') < 0 &&
-      /仅选择已更新至 \{d\} 的 \{n\} 只基金/.test(e) && /MPF数据导出_/.test(e) &&
+      /仅显示已更新至 \{d\} 的 \{n\} 只基金/.test(e) && /MPF数据导出_/.test(e) &&
       /if \(!ST\.fields\.size\)/.test(e) && /ST\.fields\.size \+ ST\.extra\.size/.test(e);
   } catch (err) { return false; }
 })());
@@ -2352,7 +2352,7 @@ chk('导出中心·⑮去掉口径按钮 + 净值文案一行', (function () {
   try {
     const e = fs.readFileSync(path.join(__dirname, '..', 'public', 'export-center.js'), 'utf8');
     return e.indexOf('ec-mode') < 0 && e.indexOf('data-mode=') < 0 &&
-      /仅选择已更新至 \{d\} 的 \{n\} 只基金/.test(e);
+      /仅显示已更新至 \{d\} 的 \{n\} 只基金/.test(e);
   } catch (err) { return false; }
 })());
 chk('样式·①侧栏恢复原始尺寸（用户已撤回缩小）', (function () {
@@ -2389,12 +2389,13 @@ chk('调度·③季度判定（月份递增频率 + 95% 完成即停 + HKT）', 
       /Date\.now\(\) \+ 8 \* 3600e3/.test(q) && /getUTCDay\(\)/.test(q);
   } catch (err) { return false; }
 })());
-chk('调度·④GitHub 两班（00:00 全量 / 09:00 轻量）+ 判定只认 cron 标记', (function () {
+chk('调度·④GitHub 两班（全量 + 轻量）+ 判定只认 cron 标记', (function () {
   try {
     const w = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'deploy.yml'), 'utf8');
-    /* 2026-11-23：判定不再手写第二份 cron 字符串（11-21 事故根因），
-       改为从本文件读 `# full` / `# light` 标记；缺失即 job 失败，不静默降级。 */
-    return /cron: '0 16 \* \* \*'\s*# full/.test(w) && /cron: '0 1 \* \* 1-5'\s*# light/.test(w) &&
+    /* 2026-11-23：判定不再手写第二份 cron 字符串（11-21 事故根因），改为从本文件读标记。
+       2026-12-08：cron 改为避开整点与 UTC 高峰，断言不再写死具体时间，
+       只校验「两行带标记的 cron 都存在」且判定逻辑仍从文件读标记。 */
+    return /cron: '[\d\s*,-]+'\s*# full/.test(w) && /cron: '[\d\s*,-]+'\s*# light/.test(w) &&
       /# \*full/.test(w) && /# \*light/.test(w) &&
       !/github\.event\.schedule == '\d/.test(w) &&
       /pages1/.test(w);

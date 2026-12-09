@@ -139,7 +139,8 @@
   };
 
   /* ---------- 筛选 ---------- */
-  function filtered() {
+  function filtered(opts) {
+    const ignoreNav = !!(opts && opts.ignoreNav);
     /* 2026-11-26：简繁归一后再比，避免简体输入搜不到繁体基金名 */
     const kw = (window.toSimp ? window.toSimp(ST.kw.trim()) : ST.kw.trim()).toLowerCase();
     const latest = latestNav();
@@ -150,7 +151,7 @@
       if (real.length && real.indexOf(x.trustee) < 0) return false;
       if (ST.cat.size && !ST.cat.has(catOf(x))) return false;
       if (ST.scheme.size && !ST.scheme.has(x.scheme)) return false;
-      if (ST.navOnly && x.navAsOf !== latest) return false;
+      if (!ignoreNav && ST.navOnly && x.navAsOf !== latest) return false;
       if (kw) {
         const hayRaw = nameOf(x) + ' ' + (x.scheme || '') + ' ' + (x.trustee || '');
         const hay = (window.toSimp ? window.toSimp(hayRaw) : hayRaw).toLowerCase();
@@ -435,23 +436,24 @@
     const lab = $('#ecNavOnlyLab');
     if (!lab) return;
     if (isIdx()) {
-      const rows = idxRows();
+      const rows = filtered({ ignoreNav: true });
       const latest = rows.reduce((m, r) => (r.st && r.st.asOf > m ? r.st.asOf : m), '');
       const n = rows.filter((r) => r.st && r.st.asOf === latest).length;
       lab.textContent = n
-        ? TQ('仅选择已更新至 {d} 的 {n} 只指数', { d: latest, n })
-        : TT('仅选择最新日期的指数');
+        ? TQ('仅显示已更新至 {d} 的 {n} 只指数', { d: latest, n })
+        : TT('仅显示最新日期的指数');
       const cb = $('#ecNavOnly');
       if (cb) cb.disabled = false;
       return;
     }
-    const all = rowsAll();
+    /* 2026-12-09（用户报 bug）：原来用 rowsAll()，筛了计划仍显示全站 395 只。
+       改为在当前筛选结果上计数（忽略 navOnly 本身，否则会自指为 0）。 */
+    const all = filtered({ ignoreNav: true });
     const latest = latestNav() || '';
     const n = all.filter((x) => x.navAsOf === latest).length;
-    const rest = all.length - n;
     lab.textContent = n
-      ? TQ('仅选择已更新至 {d} 的 {n} 只基金', { d: latest, n })
-      : TT('仅选择最新净值日的基金');
+      ? TQ('仅显示已更新至 {d} 的 {n} 只基金', { d: latest, n })
+      : TT('仅显示最新净值日的基金');
   }
 
   function syncSel() {
