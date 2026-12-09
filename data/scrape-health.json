@@ -1,6 +1,6 @@
 {
- "updatedAt": 1796787984571,
- "day": "2026-12-09",
+ "updatedAt": 1796856280071,
+ "day": "2026-12-10",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-07",
-   "rawBytes": 45413
+   "asOf": "2026-12-08",
+   "rawBytes": 45397
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-07",
-   "rawBytes": 36571
+   "asOf": "2026-12-08",
+   "rawBytes": 36559
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-07",
-   "rawBytes": 37662
+   "asOf": "2026-12-08",
+   "rawBytes": 37647
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-07",
-   "rawBytes": 18937
+   "asOf": "2026-12-08",
+   "rawBytes": 18930
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-07",
-   "rawBytes": 13637
+   "asOf": "2026-12-08",
+   "rawBytes": 13630
   },
   {
    "key": "BCT-Industry",
@@ -177,8 +177,8 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-07",
-   "rawBytes": 20137
+   "asOf": "2026-12-08",
+   "rawBytes": 20131
   },
   {
    "key": "SunLife",
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-07",
-   "rawBytes": 460959
+   "asOf": "2026-12-08",
+   "rawBytes": 461146
   },
   {
    "key": "YF",
@@ -237,7 +237,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-11-25",
-   "summary": {
-    "total": 24,
-    "ok": 23,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 1,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-11-26",
    "summary": {
@@ -473,6 +460,19 @@
   },
   {
    "day": "2026-12-09",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-10",
    "summary": {
     "total": 24,
     "ok": 24,

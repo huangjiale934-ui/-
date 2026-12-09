@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796788450674,
+ "updatedAt": 1796856672361,
  "days": [
   {
    "date": "2026-11-23",
@@ -291,6 +291,40 @@
    "drift": false,
    "changes": [],
    "prevDate": "2026-12-08",
+   "prev": {
+    "na": 1,
+    "unmatched": 0,
+    "verified": 450
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "total": 453,
+   "verified": 450,
+   "na": 1,
+   "unmatched": 2,
+   "pending": 0,
+   "naIds": [
+    "365"
+   ],
+   "unmatchedIds": [
+    "2519",
+    "2520"
+   ],
+   "drift": true,
+   "changes": [
+    {
+     "type": "+unmatched",
+     "id": "2519",
+     "name": "環球退休收益基金"
+    },
+    {
+     "type": "+unmatched",
+     "id": "2520",
+     "name": "環球退休收益基金"
+    }
+   ],
+   "prevDate": "2026-12-09",
    "prev": {
     "na": 1,
     "unmatched": 0,

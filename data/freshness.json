@@ -1,18 +1,20 @@
 {
- "checkedAt": "2026-12-09T03:58:11.837Z",
- "checkedAtHKT": "2026-12-09 11:58:11",
- "ok": true,
- "problems": [],
+ "checkedAt": "2026-12-09T22:57:22.769Z",
+ "checkedAtHKT": "2026-12-10 06:57:22",
+ "ok": false,
+ "problems": [
+  "GitHub 站 净值落后参考源：本站 2026-12-07 < BCT 2026-12-08"
+ ],
  "detail": {
   "A": {
-   "navLatest": "2026-12-07",
+   "navLatest": "2026-12-08",
    "count": 451,
-   "updatedAt": 1796786434515,
-   "build": "2026-12-03-an",
+   "updatedAt": 1796826370020,
+   "build": "2026-12-09-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "11:18",
+    "step": "全部完成",
+    "finishedAt": "2026-12-09 22:36",
     "day": "2026-12-09",
     "host": "workbuddy"
    }
@@ -20,19 +22,19 @@
   "B": {
    "navLatest": "2026-12-07",
    "count": 451,
-   "updatedAt": 1796759923952,
-   "build": "2026-12-09-an",
+   "updatedAt": 1796788691921,
+   "build": "2026-12-10-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "03:58",
+    "step": "全量更新完成",
+    "finishedAt": "11:58",
     "day": "2026-12-09",
     "host": "github"
    }
   },
-  "referenceLatest": "2026-12-07",
-  "today": "2026-12-09",
-  "WorkBuddy 站_planLag": 5,
+  "referenceLatest": "2026-12-08",
+  "today": "2026-12-10",
+  "WorkBuddy 站_planLag": 7,
   "issues": [
    {
     "level": "warn",
@@ -41,6 +43,10 @@
    {
     "level": "warn",
     "text": "季度链路未完成：p24 目及基金：未匹配清单"
+   },
+   {
+    "level": "warn",
+    "text": "状态漂移：[object Object]；[object Object]"
    },
    {
     "level": "warn",
