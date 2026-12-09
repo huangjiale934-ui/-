@@ -43,6 +43,7 @@ def load_ids():
     with io.open(IDS, encoding='utf-8') as f:
         doc = json.load(f)
     gs = doc.get('gs') or {}
+    rc = doc.get('rc') or {}
     with io.open(os.path.join(ROOT, 'data', 'funds.json'), encoding='utf-8') as f:
         funds = json.load(f)['funds']
     by_name = {}
@@ -51,6 +52,11 @@ def load_ids():
             n = _norm(f.get(key))
             if n:
                 by_name.setdefault(n, f['id'])
+        # 带单位的写法：rc 的键是「基金名 - 單位X」
+        base = f.get('fundBase') or f.get('fund') or ''
+        unit = f.get('unit') or ''
+        if unit and '單位' not in base and '单位' not in base:
+            by_name.setdefault(_norm(base + ' - 單位' + unit), f['id'])
     pairs, miss = [], []
     for name, code in gs.items():
         fid = by_name.get(_norm(name))
@@ -58,6 +64,10 @@ def load_ids():
             pairs.append((fid, code))
         else:
             miss.append(name)
+    for name, code in rc.items():
+        fid = by_name.get(_norm(name))
+        if fid:
+            pairs.append((fid, code))
     if miss:
         print('  未匹配基金名 %d 个（示例：%s）' % (len(miss), miss[:2]))
     return pairs
