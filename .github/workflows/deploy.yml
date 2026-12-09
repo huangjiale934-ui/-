@@ -295,6 +295,7 @@ jobs:
           node tools/health-check.js --local || echo "!! health-check 有告警（不影响发布）"
           # 2026-11-23（用户要求：解决不了的必须告诉我）：把本班没自动解决的事汇总，
           # critical 进下面的告警邮件，warn 随邮件附上；同时写 Actions 的 Step Summary。
+          node tools/stale-guard.js || echo "!! 有數據超期（見上方明細）"
           node tools/run-issues.js --print || true
 
       # 2026-11-18（用户要求）：跑完立刻自检新鲜度，落后就发邮件（仅定时/手动数据班次）

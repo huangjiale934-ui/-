@@ -339,6 +339,7 @@ soft_step "9.93/9 身份证预约配额快照（逐日累积）" "$PY" tools/imm
 soft_step "9.92/9 来港人才热度（入境处年度获批）" node tools/inbound-index.js
 soft_step "9.91/9 移民基本面指数（B70 + A30 合成）" node tools/immigration-index.js
 # 2026-11-23（用户要求）：每晚把「没自动解决的事」汇成清单——critical 进邮件，warn 随邮件附上。
+step "9.96/9 数据陈旧闸门" node tools/stale-guard.js || echo "!! 有数据超期（见上方明细）"
 soft_step "9.93/9 遗留问题汇总" node tools/run-issues.js --print
 # 2026-11-19（8.0 交接验收发现）：9.5 的补抓会把 2 位净值写回 funds（AMTD 经 etnet 锚定，
 # 如 22.42），而 8.45 的 nav-round4 早已跑过 → predeploy 报「净值与历史末点不一致：16 条」
