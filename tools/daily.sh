@@ -171,6 +171,7 @@ soft_step "1.05/9 抓取节点监控" node tools/scrape-health.js
 soft_step "3.6/9 積金局新聞稿" "$PY" news_fetch.py
 # 2026-10-26 新增：持仓写入事务——BCT / 资产分布两步会整条覆盖 holdings 条目，
 # 解析退化（空名称/分布塌缩）过去要人工 diff 回滚，这里抓取前快照、写后自动判定并回滚。
+step "2.9/9 宏利季度概覽 PDF（自动检测新季）" "$PY" tools/parse-manulife-qpdf.py "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/fund-price/mpf-quarterly-fund-fact-sheet.pdf" --write || echo "!! 宏利 PDF 解析失败（保留旧持仓）"
 node tools/holdings-txn.js save
 soft_step "4/9 BCT 便览持仓" "$PY" bct_ffs_auto.py
 soft_step "5/9 资产分布解析" "$PY" alloc_fill.py

@@ -266,6 +266,7 @@ jobs:
           # 避免「坏数据已落盘、守卫只告警」的旧问题在云端复现
           if [ "${{ steps.mode.outputs.light }}" = "0" ]; then
             node tools/holdings-txn.js check --restore || echo "!! 檢測到持倉退化，已回滾到抓取前快照"
+          python tools/parse-manulife-qpdf.py "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/fund-price/mpf-quarterly-fund-fact-sheet.pdf" --write || echo "!! 宏利 PDF 解析失敗（保留舊持倉）"
             node tools/holdings-normalize.js
             node tools/holdings-guard.js --fix   # 2026-11-13：--fix 让 allocIncomplete/allocSum 跟随实际合计落库
           fi
