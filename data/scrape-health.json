@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796759085581,
+ "updatedAt": 1796787984571,
  "day": "2026-12-09",
  "summary": {
   "total": 24,
@@ -33,7 +33,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -45,7 +45,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -57,7 +57,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -81,7 +81,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -93,7 +93,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-04",
-   "rawBytes": 45416
+   "asOf": "2026-12-07",
+   "rawBytes": 45413
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-04",
-   "rawBytes": 36573
+   "asOf": "2026-12-07",
+   "rawBytes": 36571
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-04",
-   "rawBytes": 37670
+   "asOf": "2026-12-07",
+   "rawBytes": 37662
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-04",
-   "rawBytes": 18940
+   "asOf": "2026-12-07",
+   "rawBytes": 18937
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-04",
-   "rawBytes": 13638
+   "asOf": "2026-12-07",
+   "rawBytes": 13637
   },
   {
    "key": "BCT-Industry",
@@ -177,7 +177,7 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 20137
   },
   {
@@ -189,7 +189,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 31,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-04",
-   "rawBytes": 461394
+   "asOf": "2026-12-07",
+   "rawBytes": 460959
   },
   {
    "key": "YF",
@@ -213,7 +213,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -225,7 +225,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -249,7 +249,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 23,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -261,7 +261,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-04",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -273,7 +273,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 39,
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-04",
    "rawBytes": 0
   },
   {

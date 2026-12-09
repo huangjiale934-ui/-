@@ -1,8 +1,13 @@
 {
- "updatedAt": 1796698633019,
+ "updatedAt": 1796788186355,
  "source": "積金局「新聞稿」",
  "sourceUrl": "https://www.mpfa.org.hk/tc/info-centre/press-releases",
  "items": [
+  {
+   "date": "08/12/2026",
+   "title": "2026年度「私營退休金環球論壇」揭幕",
+   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20261208"
+  },
   {
    "date": "06/12/2026",
    "title": "積金局主席網誌 - 全球專家雲集香江 共商強化退休保障",
@@ -87,11 +92,6 @@
    "date": "18/08/2026",
    "title": "積金局發表2026年6月號《強制性公積金計劃統計摘要》季刊",
    "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260818"
-  },
-  {
-   "date": "29/07/2026",
-   "title": "平機會與積金局聯手促進不同種族人士平等機會和財務健康",
-   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260729"
   }
  ]
 }
