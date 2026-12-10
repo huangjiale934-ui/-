@@ -1,8 +1,13 @@
 {
- "updatedAt": 1796825355233,
+ "updatedAt": 1796903159582,
  "source": "積金局「新聞稿」",
  "sourceUrl": "https://www.mpfa.org.hk/tc/info-centre/press-releases",
  "items": [
+  {
+   "date": "10/12/2026",
+   "title": "約100名全球退休金監管機構代表參與「積金易」專題工作坊",
+   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20261210"
+  },
   {
    "date": "09/12/2026",
    "title": "積金局執行董事（政策）當選為國際退休金監管機構組織副主席",
@@ -87,11 +92,6 @@
    "date": "30/08/2026",
    "title": "積金局主席網誌 - 強積金 – 有效的退休保障",
    "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260830"
-  },
-  {
-   "date": "27/08/2026",
-   "title": "第一期GenA.I.沙盒++參與者名單",
-   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260827"
   }
  ]
 }

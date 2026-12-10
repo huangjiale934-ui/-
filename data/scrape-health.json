@@ -1,15 +1,15 @@
 {
- "updatedAt": 1796900302455,
+ "updatedAt": 1796902974816,
  "day": "2026-12-10",
  "summary": {
   "total": 24,
-  "ok": 23,
+  "ok": 24,
   "structMiss": 0,
   "empty": 0,
   "missing": 0,
   "failed": 0,
   "notRendered": 0,
-  "degraded": 1
+  "degraded": 0
  },
  "sources": [
   {
@@ -21,8 +21,8 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-07-31",
-   "rawBytes": 17647
+   "asOf": "2026-12-08",
+   "rawBytes": 1504
   },
   {
    "key": "HSBC",
@@ -33,7 +33,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 21,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -45,7 +45,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 21,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-07",
+   "asOf": "2026-12-08",
    "rawBytes": 0
   },
   {
@@ -142,7 +142,7 @@
    "detail": "",
    "count": 28,
    "asOf": "2026-12-08",
-   "rawBytes": 37812
+   "rawBytes": 37647
   },
   {
    "key": "BCT-Smart",
@@ -166,7 +166,7 @@
    "detail": "",
    "count": 10,
    "asOf": "2026-12-08",
-   "rawBytes": 13795
+   "rawBytes": 13630
   },
   {
    "key": "BCT-Industry",
@@ -197,12 +197,12 @@
    "label": "友邦強積金優選計劃（友邦信托）",
    "file": "AIA.html",
    "p": "aiaTable",
-   "status": "degraded",
-   "node": "抓取",
-   "detail": "渲染/下载无效（已重试 1 次），本次沿用旧文件",
+   "status": "ok",
+   "node": "",
+   "detail": "",
    "count": 20,
    "asOf": "2026-12-08",
-   "rawBytes": 473072
+   "rawBytes": 461357
   },
   {
    "key": "YF",
@@ -249,7 +249,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 23,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -273,7 +273,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 39,
-   "asOf": "2026-12-07",
+   "asOf": "2026-12-08",
    "rawBytes": 0
   },
   {
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -475,13 +475,13 @@
    "day": "2026-12-10",
    "summary": {
     "total": 24,
-    "ok": 23,
+    "ok": 24,
     "structMiss": 0,
     "empty": 0,
     "missing": 0,
     "failed": 0,
     "notRendered": 0,
-    "degraded": 1
+    "degraded": 0
    }
   }
  ]
