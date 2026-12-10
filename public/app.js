@@ -438,9 +438,17 @@
     (window.mpfSortTrustees ? window.mpfSortTrustees(uniq(f.map((x) => x.trustee))) : uniq(f.map((x) => x.trustee)))
       .forEach((v, i) => { trank[v] = i; });
     const schemes = uniq(pool.map((x) => x.scheme)).filter(Boolean).sort((a, b) => {
+      /* 2026-12-10（用户要求）：BCT「積金之選」是公司最常用计划，必须紧随宏利之后、
+         排在其它所有计划之前。这里先按「计划级」优先级，再按受托人，再按名称。 */
+      const srank = (v) => {
+        const t = String(v || '');
+        if (t.indexOf('宏利') >= 0) return 0;
+        if (t.indexOf('積金之選') >= 0 || t.indexOf('积金之选') >= 0) return 1;
+        return 2;
+      };
       const ta = trank[(f.find((y) => y.scheme === a) || {}).trustee] ?? 99;
       const tb = trank[(f.find((y) => y.scheme === b) || {}).trustee] ?? 99;
-      return ta - tb || String(a).localeCompare(String(b), 'zh-Hant');
+      return srank(a) - srank(b) || ta - tb || String(a).localeCompare(String(b), 'zh-Hant');
     });
     MF_SC.setOptions(schemes.map((v) => ({ v, label: schemeLabel(v) })));
     MF_SC.setAllLabel(TT('全部计划'));
