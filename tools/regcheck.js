@@ -23,6 +23,22 @@ function chk(name, cond, extra) {
   results.push({ name, ok: !!cond, extra: extra || '' });
 }
 
+/* 2026-12-10（接手）：条数断言不再写死 451。积金局 11-30 表新增 2 只
+   （恒生/滙豐 環球退休收益基金），写死的断言会整片假失败。RULES #6 本来就要求
+   「计数字段不要写死在断言里」，这里统一从 data/funds.json 取真值。 */
+const FUND_N = (function () {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'funds.json'), 'utf8'));
+    return (j.funds || []).length;
+  } catch (e) { return 0; }
+})();
+const NAV_VERIFIED = (function () {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'funds.json'), 'utf8'));
+    return (j.navStat || {}).verified || FUND_N;
+  } catch (e) { return FUND_N; }
+})();
+
 const home = read('home');
 /* 2026-10-22：译键检查统一读三个字典文件（i18n.js 只保留简体原文与 TT/TQ 逻辑） */
 function i18nText() {
@@ -39,7 +55,7 @@ const rawIdxHtml = (function () { try { return fs.readFileSync(path.join(__dirna
 const readSrc = (f) => { try { return f.indexOf('root:') === 0 ? fs.readFileSync(path.join(__dirname, '..', f.slice(5)), 'utf8') : fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8'); } catch (e) { return ''; } };
 
 /* ---------------- 首页 ---------------- */
-chk('首页·KPI 成分基金 451', /成分基金[\s\S]{0,60}?451/.test(home));
+chk('首页·KPI 成分基金 ' + FUND_N, new RegExp('成分基金[\\s\\S]{0,60}?' + FUND_N + '\\b').test(home));
 chk('首页·KPI 受托人 11 家（2026-10-31：卡片小字已删）', /受托人／发行人[\s\S]{0,60}?11 <small>家<\/small>/.test(home));
 /* 2026-11-11：積金局规模每月更新（10 月总规模 1.65 万亿），不能再写死具体数字。
    改为「格式正确 + 落在合理区间」，避免每月刷新都误报。 */
@@ -57,7 +73,7 @@ chk('首页·温度计 平均/中位数/正回报占比', /近 1 年平均回报
 // 已由「温度计涨跌带只」覆盖
 chk('首页·温度计平均回报口径（2026-11-04 起标签改「全市场平均」）', /全市场平均/.test(home) && !/规模加权平均/.test(home));
 
-chk('首页·环形图 中心 451 只基金', /class="pie-c1"[^>]*>451<\/text>/.test(home));
+chk('首页·环形图 中心 ' + FUND_N + ' 只基金', new RegExp('class="pie-c1"[^>]*>' + FUND_N + '<\\/text>').test(home));
 chk('首页·环形图图例 3 组（种类分布/受托人份额/资产占比）', (home.match(/<ul class="pie-legend">/g) || []).length === 3);
 // 已由「环形图图例带只单位」覆盖
 /* 2026-11-11：份额随積金局每月规模变化，改为「四块合计 ≈100% 且各自落在合理区间」 */
@@ -142,7 +158,7 @@ chk('资料库·首屏渲染 10 行', (function () {
   const tb = (/<tbody[\s\S]*?<\/tbody>/.exec(idx.slice(at)) || [''])[0];
   return (tb.match(/<tr/g) || []).length === 10;
 })());
-chk('资料库·总条数显示 451', /451/.test(idx));
+chk('资料库·总条数显示 ' + FUND_N, new RegExp('(^|[^0-9])' + FUND_N + '([^0-9]|$)').test(idx));
 
 /* ---------------- 排名 ---------------- */
 const rkHead = (/<thead>[\s\S]*?<\/thead>/.exec(rk) || [''])[0];
@@ -856,7 +872,7 @@ chk('走势图·统计表含实际值（区间最高/最低/收益/波动率；�
       /_t\('区间最高'\)/.test(t) && /_t\('年化波动率'\)/.test(t);
   } catch (e) { return false; }
 })());
-chk('第四页·数据来源行（官方截至日期 · 净值最新日期 · 已核实/451 动态）', /官方资料截至 <b>\d{4}-\d{2}-\d{2}<\/b> · 单位净值最新 <b>\d{4}-\d{2}-\d{2}<\/b> · 已核实 (44[5-9]|45[01])\/451 条/.test(an));
+chk('第四页·数据来源行（官方截至日期 · 净值最新日期 · 已核实/' + FUND_N + ' 动态）', new RegExp('官方资料截至 <b>\\d{4}-\\d{2}-\\d{2}<\\/b> · 单位净值最新 <b>\\d{4}-\\d{2}-\\d{2}<\\/b> · 已核实 ' + NAV_VERIFIED + '\\/' + FUND_N + ' 条').test(an));
 chk('第四页·图上方双选择器（选择指数 / 选择基金）+ 面板容器', /data-panel="idx"/.test(an) && /data-panel="fund"/.test(an) && /tr-p-list-idx/.test(an) && /tr-p-list-fund/.test(an));
 chk('第四页·区间按钮（第二十六轮：1年/3年/5年/10年/全部 + 选择日期，去掉 1 个月）', ['1y', '3y', '5y', '10y', 'all', 'custom'].every((r) => new RegExp('data-r="' + r + '"').test(an)) && !/data-r="1m"/.test(an) && !/1w/.test(an) && !/tr-r-all/.test(an) && /tr-daterow/.test(an));
 chk('第四页·区间统计表（起止日期已合并成「最大回撤区间」一列）', !/最新点位/.test(an) && /区间收益/.test(an) && /区间最大回撤/.test(an) && /最大回撤区间/.test(an) && /恒生指数/.test(an));

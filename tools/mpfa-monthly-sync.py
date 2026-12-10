@@ -60,14 +60,22 @@ def fetch_text(url):
 
 def find_release(today=None, only=None):
     """找最新一期「投資回報臨時數據」新聞稿。
-    2026-11-22：改为优先调用官網新闻稿 JSON 接口（一次取 40 条，能回溯一个多月），
-    不再逐日猜 URL —— 官方偶尔延迟发布时，20 天窗口会漏掉。"""
+
+    2026-12-10（接手复核）：官方 JSON 接口 /api/feature/pressrelease/data
+    已下线（GET/POST 均 302 → /404?aspxerrorpath=...），不再是「200 但返回 HTML」。
+    因此改为「以静态新闻稿页为准」：页面本身是服务端渲染的，标题在 <title>，
+    正文含「截至 YYYY 年 M 月底」与表格图片 1_tc.png / 1_sc.png。
+    回退窗口由 20 天放宽到 120 天——月报并非固定每月 6 日发布（实测 7-06、10-06
+    有，6-06、8-06、9-06 无），20 天窗口在间隔偏长时会漏掉真发布。
+    """
     if only:
         u = "https://www.mpfa.org.hk/tc/info-centre/press-releases/%s" % only
         try:
             return only, u, fetch_text(u)
         except Exception:
             return None, None, None
+
+    # 旧接口：留着当快路径，但只给 8 秒；它现在会 302 到 /404
     try:
         body = json.dumps({
             "year": None, "currentPage": 0, "pageSize": 40,
@@ -79,7 +87,7 @@ def find_release(today=None, only=None):
             "Referer": LIST_URL,
             "Accept": "application/json, text/plain, */*",
         })
-        with urllib.request.urlopen(req, timeout=40) as r:
+        with urllib.request.urlopen(req, timeout=8) as r:
             j = json.loads(r.read().decode("utf-8", "ignore"))
         for it in (j.get("news") or []):
             title = re.sub(r"<[^>]+>", "", it.get("title") or "")
@@ -90,15 +98,18 @@ def find_release(today=None, only=None):
                 return d, u, fetch_text(u)
     except Exception:
         pass
-    # 兜底：接口不可用时，仍按日期回退 20 天
+
+    # 主路径：按日期从新到旧扫静态页，命中即返回（月报间隔最长实测约 2 个月）
     import datetime
     d0 = today or datetime.date.today()
-    for i in range(0, 20):
+    for i in range(0, 120):
         d = (d0 - datetime.timedelta(days=i)).strftime("%Y%m%d")
         url = "https://www.mpfa.org.hk/tc/info-centre/press-releases/%s" % d
         try:
             html = fetch_text(url)
         except Exception:
+            continue
+        if "This Page Not Available" in html:
             continue
         title = (re.search(r"<title>(.*?)</title>", html, re.S) or [0, ""])[1]
         if "投資回報" in title and "臨時數據" in title:

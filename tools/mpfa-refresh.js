@@ -32,8 +32,36 @@ const PROTECT = new Set([
 
 const dry = process.argv.includes('--dry');
 
+/* 2026-12-10（接手复核）：夜间班偶发「零输出 + 退出码 0」。实测同一命令 4 次里 1 次
+   输出 0 字节、rc=0，耗时 46s —— 说明抓取已发出但 promise 未 settle、事件循环先空，
+   Node 便静默退出 0，流水线当作成功。此时任何 console.error/exit(1) 都不会被执行。
+   对策：① 抓取加硬超时（Promise.race），超时即失败；② 常驻看门狗定时器让事件循环
+   不会提前空转；③ 退出前先把 stdout 冲刷掉，避免管道/日志重定向下丢日志。 */
+const SCRAPE_TIMEOUT_MS = Number(process.env.MPFA_SCRAPE_TIMEOUT_MS || 180000);
+
+function withDeadline(p, ms, label) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(label + ' 超时 ' + Math.round(ms / 1000) + 's（抓取未返回）')), ms);
+    p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+  });
+}
+
+/* 退出前冲刷 stdout：process.exit() 在重定向到文件/管道时会截断缓冲 */
+function finish(rc) {
+  try {
+    process.stdout.write('', () => process.exit(rc));
+  } catch (e) { process.exit(rc); }
+  setTimeout(() => process.exit(rc), 1500).unref();
+}
+
 function main() {
-  return scrape().then((r) => {
+  const watchdog = setTimeout(() => {
+    console.error('[mpfa] ✘ 看门狗触发：整轮超过 ' + Math.round((SCRAPE_TIMEOUT_MS * 2 + 30000) / 1000) + 's 未完成，判定失败');
+    finish(1);
+  }, SCRAPE_TIMEOUT_MS * 2 + 30000);
+  /* 刻意不 unref：这个定时器要让事件循环保持活着，否则 promise 卡住时 Node 会静默退出 0 */
+
+  return withDeadline(scrape(), SCRAPE_TIMEOUT_MS, '积金局基金资讯表').then((r) => {
     if (!r.funds || !r.funds.length) {
       /* 2026-11-23：抓空不能静默。B 站 11-23 全量班就是这里抓空 → 22 只 cal 保持旧 null，
          日志里看不出任何异常。现在明确报错，deploy.yml 的 `|| echo` 会亮出来，run-issues 也会记。 */
@@ -139,10 +167,10 @@ function main() {
     fs.writeFileSync(FUNDS, JSON.stringify(next));
     console.log('[mpfa] 已写入 data/funds.json');
     return 0;   /* 成功（变化数已在上面的日志里） */
-  });
+  }).finally(() => clearTimeout(watchdog));
 }
 
-main().then((rc) => process.exit(rc === -1 ? 1 : 0)).catch((e) => {
+main().then((rc) => finish(rc === -1 ? 1 : 0)).catch((e) => {
   console.error('[mpfa] 失败：' + e.message);
-  process.exit(1);
+  finish(1);
 });

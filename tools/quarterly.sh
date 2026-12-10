@@ -89,10 +89,18 @@ Q_YEAR=$HKT_Y
 if [ "$HKT_M" -le 3 ]; then Q_YEAR=$((Q_YEAR-1)); Q_NTH=4; Q_EN=4th
 else Q_NTH=$((Q_NTH-1)); case "$Q_NTH" in 1) Q_EN=1st;; 2) Q_EN=2nd;; 3) Q_EN=3rd;; 4) Q_EN=4th;; esac; fi
 
-# 2026-11-20（用户反馈）：東亞 2026 年基金便覧官网只发布到第 1 季，Q2/Q3 尚未上线。
-# 先探测再下载——源站未发布时输出「源站尚未发布，跳过」，不再每次报 ✘ 被误判成抓取故障。
-BEA_URL="https://www.hkbea.com/pdf/fund-fact-sheet/${Q_YEAR}/mpf-${Q_YEAR}-${Q_EN}.pdf"
+# 2026-12-10（接手实测）：東亞 2026 便覽的真实命名是 `mpf-mt-2026-3rd.pdf`（集成信託）、
+# `mpf-is-*.pdf`（行業）、`mpf-vs-*.pdf`（享惠）；旧代码拼的 `mpf-2026-3rd.pdf` 404。
+# 三个计划分文件，这里主抓集成信託，行业/享惠已有数据不动。
+BEA_URL="https://www.hkbea.com/pdf/fund-fact-sheet/${Q_YEAR}/mpf-mt-${Q_YEAR}-${Q_EN}.pdf"
 BEA_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -A "$UA" "$BEA_URL" 2>/dev/null || echo 000)
+if [ "$BEA_CODE" != "200" ]; then
+  # 兜底：早期年份用的是 mpf-YYYY-Nth.pdf
+  BEA_ALT="https://www.hkbea.com/pdf/fund-fact-sheet/${Q_YEAR}/mpf-${Q_YEAR}-${Q_EN}.pdf"
+  if [ "$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -A "$UA" "$BEA_ALT" 2>/dev/null || echo 000)" = "200" ]; then
+    BEA_URL="$BEA_ALT"; BEA_CODE=200
+  fi
+fi
 if [ "$BEA_CODE" = "200" ]; then
   fetch_pdf "東亞FFS" "$BEA_URL" tmp/bea_ffs.pdf \
     && run "東亞持仓(force)" "$PY" bea_holdings.py tmp/bea_ffs.pdf --force
@@ -103,15 +111,46 @@ fi
 # 只在本次真的下载到 PDF 时才跑；否则云端会拿旧快照覆盖更新的季度。
 if [ -f bea_alloc_ingest.py ] && [ -f tmp/bea_ffs.pdf ]; then run "東亞分布(读图)" "$PY" bea_alloc_ingest.py; fi
 
-# 滙豐：固定 URL（內容隨季更新）；恒生：固定 URL
-fetch_pdf "滙豐invrptce1" "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/mpf/invrptce1.pdf" tmp/hsbc_invrptce1.pdf \
-  && run "滙豐持仓(价格匹配)" "$PY" tools/replace-mpfhk-hsbc2.py --write
-fetch_pdf "恒生FFS" "https://cms.hangseng.com/cms/pws/files/pdfs/FFS.pdf" tmp/hase_invrptce1.pdf \
-  && run "恒生持仓(价格匹配)" "$PY" tools/replace-mpfhk-hsbc2.py --write
+# 2026-12-10（接手实测）：恒生官网便覽为固定命名 + 季度后缀：
+#   https://www.hangseng.com/cms/pws/files/pdfs/ffs_{Q}q_{YYYY}.pdf（3q_2026 实测 30/09/2026，20 页）
+# 每份只覆盖 14 只（亞太/歐洲/增長/保證/恒指/平穩 6 只不在其中，官方即如此）。
+HASE_URL="https://www.hangseng.com/cms/pws/files/pdfs/ffs_${Q_NTH}q_${Q_YEAR}.pdf"
+fetch_pdf "恒生FFS(${Q_NTH}Q${Q_YEAR})" "$HASE_URL" tmp/hase_ffs.pdf \
+  && run "恒生持仓(官方FFS)" "$PY" tools/parse-hs-ffs.py --pdf tmp/hase_ffs.pdf --scheme 恒生強積金智選計劃
 
-# 富達：積金局匯總月報（固定 URL，內容隨月更新；官网被 Akamai 拦）
-fetch_pdf "富達MT00288" "https://www.mpfa.org.hk/assets/FF/MT00288.pdf" tmp/ff_fid.pdf \
-  && run "富達持仓" "$PY" tools/parse-fidelity-ffs.py tmp/ff_fid.pdf --write
+# 滙豐：官网固定文件名（內容隨季原地更新），版式与恒生同构
+fetch_pdf "滙豐FFS" "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/mpf/invrptce1.pdf" tmp/hsbc_ffs.pdf \
+  && run "滙豐持仓(官方FFS)" "$PY" tools/parse-hs-ffs.py --pdf tmp/hsbc_ffs.pdf --scheme 滙豐強積金智選計劃
+
+# 富達：官网被 Akamai 按地域拦，積金局 MT00288 又滞后一季 → 改走 mpf.hk 转载页
+# （只补 asOf < 本季末 的基金；官方页通常已到季末，见 2026-12-10 实测）
+run "富達等第三方补仓(mpf.hk)" "$PY" tools/mpfhk-q3.py --write
+
+# BCT（銀聯信託）：CloudFront 对内地 IP 一律 403，云端 runner 通常可过；
+# 文件名是稳定名（非按季命名），内容随季原位更新。
+BCT_BASE="https://www.bcthk.com/content/dam/bcthk-sites/documents/publications/investment_related_information"
+bct_ok=0
+for x in S800_FFS Smart_FFS Simple_FFS; do
+  if fetch_pdf "BCT-$x" "$BCT_BASE/$x.pdf" "tmp/$x.pdf"; then bct_ok=1; fi
+done
+if [ "$bct_ok" = "1" ]; then
+  for f in tmp/S800_FFS.pdf tmp/Smart_FFS.pdf tmp/Simple_FFS.pdf; do
+    [ -f "$f" ] && run "BCT持仓($(basename "$f"))" "$PY" bct_ffs2.py "$f"
+  done
+else
+  echo "  · BCT：三份便覽均不可達（CloudFront 403，多为内地 IP 被封），跳过；云端班次通常会成功" >> "$LOG"
+fi
+
+# 我的強積金（中銀保誠 My Choice）：官网下载角由 JS 渲染，media id 每季变化。
+# 这里只做「已知 URL 试探 + 页面静态链接扫描」，失败则跳过（本机可用 Chrome 手工补）。
+for u in \
+  "https://www.bocpt.com/media/2746/my-choice-ffs_q3-2026.pdf" \
+  "https://www.bocpt.com/media/2746/my-choice-ffs_q4-2026.pdf"; do
+  if fetch_pdf "我的強積金FFS" "$u" tmp/mychoice_ffs.pdf; then
+    run "我的強積金持仓" "$PY" bocpt_holdings.py mychoice_ffs.pdf
+    break
+  fi
+done
 
 # 2026-11-22（用户要求）：宏利 68 只走官网基金详情 JSON 接口（curl_cffi 浏览器指纹），
 # 完全绕开「季度概覽」页面的 Akamai 反爬；接口按季度返回 top10Holdings / portfolioAllocation。

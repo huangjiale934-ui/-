@@ -1,10 +1,16 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""恒生 / 滙豐 基金便覽解析（2026 第二季）→ 覆盖 data/holdings.json
-   用途：修正「持仓串号」与「资产分布合计不足」，按 PDF 每页一只基金逐页抽取。
-   用法：python tools/parse-hs-ffs.py [--dry]
+"""恒生 / 滙豐 基金便覽解析 → 合并 data/holdings.json
+   用途：按 PDF 每页一只基金逐页抽取十大持股与投资组合分布。
+   用法：python tools/parse-hs-ffs.py [--dry] [--pdf 路径] [--scheme 计划名]
+
+   2026-12-10（接手）：原版把 PDF 路径写成 tmp/ffs_hs.pdf / tmp/invrpt.pdf，
+   并把 asOf 写死 2026-06-30。Q3 便覽（30/09/2026）已下载到 tmp/quarterly/，
+   若沿用原版会把 40 只的 asOf 拽回 Q2（holdings-txn 会判「asOf 倒退」整批回滚）。
+   现在：① 路径可传参并有默认新路径；② asOf 从 PDF 内页日期读取（dd/mm/yyyy）；
+   ③ 只在 asOf 前进时写入；④ 写盘用 LF，避免 CRLF 破坏回归断言。
 """
-import json, re, sys, os
+import json, re, sys, os, io
 import pymupdf
 
 DRY = '--dry' in sys.argv
@@ -12,10 +18,52 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HLD = os.path.join(ROOT, 'data', 'holdings.json')
 FUNDS = os.path.join(ROOT, 'data', 'funds.json')
 
-PDFS = [
+DEFAULT_PDFS = [
+    ('tmp/quarterly/恒生.pdf', '恒生強積金智選計劃'),
+    ('tmp/quarterly/滙豐.pdf', '滙豐強積金智選計劃'),
+]
+# 旧路径兜底（脚本历史位置）
+LEGACY_PDFS = [
     ('tmp/ffs_hs.pdf', '恒生強積金智選計劃'),
     ('tmp/invrpt.pdf', '滙豐強積金智選計劃'),
 ]
+
+
+def pick_pdfs():
+    """--pdf 指定时只用该文件；否则优先新路径，缺失才回退旧路径。"""
+    if '--pdf' in sys.argv:
+        i = sys.argv.index('--pdf')
+        path = sys.argv[i + 1]
+        scheme = sys.argv[sys.argv.index('--scheme') + 1] if '--scheme' in sys.argv else ''
+        if not scheme:
+            scheme = '滙豐強積金智選計劃' if '滙豐' in path or 'invrpt' in path else '恒生強積金智選計劃'
+        return [(path, scheme)]
+    out = [p for p in DEFAULT_PDFS if os.path.exists(os.path.join(ROOT, p[0]))]
+    if out:
+        return out
+    return LEGACY_PDFS
+
+
+def detect_asof(t):
+    """从内页读出报告日期，转 ISO。读不到返回 None。
+    2026-12-10：不能用「页面第一个 dd/mm/yyyy」——那是成立日/基准日（实测有 2000-12-01、
+    2019-07-01 这类），会把 asOf 拽回二十年前。便覽固定写「所載資料截至 All information as at
+    dd/mm/yyyy」，以它为锚；兜底取页面里最大的日期。"""
+    iso = []
+    for d, mo, y in re.findall(r'(\d{1,2})/(\d{1,2})/(20\d{2})', t):
+        iso.append('%s-%02d-%02d' % (y, int(mo), int(d)))
+    m = re.search(r'(?:所載資料截至|所载资料截至|as at)[^0-9]{0,12}(\d{1,2})/(\d{1,2})/(20\d{2})', t, re.I)
+    if m:
+        return '%s-%02d-%02d' % (m.group(3), int(m.group(2)), int(m.group(1)))
+    return max(iso) if iso else None
+
+
+def src_label(asof):
+    if not asof:
+        return '滙豐／恒生強積金智選計劃基金概覽 PDF（FFS）'
+    y, mo = asof[:4], int(asof[5:7])
+    q = (mo - 1) // 3 + 1
+    return '滙豐／恒生強積金智選計劃基金概覽 PDF（FFS %sQ%d）' % (y, q)
 
 def norm(s):
     s = str(s or '')
@@ -98,14 +146,31 @@ def main():
     funds = json.load(open(FUNDS, encoding='utf-8'))['funds']
     hld = json.load(open(HLD, encoding='utf-8'))
     touched = 0
-    for path, scheme in PDFS:
-        d = pymupdf.open(os.path.join(ROOT, path))
+    skipped_old = 0
+    pdfs = pick_pdfs()
+    print('PDF 清单：' + '｜'.join('%s→%s' % p for p in pdfs))
+    for path, scheme in pdfs:
+        full = os.path.join(ROOT, path)
+        if not os.path.exists(full):
+            print('  [!] 文件不存在：' + path)
+            continue
+        d = pymupdf.open(full)
+        # 报告日期只写在封面（「所載資料截至 All information as at」），各基金页没有 →
+        # 整份 PDF 只解析一次，不能逐页取（逐页会把成立日 2000-12-01 / 2019-07-01 当 asOf）。
+        asof = detect_asof(d[0].get_text())
+        if not asof:
+            for pno in range(min(3, len(d))):
+                asof = detect_asof(d[pno].get_text())
+                if asof:
+                    break
+        print('  · %s → asOf=%s' % (path, asof or '未识别'))
         ours = [f for f in funds if f.get('scheme') == scheme]
         byn = {}
         for f in ours:
             byn.setdefault(norm(f['fund']), []).append(f)
         for pno in range(len(d)):
-            name, top, alloc = parse_page(d[pno].get_text())
+            txt = d[pno].get_text()
+            name, top, alloc = parse_page(txt)
             if not top and not alloc:
                 continue
             key = norm(name)
@@ -121,6 +186,11 @@ def main():
             for f in matches:
                 fid = str(f['id'])
                 cur = hld['funds'].setdefault(fid, {})
+                old_asof = str(cur.get('asOf') or '')
+                if asof and old_asof and asof < old_asof:
+                    skipped_old += 1
+                    print('  [skip] asOf 倒退 %s %s → %s' % (fid, old_asof, asof))
+                    continue
                 old_top = [x['name'] for x in (cur.get('top10') or [])][:3]
                 new_top = [x[0] for x in top][:3]
                 changed = old_top != new_top
@@ -130,14 +200,16 @@ def main():
                     if alloc:
                         cur['alloc'] = [{'label': l, 'weight': w} for l, w in alloc]
                         cur['allocSum'] = round(sum(w for _, w in alloc), 2)
-                    cur['asOf'] = '2026-06-30'
-                    cur['src'] = '官方基金便覽 PDF（2026 第二季）'
+                    if asof:
+                        cur['asOf'] = asof
+                    cur['src'] = src_label(asof)
                 touched += 1
                 if changed:
                     print('  修正', fid, f['fund'][:20], old_top, '→', new_top)
     if not DRY:
-        json.dump(hld, open(HLD, 'w', encoding='utf-8'), ensure_ascii=False)
-    print('处理基金', touched, '只', '（dry-run）' if DRY else '已写盘')
+        with io.open(HLD, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(json.dumps(hld, ensure_ascii=False))
+    print('处理基金', touched, '只', '（dry-run）' if DRY else '已写盘', '｜跳过倒退', skipped_old, '处')
 
 if __name__ == '__main__':
     main()

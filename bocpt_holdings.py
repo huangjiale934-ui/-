@@ -19,7 +19,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
 HOLD = os.path.join(DATA, "holdings.json")
 PDF = os.path.join(BASE, "tmp", sys.argv[1] if len(sys.argv) > 1 else "bocpt_fs.pdf")
-SRC_MAP = {"bocpt_fs.pdf": "我的強積金計劃", "bocpt_ec2.pdf": "簡易強積金計劃"}
+SRC_MAP = {"bocpt_fs.pdf": "我的強積金計劃", "bocpt_ec2.pdf": "簡易強積金計劃", "mychoice-q3.pdf": "我的強積金計劃"}
 SRC_URL = "https://www.bocpt.com/media/2718/my-choice-fund-factsheet-2q26.pdf"
 
 
@@ -200,14 +200,24 @@ def main():
             continue
         _asof = asof or cover_date or "2026-06-30"
         _q = (int(_asof[5:7]) - 1) // 3 + 1
-        hld["funds"][str(x["id"])] = {
-            "asOf": _asof,
-            "src": "中銀保誠「%s」季度基金便覽 PDF（%sQ%d）" % (
-                SRC_MAP.get(os.path.basename(PDF), "基金便覽"), _asof[:4], _q),
-            "top10": top10,
-            "alloc": alloc,
-            "allocLabel": "資產分佈（行業）" if alloc else None,
-        }
+        # 2026-12-10（接手）：合并而非整对象替换（原来会抹掉 allocSum / allocTitle）
+        cur = hld["funds"].setdefault(str(x["id"]), {})
+        if cur.get("asOf") and cur["asOf"] > _asof:
+            print("skip #%s asOf 倒退 %s → %s" % (x["id"], cur["asOf"], _asof))
+            continue
+        cur["asOf"] = _asof
+        cur["src"] = "中銀保誠「%s」季度基金便覽 PDF（%sQ%d）" % (
+            SRC_MAP.get(os.path.basename(PDF), "基金便覽"), _asof[:4], _q)
+        cur["top10"] = top10
+        # 2026-12-10：分布只写「干净」的——<2 行（塌缩）或标签与持仓名重名（解析串行）一律不写，
+        # 保留上一季的分布，避免 holdings-txn 判退化后整批回滚。
+        _norm = lambda v: re.sub(r"[^0-9a-z一-鿿]", "", str(v or "").lower())
+        _tnames = {_norm(y.get("name")) for y in top10 if y.get("name")}
+        _clean = len(alloc) >= 2 and not any(_norm(a.get("label")) in _tnames for a in alloc)
+        if _clean:
+            cur["alloc"] = alloc
+            cur["allocLabel"] = "資產分佈（行業）"
+            cur["allocSum"] = round(sum(a["weight"] for a in alloc), 2)
         ok += 1
         print("✔ #%s %s top10=%d alloc=%d asOf=%s" % (x["id"], name[:18], len(top10), len(alloc), asof))
     pdf.close()

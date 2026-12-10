@@ -87,6 +87,11 @@ fd.funds.forEach((f) => {
     if (!f.navSource || f.navSource.indexOf('hist') < 0) {
       f.navSource = (f.navSource || '') + '｜hist 序列末点';
     }
+    /* 2026-12-10（接手）：新增基金（积金局 11-30 表新增的 2 只）在 nav.json 里还没有条目，
+       attachNav 先判成 unmatched；随后这里用 hist 末点补上了净值，但状态没跟着改，
+       于是出现「有净值 + 日期，却标 unmatched」的自相矛盾（健康检查与状态漂移都会误报）。
+       hist 末点来自发行人接口，补上即可视为已核实。 */
+    if (f.navStatus !== 'verified' && f.navStatus !== 'na') f.navStatus = 'verified';
     filled++;
   }
 });

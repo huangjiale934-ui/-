@@ -8,6 +8,7 @@
   行格式 `1. US Treasury Note/Bond 4.375% 01/32 5.4%`（序号. 名称 … 权重%）
   资产分布「債券 Bonds 75.6%」等。
 """
+import io
 import json
 import os
 import re
@@ -117,14 +118,21 @@ def main():
         if not x:
             print("✘ 未匹配:", name, "core=", core)
             continue
-        hld["funds"][str(x["id"])] = {
-            "asOf": asof,
-            # 2026-11-26 修正：季度要写在括号内，原来拼成「FFS 2026）Q2」
-            "src": "交通銀行信託基金便覽 PDF（FFS %sQ%d）" % (asof[:4], (int(asof[5:7]) - 1) // 3 + 1),
-            "top10": top10,
-            "alloc": alloc,
-            "allocLabel": "資產分佈" if alloc else None,
-        }
+        # 2026-12-10（接手）：改为合并而非整对象替换——原来 `hld["funds"][id] = {...}`
+        # 会抹掉 allocSum / allocTitle / allocIncomplete，holdings-guard 随即报「缺 allocSum」。
+        # 同时加 asOf 前进判定，避免把已更新的季度写回旧日期。
+        cur = hld["funds"].setdefault(str(x["id"]), {})
+        if cur.get("asOf") and cur["asOf"] > asof:
+            print("skip #%s asOf 倒退 %s → %s" % (x["id"], cur["asOf"], asof))
+            continue
+        cur["asOf"] = asof
+        # 2026-11-26 修正：季度要写在括号内，原来拼成「FFS 2026）Q2」
+        cur["src"] = "交通銀行信託基金便覽 PDF（FFS %sQ%d）" % (asof[:4], (int(asof[5:7]) - 1) // 3 + 1)
+        cur["top10"] = top10
+        if alloc:
+            cur["alloc"] = alloc
+            cur["allocLabel"] = "資產分佈"
+            cur["allocSum"] = round(sum(a["weight"] for a in alloc), 2)
         ok += 1
         print("✔ #%s %s top10=%d alloc=%d" % (x["id"], name[:22], len(top10), len(alloc)))
     pdf.close()
@@ -135,7 +143,8 @@ def main():
         if v.get("src"):
             srcs.add(v["src"].split("（")[0])
     hld["source"] = " + ".join(sorted(srcs))
-    json.dump(hld, open(HOLD, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    with io.open(HOLD, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(hld, ensure_ascii=False, separators=(",", ":")))
     print("完成：写入 %d 只；holdings 共 %d" % (ok, hld["count"]))
 
 
