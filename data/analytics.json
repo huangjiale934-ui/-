@@ -3560,7 +3560,7 @@
  },
  "2026-12-03": {
   "pv": {
-   "idx": 46,
+   "idx": 54,
    "home": 32
   },
   "vids": [
@@ -3638,7 +3638,139 @@
    "rmtd14zgmx7ah4mg",
    "jmddkgyomx7ah60r",
    "fxxcx6ammx7ah7ns",
-   "eg4empdxmx7ah9pp"
+   "eg4empdxmx7ah9pp",
+   "tujays0xmx7mzp2i",
+   "jxjkewr3mx7nazk6"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-04": {
+  "pv": {
+   "idx": 8
+  },
+  "vids": [
+   "5zyr1dacmx8hk58n",
+   "fzo95u11mx8i7zm2"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-07": {
+  "pv": {
+   "idx": 16
+  },
+  "vids": [
+   "bf2w6tftmxcn7727",
+   "6kbwq9xlmxco2jgt",
+   "53z05kgmmxco47um",
+   "0d4aqqgqmxcobcek"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-08": {
+  "pv": {
+   "idx": 20
+  },
+  "vids": [
+   "n91ugw8lmxe4j6no",
+   "9ro79ifnmxe7n705",
+   "ge1u1xcmmxe7pqig",
+   "k05ibce1mxe7wpd0",
+   "5z4nyxr1mxevuk8m"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-09": {
+  "pv": {
+   "idx": 24,
+   "home": 4
+  },
+  "vids": [
+   "m2fdpplemxexcqmj",
+   "0g8h052vmxfk60a7",
+   "kvg227swmxfk9hz1",
+   "h7mt8dzfmxg7k3sz",
+   "8p9w5b24mxg7k524",
+   "ef4fk50bmxg7k6jg",
+   "bafadto2mxg7k7v1",
+   "qjsmyfwymxg7o77v",
+   "tr6ferbdmxg7o8it",
+   "r0j2xjbxmxg7o9ug",
+   "acwgkfnkmxg7ob9c",
+   "fjp5qbflmxg90au4",
+   "mt5bygwkmxg90c4w",
+   "fms94l05mxg90egh",
+   "fodnyo0tmxg90fs7",
+   "upa6j3vrmxg92m3a",
+   "37jtubbwmxg92nas",
+   "5e9j0rg2mxg92orz",
+   "u40jmx03mxg92q44"
+  ],
+  "export": 0,
+  "share": 0
+ },
+ "2026-12-10": {
+  "pv": {
+   "home": 6,
+   "idx": 68
+  },
+  "vids": [
+   "p5z29vz4mxgcj3my",
+   "za9itxqrmxgcj4ym",
+   "ps6er5vwmxgcj6hh",
+   "wiga0562mxgcj83k",
+   "v2kj8vidmxgck5ms",
+   "bnof04kbmxgcxw4y",
+   "wzt1skthmxgcxxcs",
+   "z6fj7l4hmxgcxyse",
+   "yupdn2g2mxgcy07r",
+   "f3x6ad1smxgcyqqr",
+   "hcg3volpmxgdt73c",
+   "wle2m2odmxgdt8b7",
+   "zqaf3b9qmxgdt9kf",
+   "80pku8kzmxgdtaxz",
+   "b25qoujqmxgdu21i",
+   "u62g5yz5mxgdvh3s",
+   "1q0agge7mxgdviae",
+   "eq3txttnmxgdvjkv",
+   "47xvpi4gmxgdvkwf",
+   "rb23g0jmmxgh9soo",
+   "w9ecxiocmxgh9txc",
+   "5l0shr1fmxgh9v9s",
+   "m8rm3mdbmxgh9wh8",
+   "ia8ofwy6mxghanby",
+   "lhnwkamymxgvfxtm",
+   "giebczrpmxhfvs0u",
+   "9ac3x2kfmxhgjmto",
+   "j63f2pesmxhgwdxg",
+   "oc5klb4zmxhgwivj",
+   "qr9bypj3mxhgwo1c",
+   "t91bxrlhmxhgwt3a",
+   "ka57lk7umxhgx7dk",
+   "zj8x086xmxhgxhsa",
+   "fv00hjpxmxhgxt92",
+   "mmihxd16mxhgy3a7",
+   "w10hdxfrmxhgyct9",
+   "lniv6yh7mxhgyngr",
+   "4z2asha2mxhgzck6",
+   "03thl6dlmxhgznws",
+   "qwj10ze1mxhgzzs3",
+   "jjf9rq6tmxhh09qs",
+   "oo3x2ba7mxhh0jt3",
+   "nmmqei1amxhh0v2f",
+   "kzcm1dpomxhh16nn",
+   "zop6q5s7mxhh1ijv",
+   "fsu1ulcbmxhh1u86",
+   "t50jxv0qmxhh29ly",
+   "236rwdcwmxhh2ln6",
+   "qydywd9qmxhh305v",
+   "uar5odzzmxhh3yai",
+   "npumprecmxhh4o9o",
+   "2s3vne02mxhh5eut",
+   "b268h7ramxhh863f"
   ],
   "export": 0,
   "share": 0

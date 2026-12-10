@@ -1,64 +1,91 @@
 {
- "checkedAt": "2026-12-10T07:52:20.565Z",
- "checkedAtHKT": "2026-12-10 15:52:20",
- "ok": false,
- "problems": [
-  "两站基金数不一致：451 vs 453"
- ],
- "detail": {
-  "A": {
-   "navLatest": "2026-12-08",
-   "count": 451,
-   "updatedAt": 1796826370020,
-   "build": "2026-12-09-an",
-   "status": {
-    "phase": "running",
-    "step": "重算自算指标",
-    "day": "2026-12-10",
-    "host": "workbuddy"
-   }
+ "at": "2026-12-10T11:36:50.083Z",
+ "latest": "2026-12-09",
+ "marketLatest": "2026-12-10",
+ "fundLag": 1,
+ "marketAge": 0,
+ "globalAge": 1,
+ "maxLag": 4,
+ "hardLag": 10,
+ "warnCount": 0,
+ "hard": false,
+ "items": [
+  {
+   "trustee": "HSBC",
+   "count": 79,
+   "latest": "2026-12-09",
+   "lagDays": 1,
+   "exempt": null
   },
-  "B": {
-   "navLatest": "2026-12-08",
-   "count": 453,
-   "updatedAt": 1796857042845,
-   "build": "2026-12-10-an",
-   "status": {
-    "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "06:57",
-    "day": "2026-12-10",
-    "host": "github"
-   }
+  {
+   "trustee": "中國人壽",
+   "count": 10,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
   },
-  "referenceLatest": "2026-12-08",
-  "today": "2026-12-10",
-  "WorkBuddy 站_planLag": 7,
-  "issues": [
-   {
-    "level": "warn",
-    "text": "季度链路未完成：恒生FFS 下载失败"
-   },
-   {
-    "level": "warn",
-    "text": "季度链路未完成：p24 目及基金：未匹配清单"
-   },
-   {
-    "level": "warn",
-    "text": "状态漂移：[object Object]；[object Object]"
-   },
-   {
-    "level": "warn",
-    "text": "持仓配置合计 100–101%（官方舍入，无需处理）：40 条（146:100.08 160:100.02 218:100.60 219:100.10 223:100.10 302:100.20 305:100.10 310:100.10 320:100.10 322:100.10 325:100.20 363:100.10 …）"
-   },
-   {
-    "level": "warn",
-    "text": "前十大不足 10 条：208:9 209:7 210:9 216:8 365:9 460:7 1543:9"
-   },
-   {
-    "level": "warn",
-    "text": "部分来源净值滞后 4 天（见 data/freshness.json）"
-   }
-  ]
- }
+  {
+   "trustee": "中銀保誠",
+   "count": 34,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "交通",
+   "count": 14,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "友邦信託",
+   "count": 21,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "宏利",
+   "count": 28,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "東亞",
+   "count": 40,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "永明",
+   "count": 31,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "渣打信托",
+   "count": 10,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "萬通",
+   "count": 14,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  },
+  {
+   "trustee": "銀聯信託",
+   "count": 171,
+   "latest": "2026-12-08",
+   "lagDays": 2,
+   "exempt": null
+  }
+ ]
 }

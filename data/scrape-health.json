@@ -1,15 +1,15 @@
 {
- "updatedAt": 1796888381448,
+ "updatedAt": 1796900302455,
  "day": "2026-12-10",
  "summary": {
   "total": 24,
-  "ok": 24,
+  "ok": 23,
   "structMiss": 0,
   "empty": 0,
   "missing": 0,
   "failed": 0,
   "notRendered": 0,
-  "degraded": 0
+  "degraded": 1
  },
  "sources": [
   {
@@ -21,8 +21,8 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-12-08",
-   "rawBytes": 1504
+   "asOf": "2026-07-31",
+   "rawBytes": 17647
   },
   {
    "key": "HSBC",
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-07",
    "rawBytes": 0
   },
   {
@@ -142,7 +142,7 @@
    "detail": "",
    "count": 28,
    "asOf": "2026-12-08",
-   "rawBytes": 37647
+   "rawBytes": 37812
   },
   {
    "key": "BCT-Smart",
@@ -166,7 +166,7 @@
    "detail": "",
    "count": 10,
    "asOf": "2026-12-08",
-   "rawBytes": 13630
+   "rawBytes": 13795
   },
   {
    "key": "BCT-Industry",
@@ -197,12 +197,12 @@
    "label": "友邦強積金優選計劃（友邦信托）",
    "file": "AIA.html",
    "p": "aiaTable",
-   "status": "ok",
-   "node": "",
-   "detail": "",
+   "status": "degraded",
+   "node": "抓取",
+   "detail": "渲染/下载无效（已重试 1 次），本次沿用旧文件",
    "count": 20,
    "asOf": "2026-12-08",
-   "rawBytes": 461356
+   "rawBytes": 473072
   },
   {
    "key": "YF",
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-07",
+   "asOf": "2026-12-08",
    "rawBytes": 0
   },
   {
@@ -302,6 +302,32 @@
   }
  ],
  "history": [
+  {
+   "day": "2026-11-24",
+   "summary": {
+    "total": 24,
+    "ok": 23,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 1,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-11-25",
+   "summary": {
+    "total": 24,
+    "ok": 23,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 1,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
   {
    "day": "2026-11-26",
    "summary": {
@@ -407,32 +433,6 @@
    }
   },
   {
-   "day": "2026-12-05",
-   "summary": {
-    "total": 24,
-    "ok": 24,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 0,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
-  {
-   "day": "2026-12-06",
-   "summary": {
-    "total": 24,
-    "ok": 24,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 0,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
-  {
    "day": "2026-12-07",
    "summary": {
     "total": 24,
@@ -449,11 +449,11 @@
    "day": "2026-12-08",
    "summary": {
     "total": 24,
-    "ok": 24,
+    "ok": 23,
     "structMiss": 0,
     "empty": 0,
     "missing": 0,
-    "failed": 0,
+    "failed": 1,
     "notRendered": 0,
     "degraded": 0
    }
@@ -475,13 +475,13 @@
    "day": "2026-12-10",
    "summary": {
     "total": 24,
-    "ok": 24,
+    "ok": 23,
     "structMiss": 0,
     "empty": 0,
     "missing": 0,
     "failed": 0,
     "notRendered": 0,
-    "degraded": 0
+    "degraded": 1
    }
   }
  ]

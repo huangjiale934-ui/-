@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796888890596,
+ "updatedAt": 1796826648618,
  "days": [
   {
    "date": "2026-11-23",
@@ -178,66 +178,6 @@
    }
   },
   {
-   "date": "2026-12-04",
-   "total": 451,
-   "verified": 450,
-   "na": 1,
-   "unmatched": 0,
-   "pending": 0,
-   "naIds": [
-    "365"
-   ],
-   "unmatchedIds": [],
-   "drift": false,
-   "changes": [],
-   "prevDate": "2026-12-03",
-   "prev": {
-    "na": 1,
-    "unmatched": 0,
-    "verified": 450
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "total": 451,
-   "verified": 450,
-   "na": 1,
-   "unmatched": 0,
-   "pending": 0,
-   "naIds": [
-    "365"
-   ],
-   "unmatchedIds": [],
-   "drift": false,
-   "changes": [],
-   "prevDate": "2026-12-04",
-   "prev": {
-    "na": 1,
-    "unmatched": 0,
-    "verified": 450
-   }
-  },
-  {
-   "date": "2026-12-06",
-   "total": 451,
-   "verified": 450,
-   "na": 1,
-   "unmatched": 0,
-   "pending": 0,
-   "naIds": [
-    "365"
-   ],
-   "unmatchedIds": [],
-   "drift": false,
-   "changes": [],
-   "prevDate": "2026-12-05",
-   "prev": {
-    "na": 1,
-    "unmatched": 0,
-    "verified": 450
-   }
-  },
-  {
    "date": "2026-12-07",
    "total": 451,
    "verified": 450,
@@ -250,7 +190,7 @@
    "unmatchedIds": [],
    "drift": false,
    "changes": [],
-   "prevDate": "2026-12-06",
+   "prevDate": "2026-12-03",
    "prev": {
     "na": 1,
     "unmatched": 0,
@@ -291,40 +231,6 @@
    "drift": false,
    "changes": [],
    "prevDate": "2026-12-08",
-   "prev": {
-    "na": 1,
-    "unmatched": 0,
-    "verified": 450
-   }
-  },
-  {
-   "date": "2026-12-10",
-   "total": 453,
-   "verified": 450,
-   "na": 1,
-   "unmatched": 2,
-   "pending": 0,
-   "naIds": [
-    "365"
-   ],
-   "unmatchedIds": [
-    "2519",
-    "2520"
-   ],
-   "drift": true,
-   "changes": [
-    {
-     "type": "+unmatched",
-     "id": "2519",
-     "name": "環球退休收益基金"
-    },
-    {
-     "type": "+unmatched",
-     "id": "2520",
-     "name": "環球退休收益基金"
-    }
-   ],
-   "prevDate": "2026-12-09",
    "prev": {
     "na": 1,
     "unmatched": 0,
