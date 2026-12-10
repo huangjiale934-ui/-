@@ -419,7 +419,9 @@ jobs:
                    tools/parse-fidelity-ffs.py fetch-manulife-detail.py alloc_fill.py \
                    bct_ffs_auto.py bct_ffs2.py bct_holdings.py sunlife_holdings.py \
                    tools/fetch-chinalife-fpr.py chinalife_holdings.py \
-                   tools/amtd-fetch-chrome.js tools/parse-amtd-ffs.py; do
+                   tools/amtd-fetch-chrome.js tools/parse-amtd-ffs.py \
+                   tools/parse-hs-ffs.py bocom_holdings.py bocpt_holdings.py \
+                   tools/mpfhk-q3.py tools/parse-bocom-q3.py; do
             [ -f "$f" ] || { echo "!! 缺少必需文件：$f"; miss=1; }
           done
           [ "$miss" = "0" ] || exit 1

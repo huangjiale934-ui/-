@@ -90,8 +90,25 @@ def parse_page(t):
     return asof, top10
 
 
+def load_index():
+    """索引缺失时自动下载（云端 runner 的 tmp/ 是空的，不能依赖本机产物）。"""
+    if os.path.exists(IDX):
+        try:
+            return json.load(open(IDX, encoding="utf-8"))
+        except Exception:
+            pass
+    url = "https://mpf.hk/wp-content/uploads/mpf-search-index-zh.json"
+    r = cffi.get(url, impersonate="chrome", timeout=60)
+    r.raise_for_status()
+    data = r.json()
+    os.makedirs(os.path.dirname(IDX), exist_ok=True)
+    with open(IDX, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False)
+    return data
+
+
 def main():
-    idx = json.load(open(IDX, encoding="utf-8"))
+    idx = load_index()
     hld = json.load(open(HOLD, encoding="utf-8"))
     funds = json.load(open(FUNDS, encoding="utf-8"))["funds"]
 
