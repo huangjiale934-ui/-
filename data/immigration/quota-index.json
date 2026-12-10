@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "days": [
   {
    "date": "2026-12-03",
@@ -178,6 +178,51 @@
      "earliest": "2027-01-07",
      "days": 29,
      "status": "尚有名额"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "records": 576,
+   "offices": 6,
+   "minWait": 8,
+   "maxWait": 28,
+   "detail": [
+    {
+     "office": "九龙办事处",
+     "earliest": "2026-12-18",
+     "days": 8,
+     "status": "少量名额"
+    },
+    {
+     "office": "将军澳办事处",
+     "earliest": "2026-12-24",
+     "days": 14,
+     "status": "少量名额"
+    },
+    {
+     "office": "港岛办事处",
+     "earliest": "2026-12-31",
+     "days": 21,
+     "status": "少量名额"
+    },
+    {
+     "office": "元朗办事处",
+     "earliest": "2027-01-04",
+     "days": 25,
+     "status": "少量名额"
+    },
+    {
+     "office": "火炭办事处",
+     "earliest": "2027-01-06",
+     "days": 27,
+     "status": "少量名额"
+    },
+    {
+     "office": "屯门办事处",
+     "earliest": "2027-01-07",
+     "days": 28,
+     "status": "少量名额"
     }
    ]
   }

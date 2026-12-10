@@ -142,6 +142,28 @@ def parse_page(t):
                 alloc.append((lab, p))
     return name, top, alloc
 
+
+def split_funds(txt):
+    """2026-12-10（用户指正）：便覽第 5–10 页上下各一只基金（共 20 只），
+    原实现每页只取第一行的基金名，第二只（亞太/歐洲/增長/保證/恒指/平穩）整只丢失。
+    这里按「XX基金 • English Fund」标题行切片，一片一个基金。"""
+    lines = txt.split('\n')
+    idxs = []
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if '•' not in s:
+            continue
+        left = s.split('•')[0].strip()
+        if left.endswith('基金') and 2 <= len(left) <= 30 and re.search(r'[A-Za-z]{3,}', s):
+            idxs.append(i)
+    if len(idxs) <= 1:
+        return [txt]
+    segs = []
+    for j, i in enumerate(idxs):
+        end = idxs[j + 1] if j + 1 < len(idxs) else len(lines)
+        segs.append('\n'.join(lines[i:end]))
+    return segs
+
 def main():
     funds = json.load(open(FUNDS, encoding='utf-8'))['funds']
     hld = json.load(open(HLD, encoding='utf-8'))
@@ -170,20 +192,22 @@ def main():
             byn.setdefault(norm(f['fund']), []).append(f)
         for pno in range(len(d)):
             txt = d[pno].get_text()
-            name, top, alloc = parse_page(txt)
-            if not top and not alloc:
+            segs = split_funds(txt)
+            for seg in segs:
+              name, top, alloc = parse_page(seg)
+              if not top and not alloc:
                 continue
-            key = norm(name)
-            matches = byn.get(key)
-            if not matches:
+              key = norm(name)
+              matches = byn.get(key)
+              if not matches:
                 # 容错：去掉「基金」后缀再匹配
                 key2 = norm(name.replace('基金', ''))
                 matches = [f for f in ours if norm(f['fund']).startswith(key2) and key2]
                 matches = matches[:2]
-            if not matches:
+              if not matches:
                 print('  [?] 未匹配页面', pno, name)
                 continue
-            for f in matches:
+              for f in matches:
                 fid = str(f['id'])
                 cur = hld['funds'].setdefault(fid, {})
                 old_asof = str(cur.get('asOf') or '')

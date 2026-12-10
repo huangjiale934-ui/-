@@ -232,6 +232,9 @@ jobs:
           # 手工跑 build.js 才会更新，云端与本机都停在 09-30。这里按 cfid 外科式合并，
           # 只覆盖積金局口径字段（保护 nav/navAsOf），官网日期倒退时自动跳过。
           if [ "${{ steps.mode.outputs.light }}" = "0" ]; then node tools/mpfa-refresh.js || echo "!! 積金局快照刷新失敗（保留舊數據）"; fi
+          # 2026-12-10（用户要求）：積金局「基金風險標記（%）」只在逐只详情页，脚本自带月度闸门
+          # （riskIndAsOf 与 dataAsOf 相同则 0 请求），随積金局月度更新自动补抓。
+          if [ "${{ steps.mode.outputs.light }}" = "0" ]; then timeout 900 python tools/mpfa-risk-indicator.py || echo "!! 風險標記未更新（保留舊值）"; fi
           node navperf.js
           # 2026-11-11（用户反馈两站数据不一致）：原来只有全量班跑 indexbuild，
           # 白天 09:45 的轻量任务不更新市场指数 → GitHub 站的恒指/标普在白天比
@@ -525,7 +528,7 @@ jobs:
         run: |
           miss=0
           for f in mpfindex.js indexbuild.js navperf.js allstats.js server.js scraper.js \
-                   tools/build-static.js tools/mpfa-refresh.js tools/hist-index-sync.js \
+                   tools/build-static.js tools/mpfa-refresh.js tools/mpfa-risk-indicator.py tools/hist-index-sync.js \
                    tools/merge-nav.js tools/fix-nulls.js public/index.html public/home.html \
                    tools/quarterly.sh tools/quarterly-due.js fetch-manulife-detail.py \
                    alloc_fill.py bct_ffs2.py bct_holdings.py; do

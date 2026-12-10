@@ -645,6 +645,8 @@
 '数据来源：香港强制性公积金计划管理局': 'Source: Mandatory Provident Fund Schemes Authority',
 '回到顶部': 'Back to top',
 '风险级别': 'Risk level',
+'风险标记': 'Risk indicator',
+'积金局公布的基金风险标记（%），通常为近三年年化标准差；官方未满三年者标 n.a.': 'Fund risk indicator (%) published by the MPFA, usually the 3-year annualised standard deviation; funds with under 3 years of history show n.a.',
 '低风险': 'Low risk',
 '中低风险': 'Low-medium risk',
 '中风险': 'Medium risk',

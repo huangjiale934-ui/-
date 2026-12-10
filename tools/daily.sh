@@ -192,6 +192,9 @@ soft_step "5.6/9 同计划落后监控" node tools/plan-lag.js
 # 从来没有进入每日链路，一直停在上次手工跑 build.js 的月份（实测 09-30 vs 官网 10-31）。
 # 新增外科式刷新：按 cfid 对齐，只覆盖積金局口径字段，保护 nav/navAsOf 等净值字段。
 soft_step "5.8/9 積金局基金資訊表刷新" node tools/mpfa-refresh.js
+# 2026-12-10（用户要求）：積金局「基金風險標記（%）」不在列表頁（默认隐藏），只在逐只详情页。
+# 脚本自带闸门：riskIndAsOf 与 dataAsOf 相同就 0 请求；積金局月度更新后自动补抓，即「每月自动跑一次」。
+soft_step "5.81/9 積金局風險標記（月度）" "$PY" tools/mpfa-risk-indicator.py
 # 2026-11-11（用户要求）：雅虎補空——官網當天還沒發布時，先用雅虎（與官網同源）的淨值補上，
 # 官網一發布就被正常鏈路覆蓋。實測 32 隻映射基金與官網數值 100% 相同。
 soft_step "5.7/9 雅虎補空" node tools/yahoo-fill.js

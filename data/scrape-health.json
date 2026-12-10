@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796902974816,
+ "updatedAt": 1796913681637,
  "day": "2026-12-10",
  "summary": {
   "total": 24,
@@ -22,7 +22,7 @@
    "detail": "",
    "count": 16,
    "asOf": "2026-12-08",
-   "rawBytes": 1504
+   "rawBytes": 17622
   },
   {
    "key": "HSBC",
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-12-08",
-   "rawBytes": 461357
+   "rawBytes": 473072
   },
   {
    "key": "YF",

@@ -599,6 +599,7 @@
       [TT('强积金计划'), (x) => x.scheme || '', 'txtL', 46, TT('所属强积金计划（受托人／保荐人）')],
       [TT('受托人'), (x) => (window.trusteeDisplay ? window.trusteeDisplay(x.trustee) : x.trustee), 'txtL', 14, TT('受托人／保荐人')],
       [TT('风险级别'), (x) => x.risk, 'int', 8, TT('积金局按近三年波幅评定的 1–7 级（1 最低、7 最高）')],
+      [TT('风险标记'), (x) => x.riskInd, 'num2', 9, TT('积金局公布的基金风险标记（%），通常为近三年年化标准差；官方未满三年者标 n.a.')],
       [TT('单位资产净值'), (x) => x.nav, 'nav', 12, TT('发行人官网公布的单位资产净值（NAV），估值日见下一列')],
       [TT('净值估值日'), (x) => x.navAsOf || '', 'txt', 11, TT('该净值的官方估值日；与全站最新日相差 3 天以上属源站未更新')],
       [TT('日涨跌'), (x) => x.selfD1, 'pct', 9, TT('本站自算：最新净值 ÷ 前一交易日净值 − 1')],
@@ -742,6 +743,7 @@
     { i: 5, k: 'type', n: '基金种类' },
     { i: 5.1, k: 'sub', n: '基金细类' },
     { i: 6, k: 'risk', n: '风险级别' },
+    { i: 6.5, k: 'riskInd', n: '风险标记' },
     { i: 7, k: 'nav', n: '单位资产净值' },
     { i: 8, k: 'selfD1', n: '日涨跌' },
     { i: 9, k: 'selfW1', n: '近1周' },
@@ -771,7 +773,7 @@
   /* 2026-10-31（用户要求）：对比列移到操作（详情）左侧 */
   /* 2026-11-01（6.0，用户要求）：近3年年化移出默认列（仍可在列设置勾选），表格更宽松 */
   /* 2026-11-02（第十七轮，用户要求）：近1年最大回撤也移出默认列（仍在列设置），表格再松一档 */
-  const COL_DEFAULT = ['rank', 'fund', 'trustee', 'risk', 'nav',
+  const COL_DEFAULT = ['rank', 'fund', 'trustee', 'risk', 'riskInd', 'nav',
     'selfD1', 'selfM1', 'selfYtd', 'selfY1', 'size', 'fer', 'cmp', 'ops'];
   /* 2026-10-27（用户要求）：「精简模式」下线，改为「默认模式」——一键回到用户指定的 14 列 */
   /* 2026-11-11（用户反馈）：列设置不再写 localStorage —— 刷新页面必须回到默认 12 列。
@@ -785,7 +787,7 @@
     '默认': COL_DEFAULT,
     '收益视角': ['rank', 'fund', 'trustee', 'nav', 'selfD1', 'selfM1', 'selfYtd', 'selfY1',
       'selfY3a', 'selfY5a', 'excess1', 'size', 'cmp', 'ops'],
-    '风险视角': ['rank', 'fund', 'trustee', 'risk', 'nav', 'selfMdd', 'selfMdd5', 'vol1', 'vol3',
+    '风险视角': ['rank', 'fund', 'trustee', 'risk', 'riskInd', 'nav', 'selfMdd', 'selfMdd5', 'vol1', 'vol3',
       'sharpe1', 'posM12', 'size', 'cmp', 'ops'],
     '全部列': COL_DEFS.map((c) => c.k),
   };
@@ -1032,6 +1034,8 @@
     type: (x) => '<td data-c="type" data-l="' + TT('基金种类') + '"><span class="tag g">' + esc(typeLabel(x.type)) + '</span>' +
       '<div class="cell-sub">' + esc(typeLabel(x.subtype || x.type)) + '</div></td>',
     risk: (x) => '<td data-c="risk" data-l="' + TT('风险级别') + '" class="c">' + riskTag(x.risk) + '</td>',
+    riskInd: (x) => '<td data-c="riskInd" data-l="' + TT('风险标记') + '" class="r num">' +
+      (x.riskInd == null || !isFinite(x.riskInd) ? '<span class="risk-na">n.a.</span>' : Number(x.riskInd).toFixed(2) + '%') + '</td>',
     nav: (x) => '<td data-c="nav" data-l="' + TT('单位资产净值') + '" class="r num">' + navCell(x) + '</td>',
     selfD1: (x) => selfCell(x, 'selfD1', '日涨跌', (v) => pct(v), cls(x.selfD1)),
     selfW1: (x) => selfCell(x, 'selfW1', '近1周', (v) => pct(v), cls(x.selfW1)),
@@ -1081,6 +1085,7 @@
     scheme: '<th scope="col" data-c="scheme" data-i18n-parts data-k="scheme" data-defdir="asc" class="sortable fz">强积金计划 <span class="arrow">↕</span></th>',
     type: '<th scope="col" data-c="type" data-i18n-parts data-k="typeFull" data-defdir="asc" class="sortable">基金种类 <span class="arrow">↕</span></th>',
     risk: '<th scope="col" data-c="risk" data-i18n-parts data-k="risk" data-defdir="asc" class="sortable c">风险<br>级别 <span class="arrow">↕</span></th>',
+    riskInd: '<th scope="col" data-c="riskInd" data-i18n-parts data-k="riskInd" data-defdir="desc" class="sortable r">风险<br>标记 <span class="arrow">↕</span></th>',
     nav: '<th scope="col" data-c="nav" data-i18n-parts data-k="nav" data-defdir="desc" class="sortable r" title="取自各受托人官网公布的单位资产净值；悬浮每个数值可看来源与估值日">单位资产净值 <span class="arrow">↕</span></th>',
     selfD1: '<th scope="col" data-c="selfD1" data-i18n-parts data-k="selfD1" data-defdir="desc" class="sortable r">日涨跌 <span class="arrow">↕</span></th>',
     selfW1: '<th scope="col" data-c="selfW1" data-i18n-parts data-k="selfW1" data-defdir="desc" class="sortable r">近1周 <span class="arrow">↕</span></th>',

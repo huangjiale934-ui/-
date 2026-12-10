@@ -305,5 +305,33 @@
    "永明": 31
   },
   "updated": 125
+ },
+ {
+  "date": "2026-12-10",
+  "syncAt": "2026-12-10T15:08:54.715Z",
+  "count": 453,
+  "dataAsOf": "2026-11-30",
+  "navVerified": 452,
+  "navNa": 1,
+  "avgAnn1": 1.82,
+  "navLatest": "2026-12-09",
+  "lagged": 254,
+  "lagByTrustee": {
+   "友邦信託": 21,
+   "銀聯信託": 171,
+   "中國人壽": 10,
+   "宏利": 28,
+   "萬通": 14,
+   "渣打信托": 10
+  },
+  "updated": 0,
+  "holdings": {
+   "latestAsOf": "2026-10-31",
+   "atLatest": 13,
+   "quarterEnd": "2026-09-30",
+   "atQuarterEnd": 373,
+   "total": 451,
+   "pct": 83
+  }
  }
 ]

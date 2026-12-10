@@ -285,6 +285,7 @@
     { k: 'sel', lock: 1 },
     { k: 'fund', n: '基金名称', lock: 1, dir: 'asc', fz: 1 },
     { k: 'risk', n: '风险级别', dir: 'asc', c: 1 },
+    { k: 'riskInd', n: '风险标记', dir: 'desc', c: 1 },
     { k: 'nav', n: '单位资产净值', dir: 'desc' },
     { k: 'selfD1', n: '日涨跌', dir: 'desc' },
     { k: 'selfM1', n: '近1个月', dir: 'desc' },
@@ -355,6 +356,7 @@
       case 'unit': return x.unit || '';
       case 'fer': return x.fer == null ? null : x.fer;
       case 'risk': return x.risk == null ? null : x.risk;
+      case 'riskInd': return x.riskInd == null ? null : x.riskInd;
       case 'size': return x.size == null ? null : x.size;
       case 'type': return String(x.type || '');
       case 'mgmtFee': return x.mgmtFee == null ? null : x.mgmtFee;
@@ -394,6 +396,7 @@
     sel: '<th scope="col" class="fselcol" data-c="sel"></th>',
     fund: '<th scope="col" data-c="fund" data-lsk="fund" data-i18n-parts class="sortable fz">基金名称 <span class="arrow">↕</span></th>',
     risk: '<th scope="col" data-c="risk" data-lsk="risk" data-i18n-parts class="sortable c">风险<br>级别 <span class="arrow">↕</span></th>',
+    riskInd: '<th scope="col" data-c="riskInd" data-lsk="riskInd" data-i18n-parts class="sortable c" data-tip="积金局公布的基金风险标记（%），通常为近三年年化标准差；官方未满三年者标 n.a.">风险<br>标记 <span class="arrow">↕</span></th>',
     nav: '<th scope="col" data-c="nav" data-lsk="nav" data-i18n-parts class="sortable r">单位资产净值 <span class="arrow">↕</span></th>',
     selfD1: '<th scope="col" data-c="selfD1" data-lsk="selfD1" data-i18n-parts class="sortable r">日涨跌 <span class="arrow">↕</span></th>',
     selfM1: '<th scope="col" data-c="selfM1" data-lsk="selfM1" data-i18n-parts class="sortable r">近1个月 <span class="arrow">↕</span></th>',
@@ -719,6 +722,8 @@
           '</div></td>';
       }
       case 'risk': return '<td data-c="risk" class="c" data-l="' + TT('风险级别') + '">' + riskTag(x.risk) + '</td>';
+      case 'riskInd': return '<td data-c="riskInd" class="r num" data-l="' + TT('风险标记') + '">' +
+        (x.riskInd == null || !isFinite(x.riskInd) ? '<span class="risk-na">n.a.</span>' : Number(x.riskInd).toFixed(2) + '%') + '</td>';
       case 'nav': return '<td data-c="nav" class="r num" data-l="' + TT('单位资产净值') + '">' + navCell(x) + '</td>';
       case 'unit': return '<td data-c="unit" data-l="' + TT('单位类别') + '" class="c">' + escA(x.unit || '—') + '</td>';
       case 'fer': return '<td data-c="fer" class="r num" data-l="' + TT('基金开支比率') + '">' + (x.fer == null ? '—' : (Math.round(x.fer * 100) / 100).toFixed(2) + '%') + '</td>';
