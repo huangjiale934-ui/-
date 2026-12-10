@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-09T22:57:22.769Z",
- "checkedAtHKT": "2026-12-10 06:57:22",
+ "checkedAt": "2026-12-10T07:52:20.565Z",
+ "checkedAtHKT": "2026-12-10 15:52:20",
  "ok": false,
  "problems": [
-  "GitHub 站 净值落后参考源：本站 2026-12-07 < BCT 2026-12-08"
+  "两站基金数不一致：451 vs 453"
  ],
  "detail": {
   "A": {
@@ -12,23 +12,22 @@
    "updatedAt": 1796826370020,
    "build": "2026-12-09-an",
    "status": {
-    "phase": "done",
-    "step": "全部完成",
-    "finishedAt": "2026-12-09 22:36",
-    "day": "2026-12-09",
+    "phase": "running",
+    "step": "重算自算指标",
+    "day": "2026-12-10",
     "host": "workbuddy"
    }
   },
   "B": {
-   "navLatest": "2026-12-07",
-   "count": 451,
-   "updatedAt": 1796788691921,
+   "navLatest": "2026-12-08",
+   "count": 453,
+   "updatedAt": 1796857042845,
    "build": "2026-12-10-an",
    "status": {
     "phase": "done",
-    "step": "全量更新完成",
-    "finishedAt": "11:58",
-    "day": "2026-12-09",
+    "step": "早晨净值更新完成",
+    "finishedAt": "06:57",
+    "day": "2026-12-10",
     "host": "github"
    }
   },
@@ -54,7 +53,7 @@
    },
    {
     "level": "warn",
-    "text": "前十大不足 10 条：208:9 209:7 210:9 216:8 460:7 1543:9"
+    "text": "前十大不足 10 条：208:9 209:7 210:9 216:8 365:9 460:7 1543:9"
    },
    {
     "level": "warn",
