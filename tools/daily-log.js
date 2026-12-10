@@ -59,6 +59,33 @@ const rec = {
   updated: updated,
 };
 
+/* 2026-12-10（用户要求）：季度持仓也写进每日更新记录，便于在下一次季度到点前
+   直观看到「本季已覆盖多少只」。纯附加字段，不改动既有字段与前端读取方式。 */
+(function addHoldings() {
+  let h = null;
+  try { h = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'holdings.json'), 'utf8')); } catch (e) { return; }
+  const hf = (h && h.funds) || {};
+  const ids = Object.keys(hf);
+  if (!ids.length) return;
+  let latestAsof = '';
+  ids.forEach((id) => { const a = hf[id].asOf || ''; if (a > latestAsof) latestAsof = a; });
+  const atLatest = ids.filter((id) => (hf[id].asOf || '') === latestAsof).length;
+  /* 本季口径：以「最近一个季末（3/6/9/12 月最后一天）」为界 */
+  const d = new Date(day + 'T00:00:00Z');
+  const qEndMonth = Math.floor(d.getUTCMonth() / 3) * 3; /* 0,3,6,9 */
+  const q = new Date(Date.UTC(d.getUTCFullYear(), qEndMonth, 0));
+  const qEnd = q.toISOString().slice(0, 10);
+  const atQEnd = ids.filter((id) => (hf[id].asOf || '') >= qEnd).length;
+  rec.holdings = {
+    latestAsOf: latestAsof,
+    atLatest: atLatest,
+    quarterEnd: qEnd,
+    atQuarterEnd: atQEnd,
+    total: ids.length,
+    pct: Math.round((atQEnd / ids.length) * 100),
+  };
+})();
+
 /* 同一天多次运行 → 覆盖当天那条（保留最后一次，反映当日最终结果） */
 const idx = list.findIndex((r) => r && r.date === day);
 if (idx >= 0) list[idx] = Object.assign({}, list[idx], rec);
