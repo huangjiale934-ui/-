@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-11 08:10:30",
+ "runAt": "2026-12-11 19:24:41",
  "window": [
   "2026-12-06",
   "2026-12-11"
@@ -7,78 +7,127 @@
  "sources": {
   "bct": {
    "checked": 348,
-   "secs": 61.5
+   "secs": 56.6
   },
   "bea": {
-   "checked": 120,
-   "secs": 3.3
+   "checked": 160,
+   "secs": 2.6
   },
   "manulife": {
-   "checked": 162,
-   "secs": 7.2
+   "checked": 206,
+   "secs": 7.3
   },
   "fidelity": {
-   "checked": 89,
-   "secs": 1.0
+   "checked": 92,
+   "secs": 1.1
   },
   "aia": {
    "checked": 63,
-   "secs": 12.0
+   "secs": 11.4
   },
   "chinalife": {
-   "checked": 30,
-   "secs": 2.2
+   "checked": 0,
+   "secs": 1.4
   },
   "yflife": {
-   "checked": 42,
-   "secs": 1.6
+   "checked": 56,
+   "secs": 2.1
   },
   "haitong": {
-   "checked": 42,
-   "secs": 8.7
+   "checked": 0,
+   "secs": 180.0
   },
   "sunlife": {
-   "checked": 93,
-   "secs": 5.9
+   "checked": 124,
+   "secs": 6.3
   },
   "etnet": {
    "checked": 16,
-   "secs": 3.7
+   "secs": 3.9
   },
   "bocom": {
-   "checked": 42,
-   "secs": 22.9
+   "checked": 56,
+   "secs": 18.2
   },
   "hsbc": {
    "checked": 168,
-   "secs": 2.3
+   "secs": 2.5
   },
   "bocpt": {
-   "checked": 102,
-   "secs": 5.1
+   "checked": 136,
+   "secs": 5.0
   }
  },
- "checked": 1317,
+ "checked": 1425,
  "applied": 0,
  "diffs": [],
- "missing": [],
- "added": 0,
+ "missing": [
+  {
+   "id": "362",
+   "date": "2026-12-10",
+   "src": "manulife",
+   "nav": 15.89
+  },
+  {
+   "id": "369",
+   "date": "2026-12-10",
+   "src": "manulife",
+   "nav": 18.754
+  },
+  {
+   "id": "377",
+   "date": "2026-12-10",
+   "src": "manulife",
+   "nav": 34.665
+  },
+  {
+   "id": "847",
+   "date": "2026-12-10",
+   "src": "manulife",
+   "nav": 21.861
+  }
+ ],
+ "added": 4,
  "errors": [],
  "coverage": {
   "total": 452,
-  "queried": 442,
-  "uncovered": 10,
+  "queried": 418,
+  "uncovered": 34,
   "uncoveredIds": [
    "1399",
    "1497",
    "1498",
+   "1545",
+   "1546",
+   "1553",
+   "1554",
+   "1555",
+   "1556",
+   "1839",
+   "1840",
+   "236",
+   "237",
+   "238",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
    "459",
    "460",
    "462",
    "463",
    "464",
    "466",
-   "815"
+   "603",
+   "606",
+   "815",
+   "895"
   ],
   "reasons": {
    "noCode": [
@@ -105,7 +154,32 @@
     "466",
     "815"
    ],
-   "failed": [],
+   "failed": [
+    "1545",
+    "1546",
+    "1553",
+    "1554",
+    "1555",
+    "1556",
+    "1839",
+    "1840",
+    "236",
+    "237",
+    "238",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288",
+    "289",
+    "290",
+    "291",
+    "603",
+    "606",
+    "895"
+   ],
    "outOfWindow": [],
    "unclassified": []
   },
