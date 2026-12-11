@@ -759,6 +759,7 @@
 '基金管理费': 'Mgmt fee',
 '管理费': 'Mgmt fee',
 '级别': 'level',
+'标记': 'indicator',
 '近 1 年回报': '1Y return',
 '近 5 年年化': '5Y ann.',
 '近 10 年年化': '10Y ann.',

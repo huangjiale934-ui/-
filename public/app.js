@@ -1085,7 +1085,7 @@
     scheme: '<th scope="col" data-c="scheme" data-i18n-parts data-k="scheme" data-defdir="asc" class="sortable fz">强积金计划 <span class="arrow">↕</span></th>',
     type: '<th scope="col" data-c="type" data-i18n-parts data-k="typeFull" data-defdir="asc" class="sortable">基金种类 <span class="arrow">↕</span></th>',
     risk: '<th scope="col" data-c="risk" data-i18n-parts data-k="risk" data-defdir="asc" class="sortable c">风险<br>级别 <span class="arrow">↕</span></th>',
-    riskInd: '<th scope="col" data-c="riskInd" data-i18n-parts data-k="riskInd" data-defdir="desc" class="sortable r">风险<br>标记 <span class="arrow">↕</span></th>',
+    riskInd: '<th scope="col" data-c="riskInd" data-i18n-parts data-k="riskInd" data-defdir="desc" class="sortable r">风险 <br>标记 <span class="arrow">↕</span></th>',
     nav: '<th scope="col" data-c="nav" data-i18n-parts data-k="nav" data-defdir="desc" class="sortable r" title="取自各受托人官网公布的单位资产净值；悬浮每个数值可看来源与估值日">单位资产净值 <span class="arrow">↕</span></th>',
     selfD1: '<th scope="col" data-c="selfD1" data-i18n-parts data-k="selfD1" data-defdir="desc" class="sortable r">日涨跌 <span class="arrow">↕</span></th>',
     selfW1: '<th scope="col" data-c="selfW1" data-i18n-parts data-k="selfW1" data-defdir="desc" class="sortable r">近1周 <span class="arrow">↕</span></th>',

@@ -396,7 +396,7 @@
     sel: '<th scope="col" class="fselcol" data-c="sel"></th>',
     fund: '<th scope="col" data-c="fund" data-lsk="fund" data-i18n-parts class="sortable fz">基金名称 <span class="arrow">↕</span></th>',
     risk: '<th scope="col" data-c="risk" data-lsk="risk" data-i18n-parts class="sortable c">风险<br>级别 <span class="arrow">↕</span></th>',
-    riskInd: '<th scope="col" data-c="riskInd" data-lsk="riskInd" data-i18n-parts class="sortable c" data-tip="积金局公布的基金风险标记（%），通常为近三年年化标准差；官方未满三年者标 n.a.">风险<br>标记 <span class="arrow">↕</span></th>',
+    riskInd: '<th scope="col" data-c="riskInd" data-lsk="riskInd" data-i18n-parts class="sortable c" data-tip="积金局公布的基金风险标记（%），通常为近三年年化标准差；官方未满三年者标 n.a.">风险 <br>标记 <span class="arrow">↕</span></th>',
     nav: '<th scope="col" data-c="nav" data-lsk="nav" data-i18n-parts class="sortable r">单位资产净值 <span class="arrow">↕</span></th>',
     selfD1: '<th scope="col" data-c="selfD1" data-lsk="selfD1" data-i18n-parts class="sortable r">日涨跌 <span class="arrow">↕</span></th>',
     selfM1: '<th scope="col" data-c="selfM1" data-lsk="selfM1" data-i18n-parts class="sortable r">近1个月 <span class="arrow">↕</span></th>',
