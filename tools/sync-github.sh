@@ -101,6 +101,9 @@ for i in 1 2 3 4 5; do
   # （GitHub schedule 实测会被丢弃/延迟数小时；deploy.yml 只在 schedule 或 [run-data] 时抓数据）
   TAG=""
   if [ "${MPF_RUN_DATA:-0}" = "1" ]; then TAG=" [run-data]"; SKIP=""; fi
+  # 2026-12-11：MPF_QUARTERLY_NOW=1 时带 [quarterly-now]，让云端只跑季度作业（不抓净值），
+  # 用于验证季度链路（BCT/交通/恒生等）在 runner 上确实能跑通。
+  if [ "${MPF_QUARTERLY_NOW:-0}" = "1" ]; then TAG="$TAG [quarterly-now]"; SKIP=""; fi
   COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "data: daily sync $(date +%F)$TAG$SKIP") || { echo "commit-tree 失败"; exit 1; }
   if git push origin "$COMMIT:main" 2>&1 | tail -2; then
     if git ls-remote origin refs/heads/main 2>/dev/null | grep -q "$COMMIT"; then

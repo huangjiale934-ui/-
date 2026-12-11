@@ -2107,7 +2107,7 @@ window.buildTopBarsSVG = function (d, opts) {
       '<text x="' + f1(x0 + bw + 12) + '" y="' + (y + 29) + '" class="tb-val">' + nf(it.w, 2) + '%</text>';
   });
   const sum = items.reduce((a, x) => a + x.w, 0);
-  const SRC = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 環富通' };
+  const SRC = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 經濟通' };
   const sk = String(d.src || '').toLowerCase();
   const srcLine = '數據來源：' + (SRC[sk] || sk || '—') + ' · 截至 ' + (d.asOf || '—');
   const style = '<style>' +
@@ -2144,7 +2144,7 @@ window.buildHoldAllocSheet = async function (entries, opts) {
   let charted = 0;
   if (window.ensureHoldings) { try { await window.ensureHoldings(null); } catch (e) {} }
   const HLD = window.__HLDG && window.__HLDG.funds ? window.__HLDG.funds : {};
-  const SRC3 = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 環富通' };
+  const SRC3 = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 經濟通' };
   const src3 = (k) => SRC3[String(k || '').toLowerCase()] || (k || '—');
   const n2 = (v) => (v == null || !isFinite(+v) ? '' : +v);
   const rows = [];
@@ -2443,7 +2443,7 @@ window.buildRoseSVG = function (d, titleText, opts) {
     '<text x="' + CX + '" y="' + (CY + 20) + '" text-anchor="middle" class="alr3-sub">' + esc(TT('投資組合')) + ' · ' + n + ' ' + esc(TT('類資產')) + '</text>';
 
   /* 数据来源：卡片左下角（规格七），保持繁体 */
-  const SRC_NAME = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 環富通' };
+  const SRC_NAME = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 經濟通' };
   const srcKey = String(d.src || '').toLowerCase();
   const srcName = SRC_NAME[srcKey] || (srcKey ? srcKey.charAt(0).toUpperCase() + srcKey.slice(1) : '—');
   const srcLine = '數據來源：' + srcName + ' · 截至 ' + (d.asOf || '—') + ' · 佔基金資產淨值百分比';

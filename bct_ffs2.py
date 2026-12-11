@@ -36,6 +36,45 @@ def norm(s):
     return s
 
 
+
+def top10_mixed_lines(t):
+    """「十大持仓 + 资产分布」上下混排在同一列时的解析。
+
+    2026-12-11（打磨）：信安「動力」系列把两块内容压在同一列，每行形如
+        iShares Core S&P 500 ETF 15.1
+        US Equities 美國股票 62.5
+        Invesco QQQ Trust 13.4 Hong Kong/China Equities 香港/中國股票 2.8
+    旧实现把整行当持仓名，或截断位置不准，只能拿到 7–9 条。这里改成：
+    取每行第一个「权重」之前的文字作名称；名称里含资产类别关键词的直接丢弃。
+    """
+    out = []
+    lines = [x.strip() for x in t.split('\n') if x.strip()]
+    start = 0
+    for k, ln in enumerate(lines):
+        if 'Top 10 Holdings' in ln or '十大主要投資' in ln or '十大投資' in ln:
+            start = k + 1
+            break
+    drop = re.compile(r"(股票|債券|現金|貨幣|其他|Equities|Equity|Bonds|Bond|Cash|Money Market|Other)")
+    for ln in lines[start:]:
+        if ln.startswith('*') or ln.startswith('投資或包括'):
+            continue
+        m = re.match(r"^(.*?)\s+(\d{1,2}(?:\.\d)?)\b", ln)
+        if not m:
+            continue
+        nm = m.group(1).strip()
+        w = float(m.group(2))
+        if not nm or drop.search(nm):
+            continue
+        # 纯地区名的分布行（如 "Asia 69.0"）不含「股票/Equities」字样，会被误当持仓
+        if re.fullmatch(r"(Asia|Europe|Japan|Global|Pacific|Americas|US|Hong Kong|China)", nm):
+            continue
+        if any(abs(w - o['weight']) < 1e-9 and o['name'] == nm for o in out):
+            continue
+        out.append({'name': nm, 'weight': w})
+        if len(out) >= 10:
+            break
+    return out
+
 def asof_of(t):
     m = re.search(r"截至\s*(\d{2})/(\d{2})/(\d{4})", t)
     if m:
@@ -248,7 +287,9 @@ def run_file(path, hld, FN, dry=False, quiet=False):
         if not cand:
             continue
         x = cand[0]
-        if "十大投資" in t or "十大主要投資" in t:
+        if "Top 10 Holdings" in t and "Fund Allocation" in t:
+            top = top10_mixed_lines(t)      # 持仓与分布压在同一列（動力系列）
+        elif "十大投資" in t or "十大主要投資" in t:
             # 2026-12-10（实测）：信安系同一册里两种排版混排 —— 800/明智/易富多数页是左右双栏
             # （必须按列取），但「動力」系列是单栏行式；只用双栏会取到 8 条，随后因
             # 「旧数据条数更多」被判为退化而整只不更新。改为两种都跑、取条数多的。

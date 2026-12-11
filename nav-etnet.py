@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """nav-etnet.py —— 108 只（富達/海通/東亞/萬通/AMTD）当日净值刷新
-数据源：etnet 環富通（mpfDetail.do）「價格 (HKD)（截至 YYYY/MM/DD）」
-写入：data/nav.json items（按 方案+基金名 匹配定位），src='etnet 環富通（官方價，逐日）'
+数据源：etnet 經濟通（mpfDetail.do）「價格 (HKD)（截至 YYYY/MM/DD）」
+写入：data/nav.json items（按 方案+基金名 匹配定位），src='etnet 經濟通（官方價，逐日）'
 """
 import json
 import os
@@ -78,7 +78,7 @@ def main():
             it["nav"] = price
             it["na"] = False
             it["asOf"] = asOf
-            it["src"] = "etnet 環富通（官方價，逐日）"
+            it["src"] = "etnet 經濟通（官方價，逐日）"
             it["srcUrl"] = "https://www.etnet.com.hk/www/tc/mpf/fund_detail.php?fund=%s" % m["etnet"]
             ok += 1
             dates[asOf] = dates.get(asOf, 0) + 1
@@ -89,7 +89,7 @@ def main():
     navj["items"] = items
     navj["updatedAt"] = int(time.time() * 1000)
     srcs = [x for x in (navj.get("sources") or []) if x.get("key") != "etnet"]
-    srcs.append({"key": "etnet", "label": "etnet 環富通（官方價，逐日）",
+    srcs.append({"key": "etnet", "label": "etnet 經濟通（官方價，逐日）",
                  "url": "https://www.etnet.com.hk/www/tc/mpf/",
                  "asOf": max(dates) if dates else "", "count": ok, "na": 0})
     navj["sources"] = srcs

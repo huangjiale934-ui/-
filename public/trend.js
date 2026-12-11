@@ -678,7 +678,7 @@ window.TREND = (function () {
         const imgCol = Math.max(nCols2, 3) + 1;
         /* ---------- Sheet3：前十大持仓 + 投资组合分布（2026-10-30 用户要求，单独一张表） ---------- */
         const HLD = window.__HLDG && window.__HLDG.funds ? window.__HLDG.funds : {};
-        const SRC3 = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 環富通' };
+        const SRC3 = { manulife: 'Manulife', aia: 'AIA', bct: 'BCT', hsbc: 'HSBC', hangseng: 'Hang Seng', bocpt: '中銀保誠', bea: 'BEA', fidelity: 'Fidelity', sunlife: 'Sun Life', haitong: 'Haitong', bocom: '交通銀行信託', yflife: '萬通信託', chinalife: '中國人壽信託', shkp: '新地／渣打信託', amtd: 'AMTD', etnet: 'etnet 經濟通' };
         const src3 = (k) => SRC3[String(k || '').toLowerCase()] || (k || '—');
         /* 「持仓与分布」：公共函数（榜单页导出共用同一份） */
         const sheet3 = window.buildHoldAllocSheet
