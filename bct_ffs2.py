@@ -68,6 +68,9 @@ def top10_mixed_lines(t):
         # 纯地区名的分布行（如 "Asia 69.0"）不含「股票/Equities」字样，会被误当持仓
         if re.fullmatch(r"(Asia|Europe|Japan|Global|Pacific|Americas|US|Hong Kong|China)", nm):
             continue
+        # 中文名后跟的 1/2/3 是脚注编号，不是权重（"騰訊控股 1"），否则会把真持仓挤掉
+        if not re.search(r"[A-Za-z]", nm) and float(m.group(2)).is_integer():
+            continue
         if any(abs(w - o['weight']) < 1e-9 and o['name'] == nm for o in out):
             continue
         out.append({'name': nm, 'weight': w})
@@ -287,7 +290,7 @@ def run_file(path, hld, FN, dry=False, quiet=False):
         if not cand:
             continue
         x = cand[0]
-        if "Top 10 Holdings" in t and "Fund Allocation" in t:
+        if re.search(r"(Top 10 Holdings|十大投資|十大主要投資)", t) and re.search(r"(Fund Allocation|Asset Allocation|投資分布)", t):
             top = top10_mixed_lines(t)      # 持仓与分布压在同一列（動力系列）
         elif "十大投資" in t or "十大主要投資" in t:
             # 2026-12-10（实测）：信安系同一册里两种排版混排 —— 800/明智/易富多数页是左右双栏
