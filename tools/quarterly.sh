@@ -211,7 +211,10 @@ fi
 
 [ -f fetch-manulife-detail.py ] && run "宏利持仓/分布（官方API）"    "$PY" fetch-manulife-detail.py
 [ -f alloc_fill.py ]        && run "通用持仓/分布抓取(alloc_fill)"  "$PY" alloc_fill.py
-[ -f bct_ffs_auto.py ]      && run "BCT 便览自动发现"               "$PY" bct_ffs_auto.py
+# 2026-12-11（云端日志实证）：bct_ffs_auto.py 通过页面链接"自动发现"到的是
+# S800_FFS_2026Q2.pdf / Smart_FFS_2026Q2.pdf 等**上一季**文件，写完后被护栏整批回滚。
+# BCT 已改由下方「稳定名 + 浏览器头」的 fetch_bct() 统一处理，这里不再重复抓。
+# [ -f bct_ffs_auto.py ] && run "BCT 便览自动发现" "$PY" bct_ffs_auto.py
 # 2026-11-23（用户要求：不许再拿「缺输入 PDF」当借口）：
 # 中銀保誠「我的強積金」基金便覽 —— 先按季度文件名探测并下载，再解析；下载失败才跳过。
 if "$NODE" tools/fetch-pdf.js --bocpt tmp/bocpt_fs.pdf >> "$LOG" 2>&1; then
@@ -245,13 +248,17 @@ if "$NODE" tools/fetch-pdf.js --bocom tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
   if "$PY" tools/parse-bocom-q3.py tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
     echo "  ✔ 交通持仓(Q3双栏)" >> "$LOG"
   else
-    run "交通持仓(旧版兜底)" "$PY" bocom_holdings.py tmp/bocom_ffs.pdf
+    # 2026-12-11（云端日志实证）：旧坐标解析器在 Q3 双栏页会产出 2–3 行、合计 32%/59% 的垃圾，
+    # 虽被护栏回滚但污染日志。宁可不写也不写坏。
+    echo "  · 交通：Q3 双栏解析未识别，跳过（不用旧解析器兜底）" >> "$LOG"
   fi
 else
   # 2026-11-26（领导批准）：交通官网列表改版/为空时，回退到积金局托管的便覽（MT00393）
   if "$NODE" tools/mpfa-ffs.js --get "交通銀行愉盈退休強積金計劃" tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
     echo "  ✔ 交通便覽下載（MPFA 回退源）" >> "$LOG"
-    run "交通持仓（MPFA 回退）" "$PY" bocom_holdings.py tmp/bocom_ffs.pdf
+    if ! "$PY" tools/parse-bocom-q3.py tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
+      echo "  · 交通（MPFA 回退）：版面不匹配，跳过" >> "$LOG"
+    fi
   else
     echo "  ✘ 交通便覽下載失敗（受托人站 + 積金局回退源均不可用）" >> "$LOG"
   fi
@@ -267,7 +274,8 @@ if "$NODE" tools/fetch-pdf.js --ht tmp/ht_pdf3/Haitong_Korea_Fund.pdf >> "$LOG" 
 else
   echo "  ✘ 海通便覽下載失敗（官网列表页未给出 PDF，下次再试）" >> "$LOG"
 fi
-[ -f bct_holdings.py ]      && run "BCT 持仓"                       "$PY" bct_holdings.py
+# 同上：bct_holdings.py 走 fundInformation API，拿到的仍是旧季；由 fetch_bct() 取代。
+# [ -f bct_holdings.py ] && run "BCT 持仓" "$PY" bct_holdings.py
 # 友邦（月报）：URL 可按月拼（fetch-aia-fpr.py 的规律），但持仓解析页码需逐期核对，
 # 未自动化；永明 SLR：官网 JS 拼接，需 Chrome 人工下载后跑 sunlife_holdings.py --force。
 # AMTD：由自动化任务提示词单独处理（Chrome 下载 Google Drive）。

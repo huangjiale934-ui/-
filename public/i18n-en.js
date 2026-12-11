@@ -1759,7 +1759,7 @@
 '海通國際官網 PerformanceChart API（逐日單位價格）': "Haitong official site (PerformanceChart API, daily)",
 '萬通信託官網基金價格歷史 API（逐日單位價格）': "YF Life official site (fund price history API, daily)",
 '中國人壽信託官網（OnePartner API）': "China Life official site (OnePartner API)",
-'經濟通（HKET）強積金每日價格（新地計劃官方指定渠道）': "HKET daily MPF prices (designated channel for SHKP scheme)",
+'香港經濟日報（HKET）強積金每日價格（新地計劃官方指定渠道）': "HKET daily MPF prices (designated channel for SHKP scheme)",
 
 /* 2026-11-23：导出中心字段分组标题 */
 '净值与回报': "NAV & returns",
