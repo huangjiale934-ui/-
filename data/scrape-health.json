@@ -1,13 +1,13 @@
 {
- "updatedAt": 1796954403719,
+ "updatedAt": 1796976004888,
  "day": "2026-12-11",
  "summary": {
   "total": 24,
-  "ok": 23,
+  "ok": 24,
   "structMiss": 0,
   "empty": 0,
   "missing": 0,
-  "failed": 1,
+  "failed": 0,
   "notRendered": 0,
   "degraded": 0
  },
@@ -21,8 +21,8 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-07-31",
-   "rawBytes": 17621
+   "asOf": "2026-12-09",
+   "rawBytes": 1504
   },
   {
    "key": "HSBC",
@@ -197,12 +197,12 @@
    "label": "友邦強積金優選計劃（友邦信托）",
    "file": "AIA.html",
    "p": "aiaTable",
-   "status": "failed",
-   "node": "源文件",
-   "detail": "下载/渲染无效（已重试 1 次）",
-   "count": 0,
-   "asOf": "",
-   "rawBytes": 0
+   "status": "ok",
+   "node": "",
+   "detail": "",
+   "count": 20,
+   "asOf": "2026-12-09",
+   "rawBytes": 461316
   },
   {
    "key": "YF",
@@ -213,7 +213,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -237,7 +237,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -261,7 +261,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -475,11 +475,11 @@
    "day": "2026-12-11",
    "summary": {
     "total": 24,
-    "ok": 23,
+    "ok": 24,
     "structMiss": 0,
     "empty": 0,
     "missing": 0,
-    "failed": 1,
+    "failed": 0,
     "notRendered": 0,
     "degraded": 0
    }

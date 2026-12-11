@@ -1,91 +1,62 @@
 {
- "at": "2026-12-11T03:52:20.276Z",
- "latest": "2026-12-09",
- "marketLatest": "2026-12-10",
- "fundLag": 1,
- "marketAge": 1,
- "globalAge": 2,
- "maxLag": 4,
- "hardLag": 10,
- "warnCount": 0,
- "hard": false,
- "items": [
-  {
-   "trustee": "HSBC",
-   "count": 79,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
+ "checkedAt": "2026-12-11T08:13:18.920Z",
+ "checkedAtHKT": "2026-12-11 16:13:18",
+ "ok": true,
+ "problems": [],
+ "detail": {
+  "A": {
+   "navLatest": "2026-12-09",
+   "count": 453,
+   "updatedAt": 1796955075346,
+   "build": "2026-12-11-an",
+   "status": {
+    "phase": "done",
+    "step": "早晨净值更新完成",
+    "finishedAt": "10:11",
+    "day": "2026-12-11",
+    "host": "workbuddy"
+   }
   },
-  {
-   "trustee": "中國人壽",
-   "count": 10,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
+  "B": {
+   "navLatest": "2026-12-09",
+   "count": 453,
+   "updatedAt": 1796955075346,
+   "build": "2026-12-11-an",
+   "status": {
+    "phase": "done",
+    "step": "早晨净值更新完成",
+    "finishedAt": "10:11",
+    "day": "2026-12-11",
+    "host": "workbuddy"
+   }
   },
-  {
-   "trustee": "中銀保誠",
-   "count": 34,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "交通",
-   "count": 14,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "友邦信託",
-   "count": 21,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "宏利",
-   "count": 28,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "東亞",
-   "count": 40,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "永明",
-   "count": 31,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "渣打信托",
-   "count": 10,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "萬通",
-   "count": 14,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  },
-  {
-   "trustee": "銀聯信託",
-   "count": 171,
-   "latest": "2026-12-09",
-   "lagDays": 1,
-   "exempt": null
-  }
- ]
+  "referenceLatest": "2026-12-09",
+  "today": "2026-12-11",
+  "issues": [
+   {
+    "level": "warn",
+    "text": "季度链路未完成：BCT-S800_FFS 下载失败"
+   },
+   {
+    "level": "warn",
+    "text": "季度链路未完成：p24 目及基金：未匹配清单"
+   },
+   {
+    "level": "warn",
+    "text": "季度链路未完成：p24 目及基金：未匹配清单"
+   },
+   {
+    "level": "warn",
+    "text": "持仓配置合计 100–101%（官方舍入，无需处理）：44 条（146:100.08 160:100.02 218:100.60 219:100.10 223:100.10 302:100.20 303:100.10 304:100.10 306:100.10 307:100.30 318:100.10 319:100.10 …）"
+   },
+   {
+    "level": "warn",
+    "text": "前十大不足 10 条：166:9 216:8 365:9 433:9 460:7 841:9 1543:9"
+   },
+   {
+    "level": "warn",
+    "text": "部分来源净值滞后 4 天（见 data/freshness.json）"
+   }
+  ]
+ }
 }
