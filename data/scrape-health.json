@@ -1,13 +1,13 @@
 {
- "updatedAt": 1796913681637,
- "day": "2026-12-10",
+ "updatedAt": 1796954403719,
+ "day": "2026-12-11",
  "summary": {
   "total": 24,
-  "ok": 24,
+  "ok": 23,
   "structMiss": 0,
   "empty": 0,
   "missing": 0,
-  "failed": 0,
+  "failed": 1,
   "notRendered": 0,
   "degraded": 0
  },
@@ -21,8 +21,8 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-12-08",
-   "rawBytes": 17622
+   "asOf": "2026-07-31",
+   "rawBytes": 17621
   },
   {
    "key": "HSBC",
@@ -57,7 +57,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -69,7 +69,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 11,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -81,7 +81,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -93,7 +93,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -117,8 +117,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-08",
-   "rawBytes": 45397
+   "asOf": "2026-12-09",
+   "rawBytes": 45410
   },
   {
    "key": "BCT-Strategic",
@@ -129,8 +129,8 @@
    "node": "",
    "detail": "",
    "count": 26,
-   "asOf": "2026-12-08",
-   "rawBytes": 36559
+   "asOf": "2026-12-09",
+   "rawBytes": 36567
   },
   {
    "key": "BCT-S800",
@@ -141,8 +141,8 @@
    "node": "",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-08",
-   "rawBytes": 37647
+   "asOf": "2026-12-09",
+   "rawBytes": 37664
   },
   {
    "key": "BCT-Smart",
@@ -153,8 +153,8 @@
    "node": "",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-08",
-   "rawBytes": 18930
+   "asOf": "2026-12-09",
+   "rawBytes": 18935
   },
   {
    "key": "BCT-Simple",
@@ -165,8 +165,8 @@
    "node": "",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-08",
-   "rawBytes": 13630
+   "asOf": "2026-12-09",
+   "rawBytes": 13633
   },
   {
    "key": "BCT-Industry",
@@ -177,8 +177,8 @@
    "node": "",
    "detail": "",
    "count": 12,
-   "asOf": "2026-12-08",
-   "rawBytes": 20131
+   "asOf": "2026-12-09",
+   "rawBytes": 20136
   },
   {
    "key": "SunLife",
@@ -189,7 +189,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 31,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -197,12 +197,12 @@
    "label": "友邦強積金優選計劃（友邦信托）",
    "file": "AIA.html",
    "p": "aiaTable",
-   "status": "ok",
-   "node": "",
-   "detail": "",
-   "count": 20,
-   "asOf": "2026-12-08",
-   "rawBytes": 473072
+   "status": "failed",
+   "node": "源文件",
+   "detail": "下载/渲染无效（已重试 1 次）",
+   "count": 0,
+   "asOf": "",
+   "rawBytes": 0
   },
   {
    "key": "YF",
@@ -225,7 +225,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-09",
    "rawBytes": 0
   },
   {
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-11-24",
-   "summary": {
-    "total": 24,
-    "ok": 23,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 1,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-11-25",
    "summary": {
@@ -480,6 +467,19 @@
     "empty": 0,
     "missing": 0,
     "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "summary": {
+    "total": 24,
+    "ok": 23,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 1,
     "notRendered": 0,
     "degraded": 0
    }

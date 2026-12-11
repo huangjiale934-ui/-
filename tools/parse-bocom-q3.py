@@ -143,7 +143,8 @@ def main():
         print("写入 %d 只（未匹配/不足 %d 处）" % (ok, miss))
     else:
         print("dry：可写 %d 只（未匹配/不足 %d）" % (ok, miss))
-    return 0
+    # 一只都没认出来 → 交给旧版解析器兜底（退出码 2 便于 shell 判断）
+    return 0 if ok else 2
 
 
 if __name__ == "__main__":

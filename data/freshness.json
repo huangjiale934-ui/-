@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T15:19:33.153Z",
+ "at": "2026-12-11T02:27:19.785Z",
  "latest": "2026-12-09",
  "marketLatest": "2026-12-10",
  "fundLag": 1,
@@ -20,8 +20,8 @@
   {
    "trustee": "中國人壽",
    "count": 10,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   },
   {
@@ -41,15 +41,15 @@
   {
    "trustee": "友邦信託",
    "count": 21,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   },
   {
    "trustee": "宏利",
    "count": 28,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   },
   {
@@ -69,22 +69,22 @@
   {
    "trustee": "渣打信托",
    "count": 10,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   },
   {
    "trustee": "萬通",
    "count": 14,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   },
   {
    "trustee": "銀聯信託",
    "count": 171,
-   "latest": "2026-12-08",
-   "lagDays": 2,
+   "latest": "2026-12-09",
+   "lagDays": 1,
    "exempt": null
   }
  ]

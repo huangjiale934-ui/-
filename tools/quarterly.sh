@@ -223,7 +223,13 @@ fi
 # 走 getContentPath.do 拿真实文件路径（路径含上传批次目录，无法按规律拼）。
 if "$NODE" tools/fetch-pdf.js --bocom tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
   echo "  ✔ 交通便覽下載" >> "$LOG"
-  run "交通持仓" "$PY" bocom_holdings.py tmp/bocom_ffs.pdf
+  # 2026-12-10（接手）：2026Q3 起便覽改双栏、每页两只，旧坐标解析器会串行（9/7/9 条）。
+  # 先跑新解析器；认不出任何基金（退出码 2）才回退旧版。
+  if "$PY" tools/parse-bocom-q3.py tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then
+    echo "  ✔ 交通持仓(Q3双栏)" >> "$LOG"
+  else
+    run "交通持仓(旧版兜底)" "$PY" bocom_holdings.py tmp/bocom_ffs.pdf
+  fi
 else
   # 2026-11-26（领导批准）：交通官网列表改版/为空时，回退到积金局托管的便覽（MT00393）
   if "$NODE" tools/mpfa-ffs.js --get "交通銀行愉盈退休強積金計劃" tmp/bocom_ffs.pdf >> "$LOG" 2>&1; then

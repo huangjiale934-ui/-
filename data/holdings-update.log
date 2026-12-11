@@ -5708,3 +5708,254 @@ PDF 清单：tmp/hsbc_ffs.pdf→滙豐強積金智選計劃
   · tmp/hsbc_ffs.pdf → asOf=2026-09-30
 处理基金 20 只 已写盘 ｜跳过倒退 0 处
   ✔ 滙豐持仓(官方FFS)
+可补 0 / 仍旧 0 / 条数不足 0 / 索引未覆盖 18（缺口 84）
+已写入 data/holdings.json
+  ✔ 富達等第三方补仓(mpf.hk)
+  ✘ BCT-S800_FFS 下载失败（https://www.bcthk.com/content/dam/bcthk-sites/documents/publications/investment_related_information/S800_FFS.pdf）
+  ✔ BCT-Smart_FFS → tmp/Smart_FFS.pdf
+  ✔ BCT-Simple_FFS → tmp/Simple_FFS.pdf
+
+== Smart_FFS.pdf → 计划 明智之選（14 只）
+  ✔ p3 #1496 信安65 歲後基金              2026-09-30 top10=10 首行=Invesco QQQ Trust 4.1
+  ✔ p4 #1495 信安核心累積基金               2026-09-30 top10=10 首行=Invesco QQQ Trust 2.9
+  ✔ p7 #918 信安動力亞洲債券基金             2026-09-30 top10=10 首行=iShares 20+ Year Treasury  8.5
+  ✔ p8 #839 信安動力環球債券基金             2026-09-30 top10=10 首行=iShares 20+ Year Treasury  7.0
+  ✔ p11 #148 信安增長基金                 2026-09-30 top10=10 首行=iShares Core CSI 300 ETF 4.6
+  ✔ p12 #149 信安均衡基金                 2026-09-30 top10=10 首行=iShares Core CSI 300 ETF 3.9
+  ✔ p13 #158 信安平穩基金                 2026-09-30 top10=10 首行=Invesco QQQ Trust 3.4
+  ✔ p14 #151 信安 - 強積金保守基金           2026-09-30 top10=10 首行=OCBC Bank (HK) Ltd 2.9% 11 6.5
+  ✔ p15 #150 信安流動基金                 2026-09-30 top10=10 首行=UBS AG London 3.85% 29 Apr 2.9
+  ✔ p16 #1379 信安 - 恒指基金              2026-09-30 top10=10 首行=HSBC Holdings 匯豐控股 7.9
+
+写入 10 ；holdings 共 451
+  ✔ BCT持仓(Smart_FFS.pdf)
+
+== Simple_FFS.pdf → 计划 易富之選（10 只）
+  ✔ p3 #1494 信安65 歲後基金              2026-09-30 top10=10 首行=Invesco QQQ Trust 4.1
+  ✔ p4 #1493 信安核心累積基金               2026-09-30 top10=10 首行=Invesco QQQ Trust 2.9
+  ✔ p7 #162 信安動力環球債券基金             2026-09-30 top10=10 首行=iShares 20+ Year Treasury  7.0
+  ✔ p9 #168 信安增長基金                 2026-09-30 top10=10 首行=iShares Core CSI 300 ETF 4.6
+  ✔ p10 #167 信安均衡基金                 2026-09-30 top10=10 首行=iShares Core CSI 300 ETF 3.9
+  ✔ p11 #163 信安平穩基金                 2026-09-30 top10=10 首行=Invesco QQQ Trust 3.4
+  ✔ p12 #165 信安 - 強積金保守基金           2026-09-30 top10=10 首行=OCBC Bank (HK) Ltd 2.9% 11 6.5
+
+写入 7 ；holdings 共 451
+  ✔ BCT持仓(Simple_FFS.pdf)
+  ✔ 我的強積金FFS → tmp/mychoice_ffs.pdf
+✔ #822 我的香港股票基金 top10=10 alloc=7 asOf=2026-09-30
+✔ #824 我的香港追蹤指數基金 top10=10 alloc=16 asOf=2026-09-30
+✔ #821 我的中國股票基金 top10=10 alloc=6 asOf=2026-09-30
+✔ #2401 我的美洲股票基金 top10=10 alloc=6 asOf=2026-09-30
+✔ #2399 我的歐洲優勢股票指數基金 top10=10 alloc=6 asOf=2026-09-30
+✔ #820 我的亞洲股票基金 top10=10 alloc=8 asOf=2026-09-30
+✔ #819 我的環球股票基金 top10=10 alloc=9 asOf=2026-09-30
+✔ #1543 我的核心累積基金 top10=9 alloc=2 asOf=2026-09-30
+✔ #1544 我的65歲後基金 top10=10 alloc=1 asOf=2026-09-30
+✔ #816 我的增長基金 top10=10 alloc=6 asOf=2026-09-30
+✔ #817 我的均衡基金 top10=10 alloc=1 asOf=2026-09-30
+✔ #818 我的平穩基金 top10=10 alloc=2 asOf=2026-09-30
+✔ #826 我的港元債券基金 top10=10 alloc=6 asOf=2026-09-30
+✔ #2400 我的中國國債及政策性銀行債券追蹤指數 top10=10 alloc=0 asOf=2026-09-30
+✔ #825 我的環球債券基金 top10=10 alloc=9 asOf=2026-09-30
+✔ #1359 我的人民幣及港元貨幣市場基金 top10=10 alloc=0 asOf=2026-09-30
+✔ #827 我的強積金保守基金 top10=10 alloc=1 asOf=2026-09-30
+✘ p24 目及基金：未匹配清单
+完成：写入 17 只；holdings 共 451
+  ✔ 我的強積金持仓
+  · 永明：本季持仓已齐，跳过下载/解析
+  · 中國人壽：本季持仓已齐，跳过下载/解析
+待下载：16 只
+ERR fetch failed
+  ✘ AMTD下载(Chrome)
+  · AMTD：未下载到 PDF，跳过解析
+宏利系目标 67 只
+  [!] CADB 安聯強積金核心累積基金 - 單位 获取失败
+  [!] CADT 安聯強積金核心累積基金 - 單位 获取失败
+  [!] 65DA 安聯強積金65歲後基金 - 單位 获取失败
+  [!] 65DB 安聯強積金65歲後基金 - 單位 获取失败
+  [!] 65DT 安聯強積金65歲後基金 - 單位 获取失败
+  [!] SHK150 宏利MPF退休收益基金 获取失败
+  [!] RBOA 安聯香港基金 - 單位A 获取失败
+  [!] RBOB 安聯香港基金 - 單位B 获取失败
+  [!] RBOT 安聯香港基金 - 單位T 获取失败
+  [!] RBIA 安聯亞洲基金 - 單位A 获取失败
+  [!] RBIB 安聯亞洲基金 - 單位B 获取失败
+  [!] RBIT 安聯亞洲基金 - 單位T 获取失败
+  [!] RBBA 安聯均衡基金 - 單位A 获取失败
+  [!] RBBB 安聯均衡基金 - 單位B 获取失败
+  [!] RBBT 安聯均衡基金 - 單位T 获取失败
+  [!] RBRA 安聯靈活均衡基金 - 單位A 获取失败
+  [!] RBRB 安聯靈活均衡基金 - 單位B 获取失败
+  [!] RBRT 安聯靈活均衡基金 - 單位T 获取失败
+  [!] RBSA 安聯穩定增長基金 - 單位A 获取失败
+  [!] RBSB 安聯穩定增長基金 - 單位B 获取失败
+  [!] RBST 安聯穩定增長基金 - 單位T 获取失败
+  [!] RBCA 安聯穩定資本基金 - 單位A 获取失败
+  [!] RBCB 安聯穩定資本基金 - 單位B 获取失败
+  [!] RBCT 安聯穩定資本基金 - 單位T 获取失败
+  [!] RBPA 安聯強積金保守基金 - 單位A 获取失败
+  [!] RBPB 安聯強積金保守基金 - 單位B 获取失败
+  [!] RBPT 安聯強積金保守基金 - 單位T 获取失败
+  [!] RBGA 安聯增長基金 - 單位A 获取失败
+  [!] RBGB 安聯增長基金 - 單位B 获取失败
+  [!] RBGT 安聯增長基金 - 單位T 获取失败
+  [!] SHK132 宏利MPF香港債券基金 获取失败
+  [!] SHK123 宏利MPF增長基金 获取失败
+  [!] SHK122 宏利MPF穩健基金 获取失败
+  进度 50/67
+  进度 60/67
+
+完成：持仓 34 只（holdings 共 451）· 官方回报 34 只（trustee-perf 共 202）· 失败 33
+  ✔ 宏利持仓/分布（官方API）
+补入 0 只；有资产分布 451 / 451
+  ✔ 通用持仓/分布抓取(alloc_fill)
+发现 8 份：
+  行業計劃           IS_Fact_Sheet.pdf                          5577KB
+  積金之選           MTS_Fact_Sheet.pdf                         4862KB
+  策略計劃           IV_Fact_Sheet.pdf                          701KB
+  明智之選           Smart_FFS_2026Q2.pdf                       1646KB
+  易富之選           Simple_FFS_2026Q2.pdf                      1226KB
+  800系列          S800_FFS_2026Q2.pdf                        1733KB
+  積金之選(季報)       MTS_Fact_Sheet_Q326.pdf                    4862KB
+  策略計劃(月報)       Strategic-MPF-Factsheet-(A)-202610.pdf     701KB
+  IS_Fact_Sheet.pdf                          新写入 12
+  MTS_Fact_Sheet.pdf                         新写入 26
+  IV_Fact_Sheet.pdf                          新写入 13
+  Smart_FFS_2026Q2.pdf                       新写入 9
+  Simple_FFS_2026Q2.pdf                      新写入 6
+  S800_FFS_2026Q2.pdf                        新写入 17
+  MTS_Fact_Sheet_Q326.pdf                    新写入 26
+  Strategic-MPF-Factsheet-(A)-202610.pdf     新写入 13
+自动解析写入 122；holdings 共 451
+  ✔ BCT 便览自动发现
+✔ 3126KB → tmp/bocpt_fs.pdf
+  https://www.bocpt.com/media/2718/my-choice-fund-factsheet-2q26.pdf
+  ✔ 中銀保誠便覽下載
+skip #822 asOf 倒退 2026-09-30 → 2026-06-30
+skip #824 asOf 倒退 2026-09-30 → 2026-06-30
+skip #821 asOf 倒退 2026-09-30 → 2026-06-30
+skip #2401 asOf 倒退 2026-09-30 → 2026-06-30
+skip #2399 asOf 倒退 2026-09-30 → 2026-06-30
+skip #820 asOf 倒退 2026-09-30 → 2026-06-30
+skip #819 asOf 倒退 2026-09-30 → 2026-06-30
+skip #1543 asOf 倒退 2026-09-30 → 2026-06-30
+skip #1544 asOf 倒退 2026-09-30 → 2026-06-30
+skip #816 asOf 倒退 2026-09-30 → 2026-06-30
+skip #817 asOf 倒退 2026-09-30 → 2026-06-30
+skip #818 asOf 倒退 2026-09-30 → 2026-06-30
+skip #826 asOf 倒退 2026-09-30 → 2026-06-30
+skip #2400 asOf 倒退 2026-09-30 → 2026-06-30
+skip #825 asOf 倒退 2026-09-30 → 2026-06-30
+skip #1359 asOf 倒退 2026-09-30 → 2026-06-30
+skip #827 asOf 倒退 2026-09-30 → 2026-06-30
+✘ p24 目及基金：未匹配清单
+完成：写入 0 只；holdings 共 451
+  ✔ 中銀保誠持仓
+  列表最新 fileId=9043179 → MPF_FFS(2026Q3)_Final.pdf
+✔ 1992KB → tmp/bocom_ffs.pdf
+  https://www.bocomtrust.com.hk/BankCommSite/upload/infos/202611/30/9043179/20261130160553_MPF_FFS(2026Q3)_Final.pdf
+  ✔ 交通便覽下載
+✔ #206 交通銀行保證回報成分基金 top10=3 alloc=1
+✔ #206 交通銀行保證回報成分基金 top10=1 alloc=2
+✔ #209 交通銀行平穩增長成分基金 top10=7 alloc=4
+✔ #208 交通銀行動力增長成分基金 top10=9 alloc=2
+✔ #210 交通銀行亞洲動力股票成分基金 top10=9 alloc=3
+✔ #1979 交通銀行北美股票成分基金 top10=6 alloc=1
+完成：写入 6 只；holdings 共 451
+  ✔ 交通持仓
+✔ 1069KB → tmp/ht_pdf3/Haitong_Korea_Fund.pdf
+  https://gthtam.com.hk/hti_content/images/mpf/Haitong_Korea_Fund/FundDocument/30/zh-CHT/海通韓國基金 - 基金概覽.pdf
+  ✔ 海通便覽下載
+海通清单 14 条 | 截止日 2026-10-30 | 解析面板 7 个
+
+  p3  海通香港特區基金       top=10 首行 HSBC Holdings PLC         8.63 | alloc 采用 n=9 sum=100.0
+  p3  海通亞太基金         top=10 首行 Taiwan Semiconductor Man  7.40 | alloc 采用 n=9 sum=98.6
+  p4  海通環球分散基金       top=10 首行 Microsoft Corp            4.77 | alloc 采用 n=9 sum=100.0
+  p4  海通韓國基金         top=10 首行 Samsung Electronics Co L  8.60 | alloc 采用 n=7 sum=100.0
+  p5  海通65歲後基金       top=10 首行 B 01/07/27                3.75 | alloc 采用 n=10 sum=100.0
+  p5  海通核心累積基金       top=10 首行 Microsoft Corp            2.98 | alloc 采用 n=10 sum=99.5
+  p6  海通強積金保守基金      top=10 首行 2.3700%                   3.25 | alloc 采用 n=2 sum=100.0
+
+写入 14 条
+  ✔ 海通持仓/分布(ht-apply)
+① 各計劃基金行…
+  BCT積金之選：26 只
+  BCT強積金計劃800系列：28 只
+  BCT強積金策略計劃：26 只
+  BCT強積金—明智之選：14 只
+  BCT（強積金）行業計劃：12 只
+  BCT強積金—易富之選：10 只
+② Fact Sheet PDF：8 個
+  下載 MTS_Fact_Sheet.pdf …
+    解析 MTS_Fact_Sheet.pdf（0 頁，26 候選基金名）…
+    小計：0 個基金分節
+  下載 MTS_Fact_Sheet.pdf …
+    解析 MTS_Fact_Sheet.pdf（0 頁，26 候選基金名）…
+    小計：0 個基金分節
+  下載 publications#sd_fact_sheet …
+  [!] PDF -updates/insights/publications#sd_fact_sheet → 200
+  下載 IV_Fact_Sheet_H.pdf …
+    解析 IV_Fact_Sheet_H.pdf（0 頁，13 候選基金名）…
+    頁 4 → 景順中港股票基金（top10 10 / alloc 1）
+    頁 5 → 景順恒指基金（top10 10 / alloc 1）
+    頁 6 → 景順亞洲股票基金（top10 10 / alloc 1）
+    頁 7 → 景順增長基金（top10 10 / alloc 1）
+    頁 8 → 景順均衡基金（top10 8 / alloc 1）
+    頁 9 → 景順核心累積基金（top10 7 / alloc 1）
+    頁 16 → 景順美國追蹤指數基金（top10 10 / alloc 1）
+    小計：7 個基金分節
+  下載 IV_Fact_Sheet.pdf …
+    解析 IV_Fact_Sheet.pdf（0 頁，13 候選基金名）…
+    頁 4 → 景順中港股票基金（top10 10 / alloc 1）
+    頁 5 → 景順恒指基金（top10 10 / alloc 1）
+    頁 6 → 景順亞洲股票基金（top10 10 / alloc 1）
+    頁 7 → 景順增長基金（top10 10 / alloc 1）
+    頁 8 → 景順均衡基金（top10 8 / alloc 1）
+    頁 9 → 景順核心累積基金（top10 7 / alloc 1）
+    頁 15 → 景順環球追蹤指數基金（top10 10 / alloc 1）
+    頁 16 → 景順美國追蹤指數基金（top10 10 / alloc 1）
+    小計：15 個基金分節
+  下載 publications#sm_fact_sheet …
+  [!] PDF -updates/insights/publications#sm_fact_sheet → 200
+  下載 IS_Fact_Sheet.pdf …
+    解析 IS_Fact_Sheet.pdf（0 頁，12 候選基金名）…
+    小計：15 個基金分節
+  下載 publications#si_fact_sheet …
+  [!] PDF -updates/insights/publications#si_fact_sheet → 200
+  ⚠ #187 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #1533 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #800 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #628 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #627 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #198 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #199 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #1557 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #1558 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #2066 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #2067 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #200 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #201 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #1339 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #1340 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #195 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #196 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #2068 解析结果不合规（空名稱/分布塌縮），保留旧数据
+  ⚠ #2069 解析结果不合规（空名稱/分布塌縮），保留旧数据
+③ 寫入：命中 -19 / 未匹配 116
+  ✔ BCT 持仓
+持仓事务校验：检测到退化 8 只
+  206:top10 缩水 10→1
+  218:asOf 倒退 2026-09-30→2026-06-30
+  220:asOf 倒退 2026-09-30→2026-06-30
+  813:asOf 倒退 2026-09-30→2026-06-30
+  896:asOf 倒退 2026-09-30→2026-06-30
+  912:asOf 倒退 2026-09-30→2026-06-30
+  1537:asOf 倒退 2026-09-30→2026-06-30
+  1979:新增不合规:分布塌缩;分布 12→1
+已按基金逐条回滚 8 只（其余保留本次抓取结果）
+  ⚠ 持仓事务校验：检测到退化，已按基金逐条回滚到抓取前快照
+规范化：补口径标题 133 | 简→繁 0 | 排序 0 | 日期归一 0 | 补 allocSum 133 | 剥离行情字段 0
+持仓校验：合规 409 只 | 合计异常 42 只 | 缺分布 0 只
+  异常明细： 173:98.3 183:98.3 208:32.11 209:59.43 210:16.17 218:100.6 282:98.63 283:98.63 377:89.2 387:88.1 390:84.9 460:97.68 463:96.91 659:95 660:92.6 701:99.4 707:99.4 710:99.4 800:79.4 816:55.33 818:16.19 819:83.51 820:97.02 821:62.58 822:22.81 824:63.5 825:52.91 826:29.15 896:99.4 999:99.1 1399:96.83 1498:94.36 1533:99.2 1537:99.3 1539:97.4 1543:22.46 1553:99.46 1554:99.46 1819:99.4 1820:99.4 2399:60.31 2401:92.35
+top10 校验：无违规 ✓；其中 7 只官方只披露不足 10 条（非抓取缺陷）：208(9) 209(7) 210(9) 216(8) 365(9) 460(7) 1543(9)
+[2026-12-11 09:23] 季度持仓刷新结束：成功 67 步，失败 4 步
