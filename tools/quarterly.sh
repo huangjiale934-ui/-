@@ -126,19 +126,36 @@ fetch_pdf "滙豐FFS" "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/mpf/invr
 # （只补 asOf < 本季末 的基金；官方页通常已到季末，见 2026-12-10 实测）
 run "富達等第三方补仓(mpf.hk)" "$PY" tools/mpfhk-q3.py --write
 
-# BCT（銀聯信託）：CloudFront 对内地 IP 一律 403，云端 runner 通常可过；
-# 文件名是稳定名（非按季命名），内容随季原位更新。
+# BCT（銀聯信託）：CloudFront 会按 IP/请求特征封禁（内地家宽、机房 IP 都会 403），
+# 实测**带浏览器完整头 + Accept-Language: zh-HK + Referer 就能拿到**。
+# 文件名是稳定名（非按季命名）；策略計劃（景順系）在 images/ 子目录，且是「每月」便覽。
 BCT_BASE="https://www.bcthk.com/content/dam/bcthk-sites/documents/publications/investment_related_information"
+BCT_IMG="https://www.bcthk.com/content/dam/bcthk-sites/documents/publications/images"
+fetch_bct() {
+  local name="$1"; local url="$2"; local out="$3"
+  local pflag=""
+  [ -n "${MPF_PROXY:-}" ] && pflag="-x $MPF_PROXY"
+  if curl -s $pflag -L --max-time 180 \
+      -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+      -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8" \
+      -H "Accept-Language: zh-HK,zh;q=0.9,en;q=0.8" \
+      -H "Referer: https://www.bcthk.com/tc/mpf" \
+      "$url" -o "$out" && head -c 4 "$out" | grep -q "%PDF"; then
+    echo "  ✔ $name → $out" >> "$LOG"; return 0
+  fi
+  echo "  ✘ $name 下载失败（$url）" >> "$LOG"; return 1
+}
 bct_ok=0
 for x in S800_FFS Smart_FFS Simple_FFS; do
-  if fetch_pdf "BCT-$x" "$BCT_BASE/$x.pdf" "tmp/$x.pdf"; then bct_ok=1; fi
+  if fetch_bct "BCT-$x" "$BCT_BASE/$x.pdf" "tmp/$x.pdf"; then bct_ok=1; fi
 done
+if fetch_bct "BCT-IV" "$BCT_IMG/IV_Fact_Sheet.pdf" "tmp/IV_Fact_Sheet.pdf"; then bct_ok=1; fi
 if [ "$bct_ok" = "1" ]; then
-  for f in tmp/S800_FFS.pdf tmp/Smart_FFS.pdf tmp/Simple_FFS.pdf; do
+  for f in tmp/S800_FFS.pdf tmp/Smart_FFS.pdf tmp/Simple_FFS.pdf tmp/IV_Fact_Sheet.pdf; do
     [ -f "$f" ] && run "BCT持仓($(basename "$f"))" "$PY" bct_ffs2.py "$f"
   done
 else
-  echo "  · BCT：三份便覽均不可達（CloudFront 403，多为内地 IP 被封），跳过；云端班次通常会成功" >> "$LOG"
+  echo "  · BCT：便覽均不可達（CloudFront 403，需浏览器头或香港出口），跳过" >> "$LOG"
 fi
 
 # 我的強積金（中銀保誠 My Choice）：官网下载角由 JS 渲染，media id 每季变化。

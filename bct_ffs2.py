@@ -40,6 +40,26 @@ def asof_of(t):
     m = re.search(r"截至\s*(\d{2})/(\d{2})/(\d{4})", t)
     if m:
         return "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
+    # 2026-12-10（实测）：BCT 800 系列封面只写「2026年9月 September 2026」，没有具体日 →
+    # 旧实现识别失败后回落到硬编码 2026-06-30，整册 28 只被写成上一季。
+    # 季度便覽的月份必为 3/6/9/12，按季末最后一天归一。
+    m = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月", t)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        if mo in (3, 6, 9, 12) and 2015 <= y <= 2100:
+            import calendar
+            return "%s-%02d-%02d" % (y, mo, calendar.monthrange(y, mo)[1])
+    # 800 系列的封面把「2026 年 9 月」拆成「2026 9 / 年 月」，中文正则匹配不到；
+    # 同一行还有英文「September 2026」，按英文月名兜底。
+    m = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", t, re.I)
+    if m:
+        MON = dict(january=1, february=2, march=3, april=4, may=5, june=6, july=7,
+                   august=8, september=9, october=10, november=11, december=12)
+        mo = MON.get(m.group(1).lower())
+        y = int(m.group(2))
+        if mo in (3, 6, 9, 12) and 2015 <= y <= 2100:
+            import calendar
+            return "%s-%02d-%02d" % (y, mo, calendar.monthrange(y, mo)[1])
     m = re.search(r"As at\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", t)
     if m:
         MON = dict(jan=1, feb=2, mar=3, apr=4, may=5, jun=6, jul=7, aug=8, sep=9, oct=10, nov=11, dec=12)
@@ -205,6 +225,9 @@ def run_file(path, hld, FN, dry=False, quiet=False):
             print("  !! 未识别计划")
         pdf.close()
         return 0
+    # 2026-12-10（实测）：asOf 必须从封面取，逐页取会被正文「截至 30/06/2026」之类的
+    # 业绩表引用带偏（800 系列整册 28 只因此被写成上一季）。封面拿不到才退回逐页。
+    cover_asof = asof_of(first) or None
     # 按 fundBase 长度降序，保证最长匹配优先
     pool = sorted(pool, key=lambda x: -len(norm(x.get("fundBase"))))
     used = set()
@@ -217,10 +240,41 @@ def run_file(path, hld, FN, dry=False, quiet=False):
         nt = norm(t)
         cand = [x for x in pool if norm(x.get("fundBase")) in nt]
         if not cand:
+            # 2026-12-10（实测）：PDF 文本层会把「信安65歲後基金」拆成「65」「信安 歲後基金」，
+            # 数字与基金名分离 → 去掉数字/空格后再比一次。
+            def _sd(z):
+                return re.sub(r"[0-9\s]", "", norm(z))
+            cand = [x for x in pool if _sd(x.get("fundBase")) and _sd(x.get("fundBase")) in _sd(t)]
+        if not cand:
             continue
         x = cand[0]
         if "十大投資" in t or "十大主要投資" in t:
-            top = top10_columns(pg)         # 信安系（800/明智/易富）：左右双栏，必须按列取
+            # 2026-12-10（实测）：信安系同一册里两种排版混排 —— 800/明智/易富多数页是左右双栏
+            # （必须按列取），但「動力」系列是单栏行式；只用双栏会取到 8 条，随后因
+            # 「旧数据条数更多」被判为退化而整只不更新。改为两种都跑、取条数多的。
+            _tc = top10_columns(pg)
+            _tl = top10_lines(t)
+            top = _tc if len(_tc) >= len(_tl) else _tl
+            # 「動力」页是双块并排：左=十大持仓、右=资产分布，行式解析会把分布行也当持仓，
+            # 合计冲到 120%+ 被质量闸门挡下。这里按「资产类别关键词」剔除分布行。
+            if top and sum((x.get('weight') if isinstance(x, dict) else x[1]) for x in top) > 101:
+                # 每行是「持仓 … 权重 [空格] English Equities 中文类别 权重」拼在一起，
+                # 直接按类别关键词删行会把同一行里的持仓一起删掉。改为截断到「英文+中文」
+                # 交界处，只留左半（持仓名 + 权重）。
+                _re2 = re.compile(r"^(.*?)\s+([0-9]{1,2}(?:\.[0-9])?)\s+[A-Za-z][A-Za-z /&\-]*[\u4e00-\u9fff]")
+                _f = []
+                for _it in top:
+                    _nm = _it.get('name') if isinstance(_it, dict) else _it[0]
+                    _w = _it.get('weight') if isinstance(_it, dict) else _it[1]
+                    _m = _re2.match(str(_nm))
+                    if _m:
+                        _f.append({'name': _m.group(1).strip(), 'weight': float(_m.group(2))})
+                    elif not re.search(r"(Equities|Bonds|Cash|Money Market)", str(_nm)):
+                        _f.append({'name': str(_nm).strip(), 'weight': _w})
+                if len(_f) >= 5 and sum(v['weight'] for v in _f) <= 101:
+                    top = _f[:10]
+            if len(top) < 3:
+                top = top10_coord(pg)
         elif "Top Ten Holdings" in t and "Top 10 Portfolio" not in t:
             top = top10_coord(pg)          # 坐标式（景順：文本层左右栏交错，不可用行解析）
         else:
@@ -229,16 +283,36 @@ def run_file(path, hld, FN, dry=False, quiet=False):
                 top = top10_coord(pg)
         if len(top) < 3:
             continue
-        asof = asof_of(t) or "2026-06-30"
+        asof = cover_asof or asof_of(t)
+        if not asof:
+            if not quiet:
+                print("  !! 未能识别报告期（封面与页内均无日期），跳过本册")
+            pdf.close()
+            return 0
         old = hld["funds"].get(str(x["id"]))
         alloc = alloc_of(t)
         if dry:
             used.add(x["id"])
+        # 2026-12-10（实测）：800 系列同一只基金有 D / I 两个单位类别（28 行 = 14 只 × 2），
+        # 持仓是基金层面的，便覽每只只印一份 → 必须把同 fundBase 的兄弟行一起写，否则永远只补一半。
+        try:
+            import copy as _copy
+            _base = norm(x.get("fundBase"))
+            for _y in pool:
+                if str(_y["id"]) == str(x["id"]) or norm(_y.get("fundBase")) != _base:
+                    continue
+                _old2 = hld["funds"].get(str(_y["id"]))
+                hld["funds"][str(_y["id"])] = _copy.deepcopy(hld["funds"][str(x["id"])])
+                used.add(_y["id"])
+                if not quiet:
+                    print("     ↳ 同步同基金单位类别 #%s" % _y["id"], flush=True)
+        except Exception as _e2:
+            print("    ! 同基金同步失败：%s" % _e2, flush=True)
             print("  · p%-2d #%-5s %-20s %s n=%d alloc=%d %s" % (
                 pi + 1, x["id"], x.get("fundBase")[:20], asof, len(top), len(alloc),
                 " | ".join("%s %.1f" % (v["name"][:16], v["weight"]) for v in top[:2])), flush=True)
             continue
-        if old and len(old.get("top10") or []) > len(top):
+        if old and len(old.get("top10") or []) > len(top) and not (asof > (old.get("asOf") or "")):
             used.add(x["id"])              # 已有更全的持仓 → 只补资产分布
             if alloc and not old.get("alloc"):
                 old["alloc"] = alloc
