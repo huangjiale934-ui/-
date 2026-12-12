@@ -1,11 +1,11 @@
 {
- "updatedAt": 1797017216201,
+ "updatedAt": 1797063834211,
  "generatedBy": "tools/immd-momentum.js",
  "source": {
   "name": "入境处「Statistics on Daily Passenger Traffic」开放数据",
   "url": "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
   "freq": "日更",
-  "rows": 2170
+  "rows": 2171
  },
  "caliber": {
   "metric": "机场・香港居民・出境人次（28 日移动平均同比）",
@@ -18,10 +18,10 @@
   "caveat": "机场出境含移民、留学、长期外派，也含旅游与商务，不等于移民人数；仅作高频方向指标"
  },
  "latest": {
-  "date": "2026-12-10",
-  "ma28": 32384,
-  "yoyPct": 4,
-  "index": 63.3
+  "date": "2026-12-11",
+  "ma28": 32610,
+  "yoyPct": 4.1,
+  "index": 63.8
  },
  "quarterEnds": {
   "2023Q1": {
@@ -130,20 +130,14 @@
    "valid": true
   },
   "2026Q4": {
-   "date": "2026-12-10",
-   "index": 63.3,
-   "yoyPct": 4,
-   "ma28": 32384,
+   "date": "2026-12-11",
+   "index": 63.8,
+   "yoyPct": 4.1,
+   "ma28": 32610,
    "valid": true
   }
  },
  "recent": [
-  {
-   "date": "2026-11-11",
-   "ma28": 32582,
-   "yoyPct": 2.6,
-   "index": 58.7
-  },
   {
    "date": "2026-11-12",
    "ma28": 32251,
@@ -317,6 +311,12 @@
    "ma28": 32384,
    "yoyPct": 4,
    "index": 63.3
+  },
+  {
+   "date": "2026-12-11",
+   "ma28": 32610,
+   "yoyPct": 4.1,
+   "index": 63.8
   }
  ]
 }
