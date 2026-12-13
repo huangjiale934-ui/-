@@ -1,38 +1,41 @@
 {
- "checkedAt": "2026-12-12T08:24:11.573Z",
- "checkedAtHKT": "2026-12-12 16:24:11",
- "ok": true,
- "problems": [],
+ "checkedAt": "2026-12-13T06:38:04.316Z",
+ "checkedAtHKT": "2026-12-13 14:38:04",
+ "ok": false,
+ "problems": [
+  "WorkBuddy 站 当天（2026-12-13）13:00 后仍没有完成的数据任务（updateStatus.day=2026-12-12）",
+  "GitHub 站 当天（2026-12-13）13:00 后仍没有完成的数据任务（updateStatus.day=2026-12-12）"
+ ],
  "detail": {
   "A": {
    "navLatest": "2026-12-10",
    "count": 453,
-   "updatedAt": 1797006745644,
+   "updatedAt": 1797085200367,
    "build": "2026-12-11-an",
    "status": {
     "phase": "done",
-    "step": "夜间全链路完成（含新地回滚）",
+    "step": "全部完成",
     "day": "2026-12-12",
-    "finishedAt": "01:05",
+    "finishedAt": "2026-12-",
     "host": "workbuddy"
    }
   },
   "B": {
    "navLatest": "2026-12-10",
    "count": 453,
-   "updatedAt": 1797017235097,
+   "updatedAt": 1797063851646,
    "build": "2026-12-12-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "03:27",
+    "step": "全量更新完成",
+    "finishedAt": "16:24",
     "day": "2026-12-12",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-10",
-  "today": "2026-12-12",
-  "GitHub 站_planLag": 20,
+  "today": "2026-12-13",
+  "GitHub 站_planLag": 13,
   "issues": [
    {
     "level": "warn",
