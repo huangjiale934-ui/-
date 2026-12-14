@@ -1,6 +1,6 @@
 {
- "updatedAt": 1797142881892,
- "day": "2026-12-13",
+ "updatedAt": 1797229079690,
+ "day": "2026-12-14",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -21,7 +21,7 @@
    "node": "",
    "detail": "",
    "count": 16,
-   "asOf": "2026-12-09",
+   "asOf": "2026-12-10",
    "rawBytes": 1504
   },
   {
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-09",
-   "rawBytes": 461152
+   "asOf": "2026-12-10",
+   "rawBytes": 461413
   },
   {
    "key": "YF",
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-11-27",
-   "summary": {
-    "total": 24,
-    "ok": 24,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 0,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-11-29",
    "summary": {
@@ -473,6 +460,19 @@
   },
   {
    "day": "2026-12-13",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-14",
    "summary": {
     "total": 24,
     "ok": 24,
