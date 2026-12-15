@@ -1,8 +1,11 @@
 {
- "checkedAt": "2026-12-15T12:50:28.813Z",
- "checkedAtHKT": "2026-12-15 20:50:28",
- "ok": true,
- "problems": [],
+ "checkedAt": "2026-12-15T23:06:02.529Z",
+ "checkedAtHKT": "2026-12-16 07:06:02",
+ "ok": false,
+ "problems": [
+  "WorkBuddy 站 净值落后参考源：本站 2026-12-11 < BCT 2026-12-14",
+  "两站净值日不一致（本站落后参考源）：2026-12-11 vs 2026-12-14"
+ ],
  "detail": {
   "A": {
    "navLatest": "2026-12-11",
@@ -18,26 +21,22 @@
    }
   },
   "B": {
-   "navLatest": "2026-12-11",
+   "navLatest": "2026-12-14",
    "count": 453,
-   "updatedAt": 1797275092566,
+   "updatedAt": 1797339028899,
    "build": "2026-12-15-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "03:04",
+    "step": "全量更新完成",
+    "finishedAt": "20:50",
     "day": "2026-12-15",
     "host": "github"
    }
   },
-  "referenceLatest": "2026-12-11",
-  "today": "2026-12-15",
-  "GitHub 站_planLag": 23,
+  "referenceLatest": "2026-12-14",
+  "today": "2026-12-16",
+  "GitHub 站_planLag": 2,
   "issues": [
-   {
-    "level": "warn",
-    "text": "季度链路未完成：富達等第三方补仓(mpf.hk)"
-   },
    {
     "level": "warn",
     "text": "季度链路未完成：p24 目及基金：未匹配清单"
@@ -56,7 +55,7 @@
    },
    {
     "level": "warn",
-    "text": "前十大不足 10 条：166:9 216:8 365:9 460:7 841:9 1543:9"
+    "text": "前十大不足 10 条：166:9 216:8 365:9 841:9 1543:9"
    },
    {
     "level": "warn",
