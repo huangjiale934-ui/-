@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-16 07:50:31",
+ "runAt": "2026-12-16 14:18:40",
  "window": [
   "2026-12-11",
   "2026-12-16"
@@ -7,23 +7,23 @@
  "sources": {
   "bct": {
    "checked": 232,
-   "secs": 57.4
+   "secs": 57.8
   },
   "bea": {
    "checked": 80,
-   "secs": 3.0
+   "secs": 3.1
   },
   "manulife": {
-   "checked": 95,
-   "secs": 7.7
+   "checked": 130,
+   "secs": 9.4
   },
   "fidelity": {
-   "checked": 50,
-   "secs": 1.1
+   "checked": 69,
+   "secs": 1.3
   },
   "aia": {
    "checked": 42,
-   "secs": 11.6
+   "secs": 11.4
   },
   "chinalife": {
    "checked": 20,
@@ -31,47 +31,134 @@
   },
   "yflife": {
    "checked": 28,
-   "secs": 1.6
+   "secs": 1.8
   },
   "haitong": {
-   "checked": 28,
-   "secs": 9.4
+   "checked": 0,
+   "secs": 180.0
   },
   "sunlife": {
-   "checked": 62,
-   "secs": 6.0
+   "checked": 93,
+   "secs": 6.6
   },
   "etnet": {
    "checked": 16,
-   "secs": 3.9
+   "secs": 4.2
   },
   "bocom": {
-   "checked": 28,
-   "secs": 16.3
+   "checked": 42,
+   "secs": 17.8
   },
   "hsbc": {
    "checked": 126,
-   "secs": 4.9
+   "secs": 2.7
   },
   "bocpt": {
-   "checked": 68,
-   "secs": 4.8
+   "checked": 102,
+   "secs": 4.9
   }
  },
- "checked": 875,
+ "checked": 980,
  "applied": 0,
  "diffs": [],
- "missing": [],
- "added": 0,
+ "missing": [
+  {
+   "id": "215",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 29.6149
+  },
+  {
+   "id": "212",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 23.7926
+  },
+  {
+   "id": "214",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 20.1898
+  },
+  {
+   "id": "899",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 22.4445
+  },
+  {
+   "id": "812",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 20.3302
+  },
+  {
+   "id": "811",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 11.1351
+  },
+  {
+   "id": "900",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 8.8854
+  },
+  {
+   "id": "901",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 15.1687
+  },
+  {
+   "id": "913",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 11.7486
+  },
+  {
+   "id": "213",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 15.4258
+  },
+  {
+   "id": "1535",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 18.1571
+  },
+  {
+   "id": "1536",
+   "date": "2026-12-15",
+   "src": "bea",
+   "nav": 12.4949
+  }
+ ],
+ "added": 12,
  "errors": [],
  "coverage": {
   "total": 452,
-  "queried": 442,
-  "uncovered": 10,
+  "queried": 428,
+  "uncovered": 24,
   "uncoveredIds": [
    "1399",
    "1497",
    "1498",
+   "1553",
+   "1554",
+   "1555",
+   "1556",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
    "459",
    "460",
    "462",
@@ -105,7 +192,22 @@
     "466",
     "815"
    ],
-   "failed": [],
+   "failed": [
+    "1553",
+    "1554",
+    "1555",
+    "1556",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288",
+    "289",
+    "290",
+    "291"
+   ],
    "outOfWindow": [],
    "unclassified": []
   },
