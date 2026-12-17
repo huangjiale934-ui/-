@@ -1,37 +1,37 @@
 {
- "checkedAt": "2026-12-17T09:38:24.894Z",
- "checkedAtHKT": "2026-12-17 17:38:24",
+ "checkedAt": "2026-12-17T20:41:19.837Z",
+ "checkedAtHKT": "2026-12-18 04:41:19",
  "ok": true,
  "problems": [],
  "detail": {
   "A": {
    "navLatest": "2026-12-16",
    "count": 453,
-   "updatedAt": 1797491494665,
+   "updatedAt": 1797524746308,
    "build": "2026-12-11-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "15:13",
-    "day": "2026-12-17",
+    "step": "全部完成",
+    "day": "2026-12-18",
+    "finishedAt": "00:33",
     "host": "workbuddy"
    }
   },
   "B": {
-   "navLatest": "2026-12-15",
+   "navLatest": "2026-12-16",
    "count": 453,
-   "updatedAt": 1797462898197,
+   "updatedAt": 1797500304976,
    "build": "2026-12-17-an",
    "status": {
     "phase": "done",
-    "step": "全量更新完成",
-    "finishedAt": "07:14",
+    "step": "早晨净值更新完成",
+    "finishedAt": "17:38",
     "day": "2026-12-17",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-15",
-  "today": "2026-12-17",
+  "today": "2026-12-18",
   "issues": [
    {
     "level": "warn",
