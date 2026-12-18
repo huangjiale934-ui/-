@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-18T09:28:56.290Z",
- "checkedAtHKT": "2026-12-18 17:28:56",
+ "checkedAt": "2026-12-18T20:40:35.269Z",
+ "checkedAtHKT": "2026-12-19 04:40:35",
  "ok": true,
  "problems": [],
  "detail": {
@@ -18,21 +18,20 @@
    }
   },
   "B": {
-   "navLatest": "2026-12-16",
+   "navLatest": "2026-12-17",
    "count": 453,
-   "updatedAt": 1797540079922,
+   "updatedAt": 1797586136348,
    "build": "2026-12-18-an",
    "status": {
     "phase": "done",
-    "step": "全量更新完成",
-    "finishedAt": "04:41",
+    "step": "早晨净值更新完成",
+    "finishedAt": "17:28",
     "day": "2026-12-18",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-16",
-  "today": "2026-12-18",
-  "GitHub 站_planLag": 26,
+  "today": "2026-12-19",
   "issues": [
    {
     "level": "warn",
