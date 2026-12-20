@@ -1,38 +1,38 @@
 {
- "checkedAt": "2026-12-19T19:55:32.172Z",
- "checkedAtHKT": "2026-12-20 03:55:32",
+ "checkedAt": "2026-12-20T20:05:47.095Z",
+ "checkedAtHKT": "2026-12-21 04:05:47",
  "ok": true,
  "problems": [],
  "detail": {
   "A": {
    "navLatest": "2026-12-17",
    "count": 453,
-   "updatedAt": 1797661336931,
+   "updatedAt": 1797779065196,
    "build": "2026-12-11-an",
    "status": {
     "phase": "done",
     "step": "全部完成",
-    "day": "2026-12-19",
-    "finishedAt": "14:27",
+    "day": "2026-12-20",
+    "startedAt": "22:38",
+    "finishedAt": "23:20",
     "host": "workbuddy"
    }
   },
   "B": {
    "navLatest": "2026-12-17",
    "count": 453,
-   "updatedAt": 1797626435340,
-   "build": "2026-12-19-an",
+   "updatedAt": 1797710132263,
+   "build": "2026-12-20-an",
    "status": {
     "phase": "done",
     "step": "全量更新完成",
-    "finishedAt": "04:40",
-    "day": "2026-12-19",
+    "finishedAt": "03:55",
+    "day": "2026-12-20",
     "host": "github"
    }
   },
   "referenceLatest": "2026-12-17",
-  "today": "2026-12-20",
-  "GitHub 站_planLag": 25,
+  "today": "2026-12-21",
   "issues": [
    {
     "level": "warn",
@@ -41,10 +41,6 @@
    {
     "level": "warn",
     "text": "季度链路未完成：p24 目及基金：未匹配清单"
-   },
-   {
-    "level": "warn",
-    "text": "季度链路未完成：海通便覽下載失敗（官网列表页未给出 PDF，下次再试）"
    },
    {
     "level": "warn",
