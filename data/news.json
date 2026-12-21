@@ -1,8 +1,13 @@
 {
- "updatedAt": 1797796664495,
+ "updatedAt": 1797893905788,
  "source": "積金局「新聞稿」",
  "sourceUrl": "https://www.mpfa.org.hk/tc/info-centre/press-releases",
  "items": [
+  {
+   "date": "21/12/2026",
+   "title": "積金局主席歡迎積金易平台有限公司行政總裁任命",
+   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20261221"
+  },
   {
    "date": "10/12/2026",
    "title": "約100名全球退休金監管機構代表參與「積金易」專題工作坊",
@@ -87,11 +92,6 @@
    "date": "01/09/2026",
    "title": "積金局及積金易公司發表《2025-26年報》",
    "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260901"
-  },
-  {
-   "date": "30/08/2026",
-   "title": "積金局主席網誌 - 強積金 – 有效的退休保障",
-   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260830"
   }
  ]
 }
