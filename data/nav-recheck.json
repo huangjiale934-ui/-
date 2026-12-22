@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-22 10:05:54",
+ "runAt": "2026-12-22 21:31:49",
  "window": [
   "2026-12-17",
   "2026-12-22"
@@ -7,58 +7,58 @@
  "sources": {
   "bct": {
    "checked": 232,
-   "secs": 60.3
+   "secs": 55.8
   },
   "bea": {
-   "checked": 80,
-   "secs": 1.9
+   "checked": 120,
+   "secs": 2.8
   },
   "manulife": {
-   "checked": 95,
+   "checked": 157,
    "secs": 6.2
   },
   "fidelity": {
    "checked": 69,
-   "secs": 0.9
+   "secs": 1.5
   },
   "aia": {
    "checked": 42,
-   "secs": 13.1
+   "secs": 9.9
   },
   "chinalife": {
-   "checked": 0,
-   "secs": 0.9
+   "checked": 20,
+   "secs": 2.0
   },
   "yflife": {
-   "checked": 28,
-   "secs": 1.8
+   "checked": 42,
+   "secs": 1.9
   },
   "haitong": {
    "checked": 42,
-   "secs": 9.3
+   "secs": 7.5
   },
   "sunlife": {
-   "checked": 62,
-   "secs": 6.1
+   "checked": 93,
+   "secs": 5.8
   },
   "etnet": {
    "checked": 16,
-   "secs": 4.0
+   "secs": 3.8
   },
   "bocom": {
-   "checked": 28,
-   "secs": 22.3
+   "checked": 42,
+   "secs": 17.3
   },
   "hsbc": {
-   "checked": 126,
-   "secs": 1.6
+   "checked": 120,
+   "secs": 3.3
   },
   "bocpt": {
-   "checked": 68,
-   "secs": 4.8
+   "checked": 102,
+   "secs": 4.9
   }
  },
- "checked": 888,
+ "checked": 1097,
  "applied": 0,
  "diffs": [],
  "missing": [],
@@ -66,29 +66,21 @@
  "errors": [],
  "coverage": {
   "total": 452,
-  "queried": 432,
-  "uncovered": 20,
+  "queried": 440,
+  "uncovered": 12,
   "uncoveredIds": [
    "1399",
    "1497",
    "1498",
-   "1545",
-   "1546",
-   "1839",
-   "1840",
-   "236",
-   "237",
-   "238",
+   "1620",
    "459",
    "460",
    "462",
    "463",
    "464",
    "466",
-   "603",
-   "606",
-   "815",
-   "895"
+   "805",
+   "815"
   ],
   "reasons": {
    "noCode": [
@@ -115,20 +107,12 @@
     "466",
     "815"
    ],
-   "failed": [
-    "1545",
-    "1546",
-    "1839",
-    "1840",
-    "236",
-    "237",
-    "238",
-    "603",
-    "606",
-    "895"
-   ],
+   "failed": [],
    "outOfWindow": [],
-   "unclassified": []
+   "unclassified": [
+    "1620",
+    "805"
+   ]
   },
   "noCode": 0,
   "noCodeIds": []
