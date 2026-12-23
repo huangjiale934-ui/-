@@ -1,8 +1,13 @@
 {
- "updatedAt": 1797974768991,
+ "updatedAt": 1798060565696,
  "source": "積金局「新聞稿」",
  "sourceUrl": "https://www.mpfa.org.hk/tc/info-centre/press-releases",
  "items": [
+  {
+   "date": "23/12/2026",
+   "title": "積金易公司榮獲兩項殊榮 肯定項目管理和數碼轉型成果和貢獻",
+   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20261223"
+  },
   {
    "date": "21/12/2026",
    "title": "積金局主席歡迎積金易平台有限公司行政總裁任命",
@@ -87,11 +92,6 @@
    "date": "16/09/2026",
    "title": "積金局歡迎《香港特別行政區經濟和社會發展第一個五年規劃（2026-2030年）》 及《行政長官2026年施政報告》",
    "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260916"
-  },
-  {
-   "date": "01/09/2026",
-   "title": "積金局及積金易公司發表《2025-26年報》",
-   "url": "https://www.mpfa.org.hk/info-centre/press-releases/20260901"
   }
  ]
 }
