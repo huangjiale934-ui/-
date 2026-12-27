@@ -1,73 +1,86 @@
 {
- "runAt": "2026-12-26 20:10:57",
+ "runAt": "2026-12-27 20:41:32",
  "window": [
-  "2026-12-21",
-  "2026-12-26"
+  "2026-12-22",
+  "2026-12-27"
  ],
  "sources": {
   "bct": {
-   "checked": 348,
-   "secs": 57.0
+   "checked": 232,
+   "secs": 61.4
   },
   "bea": {
-   "checked": 120,
-   "secs": 2.4
+   "checked": 80,
+   "secs": 2.2
   },
   "manulife": {
-   "checked": 162,
-   "secs": 9.1
+   "checked": 95,
+   "secs": 8.0
   },
   "fidelity": {
-   "checked": 69,
-   "secs": 1.5
+   "checked": 46,
+   "secs": 1.4
   },
   "aia": {
-   "checked": 42,
-   "secs": 9.3
+   "checked": 40,
+   "secs": 9.9
   },
   "chinalife": {
-   "checked": 30,
+   "checked": 20,
    "secs": 2.2
   },
   "yflife": {
-   "checked": 42,
-   "secs": 1.6
+   "checked": 28,
+   "secs": 1.8
   },
   "haitong": {
-   "checked": 42,
-   "secs": 7.3
+   "checked": 28,
+   "secs": 8.7
   },
   "sunlife": {
-   "checked": 93,
+   "checked": 62,
    "secs": 6.5
   },
   "etnet": {
    "checked": 16,
-   "secs": 4.0
+   "secs": 3.7
   },
   "bocom": {
-   "checked": 42,
-   "secs": 19.5
+   "checked": 28,
+   "secs": 22.6
   },
   "hsbc": {
-   "checked": 126,
-   "secs": 3.0
+   "checked": 82,
+   "secs": 2.6
   },
   "bocpt": {
-   "checked": 102,
+   "checked": 68,
    "secs": 4.8
   }
  },
- "checked": 1234,
+ "checked": 825,
  "applied": 0,
  "diffs": [],
- "missing": [],
- "added": 0,
+ "missing": [
+  {
+   "id": "146",
+   "date": "2026-12-23",
+   "src": "aia",
+   "nav": 141.48
+  },
+  {
+   "id": "2379",
+   "date": "2026-12-23",
+   "src": "aia",
+   "nav": 98.86
+  }
+ ],
+ "added": 2,
  "errors": [],
  "coverage": {
   "total": 452,
-  "queried": 442,
-  "uncovered": 10,
+  "queried": 441,
+  "uncovered": 11,
   "uncoveredIds": [
    "1399",
    "1497",
@@ -78,6 +91,7 @@
    "463",
    "464",
    "466",
+   "801",
    "815"
   ],
   "reasons": {
@@ -107,7 +121,9 @@
    ],
    "failed": [],
    "outOfWindow": [],
-   "unclassified": []
+   "unclassified": [
+    "801"
+   ]
   },
   "noCode": 0,
   "noCodeIds": []
