@@ -1,6 +1,6 @@
 {
- "updatedAt": 1798540651611,
- "day": "2026-12-29",
+ "updatedAt": 1798582028041,
+ "day": "2026-12-30",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -33,7 +33,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 21,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "rawBytes": 0
   },
   {
@@ -45,7 +45,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 21,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "rawBytes": 0
   },
   {
@@ -105,7 +105,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 17,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "rawBytes": 0
   },
   {
@@ -189,7 +189,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 31,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "rawBytes": 0
   },
   {
@@ -201,8 +201,8 @@
    "node": "",
    "detail": "",
    "count": 20,
-   "asOf": "2026-12-24",
-   "rawBytes": 461657
+   "asOf": "2026-12-28",
+   "rawBytes": 461693
   },
   {
    "key": "YF",
@@ -249,7 +249,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 23,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "rawBytes": 0
   },
   {
@@ -261,7 +261,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 28,
-   "asOf": "2026-12-23",
+   "asOf": "2026-12-24",
    "rawBytes": 0
   },
   {
@@ -285,7 +285,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 14,
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "rawBytes": 0
   },
   {
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-12-16",
-   "summary": {
-    "total": 24,
-    "ok": 24,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 0,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-12-17",
    "summary": {
@@ -473,6 +460,19 @@
   },
   {
    "day": "2026-12-29",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2026-12-30",
    "summary": {
     "total": 24,
     "ok": 24,
