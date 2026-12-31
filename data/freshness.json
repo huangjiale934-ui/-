@@ -1,10 +1,11 @@
 {
- "checkedAt": "2026-12-30T22:09:31.300Z",
- "checkedAtHKT": "2026-12-31 06:09:31",
+ "checkedAt": "2026-12-31T10:37:25.114Z",
+ "checkedAtHKT": "2026-12-31 18:37:25",
  "ok": false,
  "problems": [
-  "WorkBuddy 站 数据时间已 44 小时未更新",
-  "WorkBuddy 站 净值落后参考源：本站 2026-12-24 < BCT 2026-12-28",
+  "WorkBuddy 站 当天（2026-12-31）13:00 后仍没有完成的数据任务（updateStatus.day=2026-12-29）",
+  "WorkBuddy 站 数据时间已 56 小时未更新",
+  "WorkBuddy 站 净值落后参考源：本站 2026-12-24 < BCT 2026-12-29",
   "两站净值日不一致（本站落后参考源）：2026-12-24 vs 2026-12-29"
  ],
  "detail": {
@@ -24,18 +25,19 @@
   "B": {
    "navLatest": "2026-12-29",
    "count": 453,
-   "updatedAt": 1798627199151,
-   "build": "2026-12-30-an",
+   "updatedAt": 1798668571389,
+   "build": "2026-12-31-an",
    "status": {
     "phase": "done",
-    "step": "早晨净值更新完成",
-    "finishedAt": "18:39",
-    "day": "2026-12-30",
+    "step": "全量更新完成",
+    "finishedAt": "06:09",
+    "day": "2026-12-31",
     "host": "github"
    }
   },
-  "referenceLatest": "2026-12-28",
+  "referenceLatest": "2026-12-29",
   "today": "2026-12-31",
+  "GitHub 站_planLag": 27,
   "issues": [
    {
     "level": "warn",
