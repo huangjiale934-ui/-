@@ -1,6 +1,6 @@
 {
- "updatedAt": 1798800628445,
- "day": "2027-01-01",
+ "updatedAt": 1798841030860,
+ "day": "2027-01-02",
  "summary": {
   "total": 24,
   "ok": 24,
@@ -202,7 +202,7 @@
    "detail": "",
    "count": 20,
    "asOf": "2026-12-29",
-   "rawBytes": 461698
+   "rawBytes": 461755
   },
   {
    "key": "YF",
@@ -237,7 +237,7 @@
    "node": "API 历史序列",
    "detail": "",
    "count": 10,
-   "asOf": "2026-12-29",
+   "asOf": "2026-12-30",
    "rawBytes": 0
   },
   {
@@ -302,19 +302,6 @@
   }
  ],
  "history": [
-  {
-   "day": "2026-12-19",
-   "summary": {
-    "total": 24,
-    "ok": 24,
-    "structMiss": 0,
-    "empty": 0,
-    "missing": 0,
-    "failed": 0,
-    "notRendered": 0,
-    "degraded": 0
-   }
-  },
   {
    "day": "2026-12-20",
    "summary": {
@@ -473,6 +460,19 @@
   },
   {
    "day": "2027-01-01",
+   "summary": {
+    "total": 24,
+    "ok": 24,
+    "structMiss": 0,
+    "empty": 0,
+    "missing": 0,
+    "failed": 0,
+    "notRendered": 0,
+    "degraded": 0
+   }
+  },
+  {
+   "day": "2027-01-02",
    "summary": {
     "total": 24,
     "ok": 24,
